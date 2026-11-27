@@ -87,15 +87,22 @@
     }
 
     .brand-mark {
-      width: 38px;
-      height: 38px;
+      height: 44px;
       flex-shrink: 0;
       border-radius: 8px;
-      background: linear-gradient(145deg, #1D5B8C, #0E345A);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #FFFFFF;
+      padding: 3px 7px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
       display: flex;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+    }
+
+    .brand-mark img {
+      height: 100%;
+      width: auto;
+      display: block;
     }
 
     .brand-text {
@@ -849,14 +856,8 @@
   <header class="site-header">
     <div class="header-top">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <path d="M5 19L19 19" stroke="#9EC5E5" stroke-width="1.8" stroke-linecap="round"/>
-            <path d="M12 3L17.5 16.5H8.5L12 3Z" fill="#FFFFFF"/>
-            <path d="M11 6.5L6 16.5H8.2L11 6.5Z" fill="#D95333"/>
-            <circle cx="8" cy="19" r="1.6" fill="#FFFFFF"/>
-            <circle cx="16.5" cy="19" r="1.6" fill="#FFFFFF"/>
-          </svg>
+        <div class="brand-mark">
+          <img src="data:image/png;base64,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" alt="Logo FFCV — Fédération Française de Char à Voile" />
         </div>
         <div class="brand-text">
           <div class="brand-title">FFCV — Labellisation des Structures 2027</div>
@@ -1518,26 +1519,88 @@
 
       <div class="grid-3" id="drive-docs-grid" style="margin-bottom:26px;"></div>
 
+      <div class="section-head" style="margin-top:8px;">
+        <div>
+          <h2>Fil partagé : Remarques &amp; Arbitrages (Commission / DTN)</h2>
+          <p>Centralisé dans le dépôt GitHub <code>ffcv-labellisation-2027</code> — visible par tous en direct et consolidable vers votre Google Drive.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-sm" type="button" onclick="loadGitHubIssues()">Actualiser le fil ↻</button>
+          <a class="btn btn-sm" href="https://github.com/charavoileeks44-glitch/ffcv-labellisation-2027/issues" target="_blank" rel="noopener">Voir tout sur GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:24px;">
+        <div class="card">
+          <h3>Déposer une remarque ou un arbitrage</h3>
+          <p>Renseignez votre point ci-dessous : le bouton ouvrira un formulaire GitHub déjà pré-rempli (un compte GitHub gratuit est requis pour publier).</p>
+          <div style="display:flex; flex-direction:column; gap:10px; margin-top:12px;">
+            <div class="grid-2" style="gap:10px;">
+              <div class="field">
+                <label for="gh-topic">Thématique</label>
+                <select id="gh-topic">
+                  <option value="Règlement">Règlement officiel</option>
+                  <option value="Grille d'audit">Grille d'audit (Ann. 1)</option>
+                  <option value="Bilan annuel">Bilan annuel (Ann. 2)</option>
+                  <option value="Charte & Services">Charte &amp; Services (Ann. 3)</option>
+                  <option value="Tarifs & Budget">Tarifs, Budget &amp; ROI</option>
+                  <option value="Gouvernance / Ligues">Gouvernance / Ligues</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="gh-type">Nature</label>
+                <select id="gh-type">
+                  <option value="remarque">Remarque / Proposition</option>
+                  <option value="arbitrage">Arbitrage Commission / DTN</option>
+                  <option value="a-discuter">Point à discuter en séance</option>
+                  <option value="valide">Point validé</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="gh-title">Objet court</label>
+              <input type="text" id="gh-title" placeholder="Ex : Seuil de 10 chars pour les petites EFCV saisonnières" />
+            </div>
+            <div class="field">
+              <label for="gh-body">Détail de la remarque ou de l'arbitrage</label>
+              <textarea id="gh-body" rows="4" placeholder="Précisez votre analyse, proposition de rédaction ou décision..."></textarea>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+              <span style="font-size:12px; color:var(--ink-500);">Enregistré dans le dépôt GitHub • Extractible vers Drive</span>
+              <button class="btn btn-primary" type="button" onclick="openPrefilledGitHubIssue()">Publier sur GitHub ↗</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+            <h3 style="margin:0;">Discussions &amp; Arbitrages enregistrés</h3>
+            <span id="gh-issues-count" class="badge badge-navy">Chargement…</span>
+          </div>
+          <div id="gh-issues-list" style="max-height:360px; overflow-y:auto;"></div>
+        </div>
+      </div>
+
       <div class="grid-2">
         <div class="card">
-          <h3>Notes de séance &amp; Arbitrages (Commission / DTN)</h3>
-          <p>Ajoutez vos remarques, points à arbitrer ou validations au fil de la réunion. Les notes restent enregistrées dans votre navigateur et peuvent être exportées.</p>
+          <h3>Bloc-notes personnel (local)</h3>
+          <p>Notes privées enregistrées uniquement dans votre navigateur, exportables en JSON avec vos simulations tarifaires.</p>
           <div style="display:flex; gap:8px; margin:12px 0;">
-            <input type="text" id="note-input" placeholder="Ex: Valider le seuil à 10 chars pour les petites EFCV..." style="flex:1; padding:8px 10px; border:1px solid var(--border); border-radius:6px; font-size:13.5px;" />
+            <input type="text" id="note-input" placeholder="Ex : Penser à vérifier le coût des drapeaux..." style="flex:1; padding:8px 10px; border:1px solid var(--border); border-radius:6px; font-size:13.5px;" />
             <button class="btn btn-primary btn-sm" type="button" onclick="addNote()">Ajouter</button>
           </div>
           <div id="notes-list" style="margin-top:8px;"></div>
           <div style="display:flex; gap:8px; margin-top:14px; flex-wrap:wrap;">
-            <button class="btn btn-sm" type="button" onclick="exportWorkspaceJSON()">Exporter les arbitrages (.json)</button>
+            <button class="btn btn-sm" type="button" onclick="exportWorkspaceJSON()">Exporter en .json</button>
             <button class="btn btn-sm" type="button" onclick="clearNotes()">Effacer les notes locales</button>
           </div>
         </div>
 
         <div class="card card-sand">
-          <h3>Partager &amp; faire évoluer ce mini-site</h3>
-          <p><strong>1. Partage via Google Drive :</strong> ce fichier HTML est 100 % autonome (aucune dépendance externe, fonctionne hors ligne). Déposé dans votre dossier Drive <code>FFCV LABELLISATION</code>, il peut être téléchargé et ouvert d'un double-clic par tout membre de la Commission ou le DTN.</p>
-          <p><strong>2. Visualisation directe en ligne :</strong> Google Drive n'exécute pas directement le HTML dans sa visionneuse interne. Pour un lien web cliquable sans téléchargement, ce même fichier peut être publié gratuitement sur <strong>GitHub Pages</strong> ou un espace web <strong>ffcv.org</strong>.</p>
-          <p><strong>3. Mettre à jour facilement :</strong> toutes les données (documents, tarifs, articles, critères d'audit, jalons d'avancement) sont regroupées dans le bloc <code>PROJECT_DATA</code> au début du script en bas de ce fichier, pour des mises à jour rapides au fil de l'avancement du projet.</p>
+          <h3>Partager &amp; consolider vers Google Drive</h3>
+          <p><strong>1. Consultation directe :</strong> ce mini-site est publié sur <strong>GitHub Pages</strong> (accessible sans compte ni téléchargement) et copié dans votre dossier Google Drive <code>FFCV LABELLISATION</code>.</p>
+          <p><strong>2. Remontée des arbitrages :</strong> chaque membre de la Commission ou le DTN peut publier ses remarques et arbitrages via le fil GitHub ci-dessus ; ils apparaissent immédiatement pour tout le groupe.</p>
+          <p><strong>3. Rapatriement vers Drive :</strong> à tout moment après une réunion, il suffit de demander la consolidation des issues GitHub pour générer un compte rendu mis à jour directement dans votre dossier Google Drive.</p>
         </div>
       </div>
     </section>
@@ -2416,6 +2479,92 @@
     }
 
     /* =========================================================================
+       GITHUB ISSUES — FIL PARTAGÉ COMMISSION / DTN
+       ========================================================================= */
+    const GH_REPO = "charavoileeks44-glitch/ffcv-labellisation-2027";
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function openPrefilledGitHubIssue() {
+      const topic = document.getElementById("gh-topic").value;
+      const type = document.getElementById("gh-type").value;
+      const titleInput = document.getElementById("gh-title").value.trim();
+      const bodyInput = document.getElementById("gh-body").value.trim();
+
+      const title = titleInput ? `[${topic}] ${titleInput}` : `[${topic}] Remarque Commission / DTN`;
+      const body = [
+        `**Thématique :** ${topic}`,
+        `**Nature :** ${type}`,
+        "",
+        bodyInput || "_Décrivez ici votre remarque, proposition ou décision d'arbitrage._",
+        "",
+        "---",
+        "_Soumis depuis le Portail Labellisation FFCV 2027_"
+      ].join("\n");
+
+      const url = `https://github.com/${GH_REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}&labels=${encodeURIComponent(type)}`;
+      window.open(url, "_blank", "noopener");
+    }
+
+    async function loadGitHubIssues() {
+      const listEl = document.getElementById("gh-issues-list");
+      const countEl = document.getElementById("gh-issues-count");
+      if (!listEl || !countEl) return;
+      countEl.textContent = "Chargement…";
+      try {
+        const res = await fetch(`https://api.github.com/repos/${GH_REPO}/issues?state=all&per_page=30`, {
+          headers: { "Accept": "application/vnd.github+json" }
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = (await res.json()).filter(it => !it.pull_request);
+        countEl.textContent = data.length + (data.length > 1 ? " échanges" : " échange");
+
+        if (!data.length) {
+          listEl.innerHTML = `<div style="font-size:13.5px; color:var(--ink-500); padding:14px 0;">Aucune remarque ni arbitrage déposé pour le moment. Utilisez le formulaire ci-contre pour ouvrir le premier point de discussion.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = data.map(it => {
+          const dt = new Date(it.created_at).toLocaleDateString("fr-FR");
+          const labelsHtml = (it.labels || []).map(l => {
+            const cls = l.name === "arbitrage" ? "badge-coral" : l.name === "valide" ? "badge-green" : l.name === "a-discuter" ? "badge-amber" : "badge-navy";
+            return `<span class="badge ${cls}" style="font-size:11px; padding:2px 7px;">${escapeHtml(l.name)}</span>`;
+          }).join(" ");
+          const stateBadge = it.state === "open"
+            ? `<span class="badge badge-green" style="font-size:11px; padding:2px 7px;">Ouvert</span>`
+            : `<span class="badge badge-slate" style="font-size:11px; padding:2px 7px;">Clôturé</span>`;
+          const snippet = (it.body || "").replace(/\*\*[^*]+\*\*/g, "").replace(/\s+/g, " ").trim().slice(0, 150);
+
+          return `
+            <div style="padding:11px 0; border-bottom:1px solid var(--border-soft);">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                <a href="${it.html_url}" target="_blank" rel="noopener" style="font-weight:700; color:var(--navy-900); text-decoration:none; font-size:14px;">
+                  #${it.number} ${escapeHtml(it.title)}
+                </a>
+                ${stateBadge}
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:5px; margin:5px 0;">${labelsHtml}</div>
+              ${snippet ? `<div style="font-size:12.5px; color:var(--ink-700); margin-bottom:4px;">${escapeHtml(snippet)}${it.body && it.body.length > 150 ? "…" : ""}</div>` : ""}
+              <div style="display:flex; justify-content:space-between; font-size:11.5px; color:var(--ink-400);">
+                <span>Par ${escapeHtml(it.user && it.user.login)} • ${dt} • ${it.comments} rép.</span>
+                <a href="${it.html_url}" target="_blank" rel="noopener" style="color:var(--blue-600); font-weight:600; text-decoration:none;">Répondre ↗</a>
+              </div>
+            </div>
+          `;
+        }).join("");
+      } catch (err) {
+        countEl.textContent = "Hors ligne";
+        listEl.innerHTML = `<div style="font-size:13px; color:var(--ink-500); padding:10px 0;">Fil GitHub indisponible hors ligne ou bloqué par votre réseau. <a href="https://github.com/${GH_REPO}/issues" target="_blank" rel="noopener">Ouvrir directement sur GitHub ↗</a></div>`;
+      }
+    }
+
+    /* =========================================================================
        INIT
        ========================================================================= */
     initAuditDefaults();
@@ -2426,6 +2575,7 @@
     renderReglement("");
     renderDriveDocs();
     renderNotes();
+    loadGitHubIssues();
   </script>
 </body>
 </html>
