@@ -1,0 +1,2431 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FFCV — Dispositif de Labellisation des Structures 2027 | CAP 2028 ENSEMBLE</title>
+  <meta name="description" content="Portail de présentation et de travail de la Commission Développement et du DTN sur le processus de labellisation des structures de la Fédération Française de Char à Voile (FFCV) 2027." />
+  <style>
+    :root {
+      --navy-950: #071930;
+      --navy-900: #0B2545;
+      --navy-800: #133A63;
+      --blue-600: #1D5B8C;
+      --blue-500: #2874AD;
+      --blue-100: #E6F0F8;
+      --blue-50: #F2F7FB;
+      --sand-50: #FAF9F6;
+      --sand-100: #F3F0E8;
+      --sand-200: #E5DFD2;
+      --surface: #FFFFFF;
+      --ink-900: #162231;
+      --ink-700: #334357;
+      --ink-500: #5B6B7F;
+      --ink-400: #8594A6;
+      --border: #DCE3EC;
+      --border-soft: #EBF0F5;
+      --green-700: #166547;
+      --green-100: #E3F5EC;
+      --amber-700: #9A5504;
+      --amber-100: #FEF3DC;
+      --coral-700: #B83D1F;
+      --coral-600: #D95333;
+      --coral-100: #FCEAE5;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-xs: 0 1px 2px rgba(11, 37, 69, 0.05);
+      --shadow-sm: 0 2px 8px rgba(11, 37, 69, 0.06);
+      --shadow-md: 0 8px 24px rgba(11, 37, 69, 0.08);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.58;
+      color: var(--ink-900);
+      background: var(--sand-50);
+    }
+
+    /* Header & Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 37, 69, 0.97);
+      backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .header-top {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #1D5B8C, #0E345A);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: #B4CBE0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-header {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-header:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.38);
+    }
+
+    .btn-header.primary {
+      background: var(--coral-600);
+      border-color: var(--coral-600);
+    }
+
+    .btn-header.primary:hover {
+      background: #C44628;
+    }
+
+    .nav-bar {
+      background: var(--navy-950);
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .nav-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-inner::-webkit-scrollbar { display: none; }
+
+    .nav-tab {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #A9C0D8;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 11px 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 2.5px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-tab:hover {
+      color: #FFFFFF;
+    }
+
+    .nav-tab.active {
+      color: #FFFFFF;
+      border-bottom-color: var(--coral-600);
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Band */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 60%, var(--blue-600) 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 32px 32px 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9EC5E5;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(22px, 3vw, 32px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+      max-width: 820px;
+    }
+
+    .hero p {
+      margin: 0 0 22px;
+      color: #DCE8F4;
+      font-size: 15.5px;
+      max-width: 780px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      font-size: 13px;
+      color: #C4D9EC;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 16px;
+    }
+
+    .hero-meta strong {
+      color: #FFFFFF;
+    }
+
+    /* Typography & Section Headings */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 28px 0 14px;
+    }
+
+    .section-head:first-child {
+      margin-top: 0;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 750;
+      letter-spacing: -0.015em;
+      color: var(--navy-900);
+    }
+
+    .section-head p {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--ink-500);
+    }
+
+    /* Grids & Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .card-sand {
+      background: var(--sand-100);
+      border: 1px solid var(--sand-200);
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .card p {
+      margin: 0 0 10px;
+      color: var(--ink-700);
+      font-size: 14px;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-500);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--navy-900);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .kpi-note {
+      font-size: 12.5px;
+      color: var(--ink-500);
+      margin-top: 4px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-navy { background: var(--blue-100); color: var(--navy-900); }
+    .badge-green { background: var(--green-100); color: var(--green-700); }
+    .badge-amber { background: var(--amber-100); color: var(--amber-700); }
+    .badge-coral { background: var(--coral-100); color: var(--coral-700); }
+    .badge-slate { background: var(--sand-100); color: var(--ink-700); }
+
+    /* Lists */
+    .clean-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: var(--ink-700);
+      font-size: 14px;
+    }
+
+    .clean-list li {
+      margin-bottom: 6px;
+    }
+
+    .clean-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Process Timeline */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      position: relative;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--navy-900);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .step-card h4 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-500);
+      line-height: 1.48;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-xs);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--blue-50);
+      color: var(--navy-900);
+      font-weight: 700;
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--border-soft);
+      color: var(--ink-700);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .row-total td {
+      background: var(--sand-100);
+      font-weight: 700;
+      color: var(--navy-900);
+      border-top: 1.5px solid var(--border);
+    }
+
+    /* Buttons & Controls */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-900);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--blue-50);
+      border-color: var(--blue-500);
+      color: var(--navy-900);
+    }
+
+    .btn-primary {
+      background: var(--navy-900);
+      border-color: var(--navy-900);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-800);
+      border-color: var(--navy-800);
+      color: #FFFFFF;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12.5px;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      background: var(--sand-100);
+      border: 1px solid var(--sand-200);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-700);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn.active {
+      background: var(--surface);
+      color: var(--navy-900);
+      box-shadow: var(--shadow-xs);
+    }
+
+    /* Audit Simulator */
+    .audit-summary-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .audit-select {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-900);
+      cursor: pointer;
+    }
+
+    .audit-select.st-conforme { background: var(--green-100); border-color: #A7DFC2; color: var(--green-700); }
+    .audit-select.st-partiel { background: var(--amber-100); border-color: #F4CF87; color: var(--amber-700); }
+    .audit-select.st-non { background: var(--coral-100); border-color: #F1B3A4; color: var(--coral-700); }
+
+    .block-banner {
+      background: var(--navy-900);
+      color: #FFFFFF;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .block-banner.elim {
+      background: #7A2312;
+    }
+
+    /* Finance Inputs */
+    .param-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-700);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .field input[type="number"],
+    .field input[type="text"],
+    .field select,
+    .field textarea {
+      font-family: inherit;
+      font-size: 14px;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink-900);
+    }
+
+    .field input[type="range"] {
+      width: 100%;
+      accent-color: var(--blue-600);
+    }
+
+    /* Bar visual */
+    .bar-track {
+      height: 10px;
+      background: var(--sand-100);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--blue-600);
+      transition: width 0.25s ease;
+    }
+
+    .bar-fill.green { background: var(--green-700); }
+    .bar-fill.coral { background: var(--coral-600); }
+    .bar-fill.amber { background: #D98218; }
+
+    /* Accordion for Regulation */
+    .accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .acc-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .acc-trigger {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 14px 16px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--navy-900);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .acc-trigger:hover {
+      background: var(--blue-50);
+    }
+
+    .acc-body {
+      display: none;
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 14px;
+      color: var(--ink-700);
+    }
+
+    .acc-item.open .acc-body {
+      display: block;
+      padding-top: 12px;
+    }
+
+    .acc-chevron {
+      font-size: 12px;
+      color: var(--ink-500);
+      transition: transform 0.15s ease;
+    }
+
+    .acc-item.open .acc-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Callout */
+    .callout {
+      border-left: 3.5px solid var(--blue-600);
+      background: var(--blue-50);
+      padding: 14px 16px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 14px;
+      color: var(--ink-900);
+      margin: 14px 0;
+    }
+
+    .callout.warn {
+      border-left-color: var(--coral-600);
+      background: var(--coral-100);
+    }
+
+    .callout.ok {
+      border-left-color: var(--green-700);
+      background: var(--green-100);
+    }
+
+    /* Drive doc cards */
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .doc-card:hover {
+      border-color: var(--blue-500);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .doc-type {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 4px;
+      width: fit-content;
+    }
+
+    .doc-docx { background: #E3EEFA; color: #164E87; }
+    .doc-xlsx { background: #E2F4EA; color: #146341; }
+
+    /* Tracker items */
+    .tracker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .tracker-row:last-child { border-bottom: none; }
+
+    /* Footer */
+    footer {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--ink-500);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .kpi-grid, .audit-summary-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3, .param-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .header-top { padding: 10px 14px; }
+      .brand-sub { display: none; }
+      .btn-header span.hide-sm { display: none; }
+      main { padding: 18px 14px 48px; }
+      .hero { padding: 22px 18px; }
+      .kpi-grid, .grid-2, .grid-3, .timeline, .audit-summary-bar, .param-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      .site-header, .no-print { display: none !important; }
+      .tab-panel { display: block !important; page-break-after: always; }
+      body { background: #FFFFFF; font-size: 12px; }
+      .card, .table-wrap { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M5 19L19 19" stroke="#9EC5E5" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M12 3L17.5 16.5H8.5L12 3Z" fill="#FFFFFF"/>
+            <path d="M11 6.5L6 16.5H8.2L11 6.5Z" fill="#D95333"/>
+            <circle cx="8" cy="19" r="1.6" fill="#FFFFFF"/>
+            <circle cx="16.5" cy="19" r="1.6" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">FFCV — Labellisation des Structures 2027</div>
+          <div class="brand-sub">Projet fédéral CAP 2028 ENSEMBLE • Commission Développement &amp; DTN</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="btn-header" href="https://drive.google.com/drive/folders/1ZIzFqEbhAg6XNI1sDXKdf1ygTAcxu6Bg" target="_blank" rel="noopener">
+          <span>Dossier Drive</span>
+        </a>
+        <button class="btn-header primary" type="button" onclick="window.print()">
+          <span>Imprimer / PDF</span>
+        </button>
+      </div>
+    </div>
+    <nav class="nav-bar" aria-label="Navigation principale">
+      <div class="nav-inner" id="nav-tabs">
+        <button class="nav-tab active" data-tab="overview">1. Vue d'ensemble</button>
+        <button class="nav-tab" data-tab="architecture">2. Architecture &amp; Labels</button>
+        <button class="nav-tab" data-tab="audit">3. Simulateur d'Audit (Ann. 1)</button>
+        <button class="nav-tab" data-tab="services">4. Charte &amp; Services (Ann. 3)</button>
+        <button class="nav-tab" data-tab="finance">5. Modèle Financier &amp; ROI</button>
+        <button class="nav-tab" data-tab="reglement">6. Règlement &amp; Bilan (Ann. 2)</button>
+        <button class="nav-tab" data-tab="docs">7. Sources Drive &amp; Suivi</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ========================================================= -->
+    <!-- TAB 1: OVERVIEW -->
+    <!-- ========================================================= -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="hero">
+        <div class="hero-eyebrow">Fédération Française de Char à Voile • Document de travail 2027</div>
+        <h1>Refonte du dispositif national de labellisation des structures</h1>
+        <p>
+          Dans le cadre de <strong>CAP 2028 ENSEMBLE</strong>, la labellisation devient un levier structurant de qualité, de sécurité sur l'estran et de développement du nombre de licenciés. Ce portail rassemble l'ensemble du dossier consolidé pour les échanges entre la <strong>Commission Développement</strong> et le <strong>DTN</strong>.
+        </p>
+        <div class="hero-meta">
+          <span><strong>Statut :</strong> Version consolidée 2027</span>
+          <span><strong>Périmètre :</strong> Associations affiliées, écoles commerciales &amp; municipales, clubs hybrides</span>
+          <span><strong>Cycle :</strong> Validité 3 ans avec maintien annuel</span>
+          <span><strong>Livrables :</strong> 6 documents sources sur Google Drive</span>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Architecture</div>
+          <div class="kpi-value">4 étages</div>
+          <div class="kpi-note">Socle commun, Niv. 1, 2 Labels Métiers cumulables, 3 Mentions</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Audit unifié</div>
+          <div class="kpi-value">100 pts</div>
+          <div class="kpi-note">Seuil ≥ 75 pts + 100 % sécurité [ELIM] • Contrat progrès 65–74 pts</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Cycle &amp; Contrôle</div>
+          <div class="kpi-value">3 ans</div>
+          <div class="kpi-note">Maintien annuel via affiliation + Bilan d'activité (Annexe 2)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Équilibre cible</div>
+          <div class="kpi-value">65 structures</div>
+          <div class="kpi-note">Dispositif auto-financé (+4 175 € / 3 ans avec 30 % co-fin.)</div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2>Enjeux stratégiques par partie prenante</h2>
+          <p>Positionnement issu du cadrage __RAF_2027__ et consolidé dans la Charte d'engagements réciproques.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge badge-navy" style="margin-bottom:10px;">Licenciés &amp; Grand public</span>
+          <h3>Confiance et lisibilité</h3>
+          <ul class="clean-list">
+            <li>Assurance d'un environnement sécurisé conforme aux Recommandations n°1 &amp; n°2.</li>
+            <li>Garantie de conditions d'accueil, de matériel et d'encadrement vérifiées.</li>
+            <li>Identification immédiate des spécialités (École, Sport, Para Sport, Glisses aérotractées, Autonome).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="badge badge-green" style="margin-bottom:10px;">Clubs &amp; Écoles</span>
+          <h3>Attractivité et retour sur investissement</h3>
+          <ul class="clean-list">
+            <li>Reconnaissance fédérale et marque de qualité opposable aux mairies et préfectures (AOT/DSP).</li>
+            <li>Services concrets dès 2027 : centrale de remises, visibilité Offices de Tourisme, bourse à l'emploi.</li>
+            <li>Bonification des dossiers de subventions (ANS, collectivités) et kit signalétique inclus sur 3 ans.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="badge badge-amber" style="margin-bottom:10px;">Fédération (FFCV)</span>
+          <h3>Pilotage et crédibilité institutionnelle</h3>
+          <ul class="clean-list">
+            <li>Outil stratégique pour développer la prise de licences et de titres temporaires.</li>
+            <li>Image de sérieux auprès des administrations de tutelle, préfectures maritimes et rectorats.</li>
+            <li>Déconcentration possible de l'instruction terrain vers les Ligues régionales conventionnées.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2>Déroulé de la procédure d'instruction et de gouvernance</h2>
+          <p>Processus complet aligné sur la campagne annuelle d'affiliation (Article 8 du Règlement).</p>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h4>Campagne &amp; Dépôt</h4>
+          <p>Ouverture concomitante à l'affiliation. Dossier dématérialisé sur l'Espace Structure : Bilan N-1 (Ann. 2), formulaire, justificatifs et déclaration sur l'honneur.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h4>Avis Ligue (30 j)</h4>
+          <p>Consultation de la Ligue régionale (et CD) sur l'ancrage territorial. Avis réputé favorable passé 30 jours. Régime conventionné possible avec visite terrain (1/3 du parc/an).</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h4>Audit &amp; Commission</h4>
+          <p>Instruction par la Commission Nationale de Labellisation via la grille unifiée sur 100 points (Ann. 1). Pièces complémentaires ou visite sur site si nécessaire.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h4>Décision &amp; Dotation</h4>
+          <p>Notification écrite : <strong>Favorable (3 ans)</strong>, <strong>Contrat de progrès (6–12 mois)</strong> ou Refus motivé (recours possible sous 1 mois). Envoi du kit signalétique.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">5</div>
+          <h4>Maintien annuel</h4>
+          <p>Conditionné chaque saison à : (1) renouvellement d'affiliation/convention, (2) saisie du Bilan annuel, (3) respect continu des critères sécurité &amp; encadrement.</p>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2>Suivi d'avancement du chantier (Commission Développement &amp; DTN)</h2>
+          <p>Cliquez sur le statut d'un chantier pour le mettre à jour pendant vos réunions (sauvegardé localement).</p>
+        </div>
+      </div>
+      <div class="card" id="overview-tracker"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: ARCHITECTURE & LABELS -->
+    <!-- ========================================================= -->
+    <section id="tab-architecture" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2>Architecture en 4 composantes complémentaires</h2>
+          <p>Un dispositif pensé pour reconnaître la diversité réelle des acteurs sans créer de hiérarchie artificielle entre enseignement touristique et pratique sportive.</p>
+        </div>
+      </div>
+
+      <div class="card card-sand" style="margin-bottom: 18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h3 style="margin:0;">Socle Commun obligatoire (Article 3 — Clause de recevabilité)</h3>
+          <span class="badge badge-coral">100 % éliminatoire</span>
+        </div>
+        <p style="margin-bottom:12px;">Le non-respect d'un seul de ces 8 critères rend toute demande de labellisation immédiatement irrecevable :</p>
+        <div class="grid-2" style="gap:10px;">
+          <div>
+            <ul class="clean-list" style="margin-top:0;">
+              <li><strong>Statut administratif :</strong> affilié FFCV (bureau ≥ 3 licenciés pour asso) ou conventionné, situation financière régulière.</li>
+              <li><strong>Titres fédéraux :</strong> délivrance systématique d'une licence ou titre fédéral d'initiation à tous les pratiquants.</li>
+              <li><strong>Site autorisé :</strong> conformité réglementaire locale et partage du domaine public maritime/terrestre.</li>
+              <li><strong>Sécurité &amp; Rec. n°1 et n°2 :</strong> Code du sport, balisage estran, priorité piétons, affichage obligatoire, DSI (radio/tél + trousse).</li>
+            </ul>
+          </div>
+          <div>
+            <ul class="clean-list" style="margin-top:0;">
+              <li><strong>Flotte &amp; EPI :</strong> flotte adaptée et entretenue (registre de maintenance à jour), casques homologués CE, chaussures fermées.</li>
+              <li><strong>Encadrement :</strong> qualifié, licencié, conforme aux prérogatives de diplômes et aux obligations d'honorabilité.</li>
+              <li><strong>Assurance &amp; sinistralité :</strong> RC conforme (contrat fédéral ou équivalent) et sinistralité compatible.</li>
+              <li><strong>Environnement :</strong> gestion respectueuse de l'estran, du pied de dune et de la faune littorale.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <h3 style="margin:0;">Niveau 1 — Label « Club Affilié FFCV » (Article 4)</h3>
+          <span class="badge badge-navy">Associations affiliées • 30 € / an</span>
+        </div>
+        <p>Reconnaissance fondamentale destinée à structurer toute association affiliée respectant les fondamentaux fédéraux au bénéfice de ses membres.</p>
+        <div class="grid-3" style="margin-top:12px;">
+          <div style="background:var(--sand-50); padding:12px; border-radius:8px; border:1px solid var(--border-soft);">
+            <strong>Conditions complémentaires</strong>
+            <ul class="clean-list">
+              <li>Respect intégral du Socle Commun.</li>
+              <li>Désignation formelle d'un Responsable Technique licencié.</li>
+              <li>Au moins 1 encadrant titulaire de l'Animateur Fédéral (ou supérieur) en cadre bénévole.</li>
+            </ul>
+          </div>
+          <div style="background:var(--sand-50); padding:12px; border-radius:8px; border:1px solid var(--border-soft);">
+            <strong>Signalétique incluse (3 ans)</strong>
+            <ul class="clean-list">
+              <li>Plaque officielle 30×30 cm « Club Affilié FFCV ».</li>
+            </ul>
+          </div>
+          <div style="background:var(--sand-50); padding:12px; border-radius:8px; border:1px solid var(--border-soft);">
+            <strong>Valorisation &amp; Services</strong>
+            <ul class="clean-list">
+              <li>Référencement sur ffcv.org.</li>
+              <li>Accès à l'assurance groupe, boîte à outils juridique et bourse à l'emploi.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2>Niveau 2 — Labels Métiers « Activités » (Non hiérarchisés &amp; Cumulables)</h2>
+          <p>Une association affiliée peut cumuler les deux labels (Club Hybride) avec 50 % de remise sur le second label.</p>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-bottom:22px;">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:10px;">
+            <h3 style="margin:0;">École Française de Char à Voile (EFCV)</h3>
+            <span class="badge badge-navy">300 € / an</span>
+          </div>
+          <p><strong>Public cible :</strong> Structures commerciales, municipales ou associatives dédiées à l'accueil tout public, la découverte, les stages vacances, le loisir touristique et les scolaires.</p>
+          <ul class="clean-list">
+            <li><strong>Offre :</strong> prestations structurées et affichées, adaptées à la saisonnalité réelle du site (estivale ou annuelle).</li>
+            <li><strong>Flotte :</strong> 10 à 12 chars minimum (dérogation motivée possible pour mono-encadrant), registre de maintenance à jour.</li>
+            <li><strong>Direction technique :</strong> RTQ licencié titulaire d'un diplôme d'État niv. 4 Char à voile (BEES 1° / BPJEPS).</li>
+            <li><strong>Encadrement rémunéré :</strong> strictement conforme à l'art. L. 212-1 (BEES/BPJEPS ≤ 12 chars, ou diplôme tiers + CQP Initiateur ≤ 8 chars, ≥ 8 ans, ≤ 6 Beaufort).</li>
+            <li><strong>Pédagogie :</strong> utilisation systématique du Livret du Pilote (niveaux 1 à 4) et délivrance des titres fédéraux.</li>
+          </ul>
+          <div class="callout" style="margin-bottom:0;">
+            <strong>Pack 3 ans :</strong> Plaque 30×30 cm + 3 drapeaux 1,5×1,5 m + 1 roll stop + 1 kit balisage + appui AOT/Offices de Tourisme.
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:10px;">
+            <h3 style="margin:0;">École de Sport &amp; Club Compétition</h3>
+            <span class="badge badge-green">150 € / an</span>
+          </div>
+          <p><strong>Public cible :</strong> Réservé aux associations affiliées développant la pratique régulière à l'année, la progression sportive, la compétition et l'animation de la vie fédérale.</p>
+          <ul class="clean-list">
+            <li><strong>Rythme :</strong> au moins 1 séance hebdomadaire encadrée (entraînement, perfectionnement ou loisir structuré).</li>
+            <li><strong>Moyens &amp; effectifs :</strong> ≥ 5 chars opérationnels et ≥ 5 licenciés pratiquants réguliers.</li>
+            <li><strong>Encadrement :</strong> bénévole (≥ 1 Animateur ou Moniteur Fédéral licencié sous l'autorité du RT) ou rémunéré conforme art. L. 212-1.</li>
+            <li><strong>Compétition :</strong> participation effective à au moins 1 étape territoriale (Départementale / Ligue) ou nationale.</li>
+            <li><strong>Vie fédérale :</strong> ≥ 2 actions/saison (organisation compétition, journées à thème / baptêmes, instances Ligue/CD, formation cadres/officiels).</li>
+          </ul>
+          <div class="callout ok" style="margin-bottom:0;">
+            <strong>Pack 3 ans :</strong> Plaque 30×30 cm + 3 drapeaux 1×1 m + 1 roll stop + 1 kit balisage + bonification dossiers ANS.
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2>Mentions Complémentaires Transversales (Article 6)</h2>
+          <p>Cumulables, sans surcoût de cotisation (0 €), adossées à un label de Niveau 1 ou de Niveau 2.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge badge-navy" style="margin-bottom:8px;">Mention M1</span>
+          <h3>Para Sport / Handi-Char</h3>
+          <p>Accueil inclusif ou spécifique des publics en situation de handicap (référentiels CPSF, Handisport, Sport Adapté).</p>
+          <ul class="clean-list">
+            <li>Locaux accessibles (sanitaires, vestiaires, accueil) et cheminements vers la zone de roulage.</li>
+            <li>Matériel adapté conforme (autonomie ou biplace sécurisé).</li>
+            <li>Démarche pédagogique inclusive / entre pairs.</li>
+            <li>Éducateur DE (L. 212-1) ou moniteur fédéral bénévole formé handicap (CPSF).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="badge badge-amber" style="margin-bottom:8px;">Mention M2</span>
+          <h3>Pratiques Alternatives &amp; Glisses Aérotractées</h3>
+          <p>Valorise les disciplines complémentaires au char assis classique : Classe 8 (Kite-Buggy), Mountainboard, Speed Sail, Wing sur roues.</p>
+          <ul class="clean-list">
+            <li>Supports explicitement identifiés et matériel dédié entretenu.</li>
+            <li>Compétences et prérogatives spécifiques de l'encadrement (ailes de traction).</li>
+            <li>Protocole de sécurité et zonage estran dédiés (décollage/atterrissage, couloirs, EPI renforcés).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="badge badge-green" style="margin-bottom:8px;">Mention M3</span>
+          <h3>Pratique Autonome Coachée</h3>
+          <p>Cadre sécurisé et accompagné pour les pilotes autonomes (matériel école ou personnel) souhaitant progresser.</p>
+          <ul class="clean-list">
+            <li>Contrôle préalable du Niveau 4 (Brevet de Pilote) ou évaluation validée par le RTQ.</li>
+            <li>Moniteur qualifié sur zone : briefing météo/estran, réglages, coaching, débriefing.</li>
+            <li>Inclusion complète des pilotes dans le DSI et le périmètre balisé.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: AUDIT SIMULATOR (ANNEXE 1) -->
+    <!-- ========================================================= -->
+    <section id="tab-audit" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2>Simulateur de la Grille d'Audit Nationale (Annexe 1)</h2>
+          <p>Version interactive fidèle au fichier Excel <code>Grille_Audit_Nationale_Labellisation_FFCV_2027.xlsx</code>. Testez en direct les seuils et critères éliminatoires.</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <div class="pill-group" id="audit-profile-pills">
+            <button class="pill-btn active" data-profile="efcv">EFCV (Tronc + C1)</button>
+            <button class="pill-btn" data-profile="sport">École de Sport (Tronc + C2)</button>
+            <button class="pill-btn" data-profile="hybride">Hybride (C1 + C2)</button>
+          </div>
+          <button class="btn btn-sm" type="button" onclick="applyAuditPreset('ok')">Scénario Favorable</button>
+          <button class="btn btn-sm" type="button" onclick="applyAuditPreset('progress')">Contrat de progrès</button>
+          <button class="btn btn-sm" type="button" onclick="applyAuditPreset('reset')">Réinitialiser</button>
+        </div>
+      </div>
+
+      <div class="audit-summary-bar" id="audit-kpis"></div>
+
+      <div id="audit-tables-container"></div>
+
+      <div class="section-head" style="margin-top:28px;">
+        <div>
+          <h2>Contrôle des Mentions Complémentaires</h2>
+          <p>Tous les critères d'une mention sollicitée doivent être « Conforme » pour la valider.</p>
+        </div>
+      </div>
+      <div class="grid-3" id="audit-mentions-container"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: CHARTE & SERVICES (ANNEXE 3) -->
+    <!-- ========================================================= -->
+    <section id="tab-services" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2>Charte d'Engagements Réciproques &amp; Catalogue de Services (Annexe 3)</h2>
+          <p>Un contrat de confiance équilibré : efforts de conformité de la structure contre services concrets et mesurables de la FFCV.</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:22px;">
+        <div class="card">
+          <span class="badge badge-navy" style="margin-bottom:8px;">Partie 1.1</span>
+          <h3>Engagements de la structure labellisée (3 ans)</h3>
+          <ul class="clean-list">
+            <li><strong>Conformité &amp; sécurité :</strong> respect continu du Code du sport, Rec. n°1 &amp; n°2, quotas, registre de maintenance et honorabilité.</li>
+            <li><strong>Traçabilité &amp; vie fédérale :</strong> délivrance systématique d'une licence ou titre fédéral, usage du Livret du Pilote, saisie annuelle du Bilan d'activité.</li>
+            <li><strong>Image &amp; réseau :</strong> affichage de la signalétique officielle en bon état, respect de la charte graphique et des contreparties partenaires.</li>
+            <li><strong>Transparence &amp; audit :</strong> accueil des référents FFCV/Ligue et signalement sans délai de tout changement substantiel (RTQ, site, flotte, sinistre).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="badge badge-green" style="margin-bottom:8px;">Partie 1.2</span>
+          <h3>Engagements fermes de la FFCV</h3>
+          <ul class="clean-list">
+            <li><strong>ROI garanti :</strong> délivrer chaque année l'intégralité du <em>Socle Garanti dès 2027</em>, proportionnellement au label détenu.</li>
+            <li><strong>Défense territoriale :</strong> porter la reconnaissance des labels auprès des collectivités, préfectures, rectorats et Offices de Tourisme.</li>
+            <li><strong>Protection de la marque :</strong> contrôler l'usage abusif des logos/appellations par des structures non labellisées ou radiées.</li>
+            <li><strong>Écoute du réseau :</strong> consulter annuellement les structures (associations et professionnels) sur les services, tarifs et outils.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2>Matrice des 5 piliers de services</h2>
+          <p>Distinction claire entre les engagements fermes à moyens constants (2027) et la feuille de route 2028–2029.</p>
+        </div>
+        <div class="pill-group" id="service-horizon-pills">
+          <button class="pill-btn active" data-horizon="all">Vue complète (2027 + 2028–29)</button>
+          <button class="pill-btn" data-horizon="2026">Socle Garanti 2027 uniquement</button>
+          <button class="pill-btn" data-horizon="2028">Cible 2028–2029 uniquement</button>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:22px;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:17%;">Pilier de service</th>
+              <th class="col-2026">Socle Garanti dès 2027 (Engagement ferme)</th>
+              <th class="col-2028">Développements Cibles 2028–2029</th>
+              <th>Club Affilié</th>
+              <th>EFCV</th>
+              <th>École de Sport</th>
+            </tr>
+          </thead>
+          <tbody id="services-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2>Principes d'équilibre financier &amp; transparence (Partie 3)</h2>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>1. Amortissement sur le cycle de 3 ans</h3>
+          <p>Cotisation et kit signalétique calibrés sur le cycle triennal, évitant les frais de renouvellement superflus chaque année.</p>
+          <h3 style="margin-top:14px;">2. Tarification différenciée et dégressive</h3>
+          <p>Distinction Niveau 1 / Niveau 2 et <strong>remise de 50 % sur le second label</strong> pour les clubs hybrides cumulant EFCV et École de Sport.</p>
+        </div>
+        <div class="card">
+          <h3>3. Co-financement partenarial</h3>
+          <p>Réduction du reste à charge via le co-financement des kits signalétiques et tenues par des partenaires institutionnels ou privés.</p>
+          <h3 style="margin-top:14px;">4. Clause de révision annuelle en AG</h3>
+          <p>Bilan annuel d'effectivité des services présenté en Assemblée Générale ; ajustement des contreparties si un service du Socle Garanti n'est pas délivré.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 5: FINANCIAL SIMULATOR & ROI -->
+    <!-- ========================================================= -->
+    <section id="tab-finance" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2>Simulateur Budgétaire FFCV &amp; ROI Structures</h2>
+          <p>Calculs dynamiques identiques à <code>Simulation_Grille_Tarifaire_Labellisation_FFCV_2027.xlsx</code>. Ajustez les paramètres pour tester vos hypothèses en séance.</p>
+        </div>
+        <button class="btn btn-sm" type="button" onclick="resetFinanceParams()">Rétablir les hypothèses 2027</button>
+      </div>
+
+      <div class="card" style="margin-bottom:20px;">
+        <h3 style="margin-bottom:14px;">Paramètres ajustables en direct</h3>
+        <div class="param-grid">
+          <div class="field">
+            <label><span>Nb Club Affilié (Niv. 1)</span><strong id="lbl-n1">20</strong></label>
+            <input type="range" id="in-n1" min="0" max="60" value="20" />
+          </div>
+          <div class="field">
+            <label><span>Nb École de Sport (Niv. 2)</span><strong id="lbl-n2s">15</strong></label>
+            <input type="range" id="in-n2s" min="0" max="50" value="15" />
+          </div>
+          <div class="field">
+            <label><span>Nb EFCV seule (Niv. 2)</span><strong id="lbl-n2e">15</strong></label>
+            <input type="range" id="in-n2e" min="0" max="50" value="15" />
+          </div>
+          <div class="field">
+            <label><span>Nb Club Hybride (EFCV + Sport)</span><strong id="lbl-nh">15</strong></label>
+            <input type="range" id="in-nh" min="0" max="50" value="15" />
+          </div>
+          <div class="field">
+            <label><span>Co-financement partenaire kits</span><strong id="lbl-cofin">30 %</strong></label>
+            <input type="range" id="in-cofin" min="0" max="70" step="5" value="30" />
+          </div>
+          <div class="field">
+            <label><span>Remise 2e label (Hybride)</span><strong id="lbl-disc">50 %</strong></label>
+            <input type="range" id="in-disc" min="0" max="80" step="5" value="50" />
+          </div>
+        </div>
+        <div class="grid-3" style="padding-top:12px; border-top:1px solid var(--border-soft);">
+          <div class="field">
+            <label for="in-fee1">Tarif annuel Niv. 1 (€)</label>
+            <input type="number" id="in-fee1" value="30" min="0" step="5" />
+          </div>
+          <div class="field">
+            <label for="in-fee2s">Tarif annuel École de Sport (€)</label>
+            <input type="number" id="in-fee2s" value="150" min="0" step="10" />
+          </div>
+          <div class="field">
+            <label for="in-fee2e">Tarif annuel EFCV (€)</label>
+            <input type="number" id="in-fee2e" value="300" min="0" step="10" />
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="finance-kpis"></div>
+
+      <div class="section-head">
+        <div>
+          <h2>Compte de résultat du dispositif FFCV (Annuel &amp; Cycle 3 ans)</h2>
+          <p>Comparaison Scénario A (0 % partenaire) vs Scénario B (avec co-financement paramétré). Frais fixes annuels : 7 500 € (portail/OT 2 500 € + audits terrain 3 000 € + outils/Livrets 2 000 €).</p>
+        </div>
+      </div>
+      <div class="table-wrap" style="margin-bottom:24px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Poste budgétaire FFCV</th>
+              <th class="num">Scénario A / an (0 % co-fin.)</th>
+              <th class="num">Scénario A (3 ans)</th>
+              <th class="num">Scénario B / an (<span id="th-cofin">30</span> % co-fin.)</th>
+              <th class="num">Scénario B (3 ans)</th>
+            </tr>
+          </thead>
+          <tbody id="finance-pl-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2>Détail par profil de structure &amp; coûts des kits physiques (cycle 3 ans)</h2>
+        </div>
+      </div>
+      <div class="table-wrap" style="margin-bottom:24px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Profil de structure</th>
+              <th class="num">Structures</th>
+              <th class="num">Tarif / an</th>
+              <th class="num">Recettes / an</th>
+              <th class="num">Kit brut (3 ans)</th>
+              <th class="num">Kit net / an</th>
+              <th class="num">Marge directe / an</th>
+            </tr>
+          </thead>
+          <tbody id="finance-profiles-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2>Retour sur investissement (ROI) côté structure labellisée</h2>
+          <p>Démonstration chiffrée (estimations prudentes) : solde net positif dès la 1re année et objectif ≥ 2× la cotisation en valeur reçue.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Poste annuel (€ / an)</th>
+              <th class="num">École Commerciale EFCV</th>
+              <th class="num">Club Hybride</th>
+              <th class="num">Club Sportif (École Sport)</th>
+              <th class="num">Club Affilié (Niv. 1)</th>
+              <th>Base de calcul</th>
+            </tr>
+          </thead>
+          <tbody id="finance-roi-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 6: REGLEMENT & BILAN (ANNEXE 2) -->
+    <!-- ========================================================= -->
+    <section id="tab-reglement" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2>Règlement Officiel de Labellisation 2027 (12 Articles)</h2>
+          <p>Version consolidée • Cliquez sur un article pour afficher son contenu détaillé.</p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="reg-search" placeholder="Filtrer les articles (ex: RTQ, 30 jours, ANS...)" style="padding:7px 11px; border:1px solid var(--border); border-radius:6px; font-size:13px; width:260px; max-width:100%;" />
+          <button class="btn btn-sm" type="button" onclick="toggleAllArticles(true)">Tout déplier</button>
+          <button class="btn btn-sm" type="button" onclick="toggleAllArticles(false)">Tout replier</button>
+        </div>
+      </div>
+
+      <div class="accordion" id="reglement-accordion" style="margin-bottom:28px;"></div>
+
+      <div class="section-head">
+        <div>
+          <h2>Évolutions majeures : du cadrage __RAF_2027__ à la Version consolidée</h2>
+          <p>Synthèse des arbitrages intégrés entre le document initial et le règlement consolidé pour faciliter la lecture en Commission.</p>
+        </div>
+      </div>
+      <div class="table-wrap" style="margin-bottom:28px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Sujet</th>
+              <th>Cadrage initial (__RAF_2027__)</th>
+              <th>Version consolidée 2027</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Ouverture des structures</strong></td>
+              <td>Centré sur les clubs associatifs affiliés.</td>
+              <td>Ouverture explicite de l'<strong>EFCV</strong> aux établissements commerciaux, municipaux et associatifs (conventionnés ou affiliés).</td>
+            </tr>
+            <tr>
+              <td><strong>Saisonnalité EFCV</strong></td>
+              <td>Ouverture obligatoire 10/12 mois et 12 chars minimum.</td>
+              <td>Adaptation à la <strong>saisonnalité réelle</strong> du site (estivale ou annuelle) et flotte de 10–12 chars (dérogation mono-encadrant possible).</td>
+            </tr>
+            <tr>
+              <td><strong>Mentions complémentaires</strong></td>
+              <td>Para Sport traité comme un label d'activité 5.2.</td>
+              <td><strong>3 Mentions transversales</strong> cumulables (Para Sport, Pratiques Alternatives &amp; Glisses Aérotractées, Pratique Autonome Coachée).</td>
+            </tr>
+            <tr>
+              <td><strong>Évaluation &amp; progressivité</strong></td>
+              <td>Question ouverte sur le principe de progressivité.</td>
+              <td><strong>Grille d'audit unifiée sur 100 pts</strong> (Ann. 1), critères sécurité 100 % éliminatoires et <strong>Contrat de progrès (6–12 mois)</strong> entre 65 et 74 pts.</td>
+            </tr>
+            <tr>
+              <td><strong>Déconcentration Ligues</strong></td>
+              <td>Avis consultatif simple des Ligues sous 30 jours.</td>
+              <td>Maintien du délai 30 jours + création d'un <strong>régime conventionné</strong> pour les Ligues volontaires (instruction 1re instance &amp; 1/3 du parc visité/an).</td>
+            </tr>
+            <tr>
+              <td><strong>Contreparties &amp; modèle éco</strong></td>
+              <td>Signalétique seule listée ; pack assurance en question.</td>
+              <td><strong>Charte réciproque &amp; Catalogue 5 piliers</strong> (Ann. 3) + <strong>Simulateur tarifaire &amp; ROI</strong> garantissant l'auto-financement.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2>Annexe 2 — Contenu du Bilan d'Activité Annuel Obligatoire</h2>
+          <p>Condition sine qua non du maintien annuel du label (Articles 8 &amp; 9), saisi lors de la campagne d'affiliation.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. Identification &amp; Gouvernance</h3>
+          <p>N° affiliation/convention, statut juridique, Ligue/département, sites autorisés, dirigeant, RTQ (licence &amp; diplôme), nb membres du bureau (asso), labels/mentions visés.</p>
+        </div>
+        <div class="card">
+          <h3>2. Fonctionnement réel</h3>
+          <p>Déclaration mois par mois (Janvier à Décembre) permettant de qualifier automatiquement l'ouverture annuelle (≥ 10 mois) ou saisonnière.</p>
+        </div>
+        <div class="card">
+          <h3>3. Effectifs &amp; Titres fédéraux</h3>
+          <p>Suivi N-1 vs N (+ part jeunes &lt;18 ans) : licenciés annuels, titres temporaires/découverte, scolaires, groupes/CE, Para Sport, Pratique Autonome Coachée.</p>
+        </div>
+        <div class="card">
+          <h3>4. Livrets du Pilote</h3>
+          <p>Volume annuel de niveaux délivrés/validés du Niveau 1 (Découverte) au Niveau 5 (Expert Fédéral).</p>
+        </div>
+        <div class="card">
+          <h3>5. Flotte, Encadrement &amp; Sécurité</h3>
+          <p>Parc chars classiques, adaptés et alternatifs ; effectifs DE, CQP et bénévoles ; checklist sécurité (registre maintenance, EPI, DSI, honorabilité 100 %, affichage, sinistre grave).</p>
+        </div>
+        <div class="card">
+          <h3>6. Vie sportive &amp; Déclaration</h3>
+          <p>Séances hebdomadaires, étapes compétitives participées/organisées, journées à thème, formation cadres/officiels, implication Ligue/CD + déclaration sur l'honneur signée.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 7: DRIVE SOURCES & COLLABORATION -->
+    <!-- ========================================================= -->
+    <section id="tab-docs" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2>Documents sources du dossier Google Drive</h2>
+          <p>Accès direct aux 6 fichiers officiels stockés dans le répertoire partagé <strong>FFCV LABELLISATION</strong>.</p>
+        </div>
+        <a class="btn btn-primary btn-sm" href="https://drive.google.com/drive/folders/1ZIzFqEbhAg6XNI1sDXKdf1ygTAcxu6Bg" target="_blank" rel="noopener">
+          Ouvrir le dossier complet sur Google Drive ↗
+        </a>
+      </div>
+
+      <div class="grid-3" id="drive-docs-grid" style="margin-bottom:26px;"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Notes de séance &amp; Arbitrages (Commission / DTN)</h3>
+          <p>Ajoutez vos remarques, points à arbitrer ou validations au fil de la réunion. Les notes restent enregistrées dans votre navigateur et peuvent être exportées.</p>
+          <div style="display:flex; gap:8px; margin:12px 0;">
+            <input type="text" id="note-input" placeholder="Ex: Valider le seuil à 10 chars pour les petites EFCV..." style="flex:1; padding:8px 10px; border:1px solid var(--border); border-radius:6px; font-size:13.5px;" />
+            <button class="btn btn-primary btn-sm" type="button" onclick="addNote()">Ajouter</button>
+          </div>
+          <div id="notes-list" style="margin-top:8px;"></div>
+          <div style="display:flex; gap:8px; margin-top:14px; flex-wrap:wrap;">
+            <button class="btn btn-sm" type="button" onclick="exportWorkspaceJSON()">Exporter les arbitrages (.json)</button>
+            <button class="btn btn-sm" type="button" onclick="clearNotes()">Effacer les notes locales</button>
+          </div>
+        </div>
+
+        <div class="card card-sand">
+          <h3>Partager &amp; faire évoluer ce mini-site</h3>
+          <p><strong>1. Partage via Google Drive :</strong> ce fichier HTML est 100 % autonome (aucune dépendance externe, fonctionne hors ligne). Déposé dans votre dossier Drive <code>FFCV LABELLISATION</code>, il peut être téléchargé et ouvert d'un double-clic par tout membre de la Commission ou le DTN.</p>
+          <p><strong>2. Visualisation directe en ligne :</strong> Google Drive n'exécute pas directement le HTML dans sa visionneuse interne. Pour un lien web cliquable sans téléchargement, ce même fichier peut être publié gratuitement sur <strong>GitHub Pages</strong> ou un espace web <strong>ffcv.org</strong>.</p>
+          <p><strong>3. Mettre à jour facilement :</strong> toutes les données (documents, tarifs, articles, critères d'audit, jalons d'avancement) sont regroupées dans le bloc <code>PROJECT_DATA</code> au début du script en bas de ce fichier, pour des mises à jour rapides au fil de l'avancement du projet.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span><strong>Fédération Française de Char à Voile (FFCV)</strong> — Dispositif de Labellisation des Structures 2027 (CAP 2028 ENSEMBLE)</span>
+    <span>Mini-site autonome • Mise à jour simplifiée via <code>PROJECT_DATA</code></span>
+  </footer>
+
+  <script>
+    /* =========================================================================
+       PROJECT_DATA — BLOC UNIQUE DE CONFIGURATION
+       Modifiez ce bloc pour adapter les textes, tarifs, critères ou documents
+       au fur et à mesure de l'avancement du projet.
+       ========================================================================= */
+    const PROJECT_DATA = {
+      tracker: [
+        { id: "t1", label: "Architecture 4 composantes & Règlement consolidé (12 articles)", owner: "Commission Dév.", status: "En validation" },
+        { id: "t2", label: "Grille d'audit nationale sur 100 points (Annexe 1)", owner: "Commission / DTN", status: "En validation" },
+        { id: "t3", label: "Bilan d'activité annuel dématérialisé (Annexe 2)", owner: "Services fédéraux", status: "Prêt" },
+        { id: "t4", label: "Charte d'engagements réciproques & Catalogue de services (Annexe 3)", owner: "Commission / Bureau", status: "En discussion" },
+        { id: "t5", label: "Grille tarifaire 2027 & recherche partenaire co-financement (30 %)", owner: "Bureau / Partenariats", status: "À arbitrer" },
+        { id: "t6", label: "Convention-type de déconcentration avec les Ligues volontaires", owner: "DTN / Ligues", status: "À rédiger" }
+      ],
+
+      driveDocs: [
+        {
+          id: "1cAeBXpG5yzmoxou8xgDypKPyEFGCh5im",
+          name: "Reglement_Officiel_Labellisation_FFCV_2027.docx",
+          title: "Règlement Officiel de Labellisation 2027",
+          type: "DOCX",
+          role: "Texte cadre (12 articles) : architecture, critères, gouvernance, sanctions et signalétique."
+        },
+        {
+          id: "1_YGN_jNes0AKuFFTnkdoNch-YEDecfHO",
+          name: "Grille_Audit_Nationale_Labellisation_FFCV_2027.xlsx",
+          title: "Annexe 1 — Grille d'Audit Nationale",
+          type: "XLSX",
+          role: "Grille unifiée sur 100 pts (Blocs A, B [ELIM], D + Volets C1/C2 + Mentions) avec décision automatique."
+        },
+        {
+          id: "1H0xJFRW4z2gdJ1gndgr_Y5A_vSbCmWFZ",
+          name: "Bilan_Activite_Annuel_Structure_FFCV_2027.xlsx",
+          title: "Annexe 2 — Bilan d'Activité Annuel",
+          type: "XLSX",
+          role: "Formulaire obligatoire de maintien annuel (effectifs, Livrets, flotte, sécurité, vie sportive)."
+        },
+        {
+          id: "1wuiy8bCuNI2Ze3uhGETVF8NsMoSnLMgs",
+          name: "Annexe_3_Charte_Engagements_Catalogue_Services_FFCV_2027.docx",
+          title: "Annexe 3 — Charte & Catalogue de Services",
+          type: "DOCX",
+          role: "Engagements réciproques, matrice 5 piliers (Socle 2027 vs Cible 2028–29) et principes financiers."
+        },
+        {
+          id: "1VyBrstGo8ZwWHJkCqgXpRdmn2MhUPXMJ",
+          name: "Simulation_Grille_Tarifaire_Labellisation_FFCV_2027.xlsx",
+          title: "Simulateur Tarifaire, Budget FFCV & ROI",
+          type: "XLSX",
+          role: "Coûts des kits physiques (3 ans), équilibre budgétaire FFCV (avec/sans partenaire) et ROI structure."
+        },
+        {
+          id: "1m9xVkmnuklMHEe5am_plFz1jFE99QOq4",
+          name: "Labellisation de structures FFCV __RAF_2027__.docx",
+          title: "Document de cadrage initial (__RAF_2027__)",
+          type: "DOCX",
+          role: "Base de travail initiale : enjeux stratégiques, visuels signalétiques et première mouture."
+        }
+      ],
+
+      services: [
+        {
+          pilier: "1. Visibilité & Apport de clients",
+          s2026: "Fiche enrichie sur ffcv.org (lien réservation, filtres Mentions) • Diffusion annuelle aux Offices de Tourisme / CDT / CRT • Dossier de presse saisonnier.",
+          s2028: "Passerelle vitrine connectée aux outils de réservation (sans commission ou frais réduits) • Campagnes digitales co-financées avant vacances.",
+          n1: "Standard", efcv: "Prioritaire", sport: "Prioritaire"
+        },
+        {
+          pilier: "2. Sécurité juridique & Accès estran",
+          s2026: "Attestation officielle de conformité Rec. n°1 & n°2 (mairies, préfectures AOT/DSP, inspections académiques) • Boîte à outils (CGV, RI, registre maintenance, affichages).",
+          s2028: "Conventions-cadres nationales/régionales (Préfectures maritimes, Conservatoire du Littoral, Rectorats) • Permanence / veille juridique dédiée.",
+          n1: "Inclus", efcv: "Inclus + Appui AOT / Scolaire", sport: "Inclus"
+        },
+        {
+          pilier: "3. Économies d'exploitation & Achats",
+          s2026: "Contrat d'assurance groupe FFCV à tarif négocié (RC Pro, flotte, dirigeants) • Centrale de remises constructeurs & fournisseurs (chars, pièces, voiles, EPI).",
+          s2028: "Co-financement matériel et tenues moniteurs via partenaires nationaux • Contrats cadres mutualisés (planning/résa, TPE, mutuelle saisonniers).",
+          n1: "Assurance groupe", efcv: "Complet", sport: "Complet"
+        },
+        {
+          pilier: "4. Signalétique & Outils pédagogiques",
+          s2026: "Pack signalétique physique inclus (cycle 3 ans : plaque 30×30, drapeaux, roll stop, kit balisage) + macarons Mentions • Dotation Livrets du Pilote & affiches.",
+          s2028: "Boutique pro co-brandée (nom école + logo EFCV) • Certificats de niveaux numériques et kits visuels réseaux sociaux.",
+          n1: "Plaque 30×30", efcv: "Pack 1,5 m + Balisage", sport: "Pack 1 m + Balisage"
+        },
+        {
+          pilier: "5. Emploi, Formation & Financements",
+          s2026: "Accès gratuit à la Bourse à l'emploi FFCV (CQP, BPJEPS, stagiaires) • Priorité et tarifs préférentiels formations (CQP, recyclages, CPSF) • Lettre d'appui ANS.",
+          s2028: "Appui administratif financements OPCO / AFDAS (saisonniers, tuteurs) • Rencontre annuelle nationale/régionale des dirigeants.",
+          n1: "Bourse emploi", efcv: "Bourse + CQP / CPSF", sport: "Complet + Appui ANS"
+        }
+      ],
+
+      auditBlocks: {
+        A: {
+          title: "Bloc A — Conformité administrative, légale, accueil et gouvernance",
+          max: 25,
+          elimBanner: false,
+          items: [
+            { code: "A1", label: "Affiliation / Conventionnement & Bilan N-1 saisi (bureau ≥ 3 licenciés pour asso)", req: "[ELIM]", max: 5, proof: "Attestation affiliation/convention, bilan Espace Structure, liste bureau." },
+            { code: "A2", label: "Site de pratique autorisé (arrêté/convention estran) & déclaration APS à jour", req: "[ELIM]", max: 4, proof: "Arrêté municipal / convention plage ; récépissé APS (SDJES)." },
+            { code: "A3", label: "Assurance RC conforme et sinistralité compatible avec une pratique sécurisée", req: "[ELIM]", max: 4, proof: "Attestation RC valide ; relevé sinistralité." },
+            { code: "A4", label: "Qualifications vérifiées, cartes pro valides et contrôle d'honorabilité à jour", req: "[ELIM]", max: 5, proof: "Diplômes, n° cartes EAPS et licences FFCV des encadrants." },
+            { code: "A5", label: "Affichage réglementaire obligatoire (diplômes, RC, secours, plan site, météo/marées)", req: "Obligatoire", max: 4, proof: "Vérification visuelle ou photos horodatées." },
+            { code: "A6", label: "Qualité d'accueil, fléchage, rangement matériel et recueil des avis pratiquants", req: "Qualité", max: 3, proof: "Constat terrain ; fiche retour client." }
+          ]
+        },
+        B: {
+          title: "Bloc B — Sécurité active, passive et DSI (Recommandations n°1 & n°2) — 100 % ÉLIMINATOIRE",
+          max: 35,
+          elimBanner: true,
+          items: [
+            { code: "B1", label: "Responsable Technique Qualifié (RTQ) désigné, licencié, joignable et diplômé", req: "[ELIM]", max: 6, proof: "Fiche désignation RTQ, licence et diplôme (BEES/BPJEPS pour EFCV)." },
+            { code: "B2", label: "Respect des prérogatives et quotas (DE ≤ 12 chars ; CQP ≤ 8 chars, ≥ 8 ans, ≤ 6 Bft)", req: "[ELIM]", max: 6, proof: "Planning, registre séances et observation terrain." },
+            { code: "B3", label: "Organisation spatiale et balisage de l'estran (zone prépa, évolution, sens giratoire)", req: "[ELIM]", max: 6, proof: "Matériel de balisage et contrôle visuel sur l'estran." },
+            { code: "B4", label: "Maintenance et conformité de la flotte (registre préventif/correctif daté et signé)", req: "[ELIM]", max: 6, proof: "Inspection échantillon chars ; registre de maintenance." },
+            { code: "B5", label: "EPI conformes : casques homologués CE et chaussures fermées obligatoires", req: "[ELIM]", max: 5, proof: "Contrôle parc casques (CE, jugulaires, hygiène) et consignes." },
+            { code: "B6", label: "DSI opérationnel sur zone : moyen de transmission continu (VHF/tél) + trousse secours", req: "[ELIM]", max: 6, proof: "Test liaison radio/tél ; vérification contenu & péremption trousse." }
+          ]
+        },
+        D: {
+          title: "Bloc D — Intégration environnementale et partage de l'estran",
+          max: 15,
+          elimBanner: false,
+          items: [
+            { code: "D1", label: "Protection du littoral : respect pied de dune / dune embryonnaire et zones interdites", req: "Qualité", max: 5, proof: "Plan de site affiché ; briefing avant-séance." },
+            { code: "D2", label: "Sensibilisation écologique : faune aviaire, laisses de mer, gestion eau de rinçage & tri", req: "Qualité", max: 5, proof: "Supports sensibilisation et pratiques observées." },
+            { code: "D3", label: "Cohabitation : priorité inconditionnelle piétons, flux apaisés et dialogue collectivités", req: "Qualité", max: 5, proof: "Absence de contentieux ; avis Ligue/mairie ; consignes affichées." }
+          ]
+        },
+        C1: {
+          title: "Volet C1 — Spécifique EFCV (Enseignement, Découverte & Loisir Tout Public)",
+          max: 25,
+          elimBanner: false,
+          items: [
+            { code: "C1.1", label: "Délivrance systématique d'une licence ou titre fédéral d'initiation à tous les pratiquants", req: "[ELIM]", max: 5, proof: "Extraction intranet FFCV comparée au bilan d'activité." },
+            { code: "C1.2", label: "Flotte de 10 à 12 chars minimum (sauf dérogation mono-encadrant) adaptée aux gabarits", req: "Seuil", max: 5, proof: "Inventaire flotte par type/taille." },
+            { code: "C1.3", label: "Lisibilité et structuration de l'offre (stages, découverte, scolaires) adaptée à la saisonnalité", req: "Qualité", max: 5, proof: "Site web, plaquettes, grille tarifaire, fiche FFCV." },
+            { code: "C1.4", label: "Utilisation systématique du Livret du Pilote (niveaux 1 à 4) et progression pédagogique", req: "Qualité", max: 6, proof: "Stock/commandes Livrets ; fiche suivi ou projet pédagogique." },
+            { code: "C1.5", label: "Dynamique pro et réseau (formation continue, accueil stagiaires CQP/BPJEPS, réunions)", req: "Bonus", max: 4, proof: "Attestations formation, conventions stage, présences." }
+          ]
+        },
+        C2: {
+          title: "Volet C2 — Spécifique École de Sport & Club Compétition",
+          max: 25,
+          elimBanner: false,
+          items: [
+            { code: "C2.1", label: "Licences pour tous les pratiquants et effectif ≥ 5 licenciés pratiquants réguliers", req: "[ELIM]", max: 5, proof: "Extraction intranet FFCV (N-1 et saison en cours)." },
+            { code: "C2.2", label: "≥ 1 séance hebdomadaire encadrée et ≥ 5 chars opérationnels", req: "Seuil", max: 6, proof: "Calendrier des séances ; inventaire du parc club." },
+            { code: "C2.3", label: "Progression sportive structurée (Livret du Pilote, supports jeunes/adultes NSJ, Promo...)", req: "Qualité", max: 4, proof: "Carnet d'entraînement, validation niveaux." },
+            { code: "C2.4", label: "Participation effective à au moins 1 étape compétitive territoriale (CD/Ligue) ou nationale", req: "Seuil", max: 5, proof: "Feuilles de résultats / classements officiels FFCV." },
+            { code: "C2.5", label: "Vie fédérale : ≥ 2 actions/saison (organisation compétition, portes ouvertes, Ligue/CD, formations)", req: "Qualité", max: 5, proof: "CR, affiches/photos, liste officiels/cadres formés." }
+          ]
+        }
+      },
+
+      mentionsAudit: [
+        {
+          code: "M1",
+          title: "Para Sport / Handi-Char",
+          items: [
+            "M1.1 Accessibilité locaux (sanitaires, vestiaires, accueil) & cheminements",
+            "M1.2 Matériel adapté conforme (autonomie ou biplace Handiloisir)",
+            "M1.3 Démarche pédagogique inclusive et/ou spécifique entre pairs",
+            "M1.4 Éducateur DE (L. 212-1) ou moniteur bénévole formé handicap (CPSF)"
+          ]
+        },
+        {
+          code: "M2",
+          title: "Pratiques Alternatives & Glisses Aérotractées",
+          items: [
+            "M2.1 Supports identifiés (Classe 8, Mountainboard, Speed Sail, Wing) & matériel entretenu",
+            "M2.2 Compétences et prérogatives spécifiques de l'encadrement (ailes de traction)",
+            "M2.3 Protocole sécurité & zonage estran adaptés (décollage/atterrissage, EPI renforcés)"
+          ]
+        },
+        {
+          code: "M3",
+          title: "Pratique Autonome Coachée",
+          items: [
+            "M3.1 Vérification systématique du Niveau 4 (Brevet de Pilote) ou évaluation RTQ",
+            "M3.2 Coaching actif sur zone (briefing, réglages, conseils techniques, débriefing)",
+            "M3.3 Inclusion complète des pilotes autonomes dans le périmètre balisé et le DSI"
+          ]
+        }
+      ],
+
+      reglementArticles: [
+        { num: "Article 1", title: "Objet", body: "Définit l'architecture, les conditions d'attribution, de maintien, de contrôle et de retrait des labels et mentions FFCV. Quatre finalités : structurer clubs affiliés et structures associées ; garantir qualité, accueil et sécurité ; rendre l'offre lisible (grand public, scolaires, institutionnels) ; accompagner le développement territorial." },
+        { num: "Article 2", title: "Architecture et principes généraux", body: "Architecture en 4 composantes : (1) Socle Commun obligatoire ; (2) Niveau 1 « Club Affilié FFCV » ; (3) Labels Métiers de Niveau 2 non hiérarchisés et cumulables (EFCV et École de Sport & Club Compétition) ; (4) Mentions Complémentaires transversales. Durée déterminée, caractère non automatique, responsabilité continue de la structure." },
+        { num: "Article 3", title: "Conditions préalables (Socle Commun)", body: "8 conditions cumulatives obligatoires : statut administratif régulier (bureau ≥ 3 licenciés pour asso), délivrance systématique de licences/titres fédéraux, site autorisé, respect Code du sport & Rec. n°1 et n°2 (DSI, balisage, affichage), flotte entretenue & EPI conformes, encadrement qualifié/honorable, assurance RC & sinistralité compatible, engagement environnemental. Tout manquement rend la demande irrecevable." },
+        { num: "Article 4", title: "Niveau 1 : Label « Club Affilié FFCV »", body: "Reconnaissance fondamentale de toute association affiliée respectant le Socle Commun, désignant un Responsable Technique licencié et disposant d'au moins un Animateur Fédéral (ou qualification supérieure) en cadre bénévole." },
+        { num: "Article 5", title: "Niveau 2 : Labels Métiers « Activités »", body: "5.1 EFCV (commerciales, municipales ou associatives) : offre structurée adaptée à la saisonnalité, 10–12 chars (dérogation mono-encadrant), RTQ diplômé d'État niv. 4 (BEES/BPJEPS), encadrement rémunéré conforme L. 212-1 (ou CQP Initiateur sous quotas/≤6 Bft), Livret du Pilote, Rec. n°1 & n°2. 5.2 École de Sport & Club Compétition (associations affiliées) : ≥ 1 séance hebdo, ≥ 5 chars, ≥ 5 licenciés réguliers, encadrement bénévole ou DE, ≥ 1 étape compétitive territoriale/nationale, ≥ 2 actions de vie fédérale/saison." },
+        { num: "Article 6", title: "Mentions Complémentaires transversales", body: "Adossées à un label Niv. 1 ou 2 : 6.1 Para Sport / Handi-Char (accessibilité, matériel adapté, démarche inclusive, encadrant DE ou formé CPSF) ; 6.2 Pratiques Alternatives & Glisses Aérotractées (Classe 8, Mountainboard, Speed Sail, Wing : supports identifiés, compétences spécifiques, zonage/EPI renforcés) ; 6.3 Pratique Autonome Coachée (contrôle Niveau 4 / Brevet de Pilote, coaching actif sur zone, intégration complète au DSI)." },
+        { num: "Article 7", title: "Référentiel d'évaluation et grille d'audit", body: "Grille unifiée sur 100 pts (Annexe 1) : Bloc A Administratif/Accueil (25 pts), Bloc B Sécurité/DSI (35 pts, 100 % éliminatoire), Bloc C Pédagogie/Sport C1 ou C2 (25 pts), Bloc D Environnement/Estran (15 pts). Seuils : ≥ 75 pts + 100 % ELIM = Favorable (3 ans) ; 65–74 pts + 100 % ELIM = Contrat de progrès (6–12 mois) ; < 65 pts ou ELIM KO = Défavorable motivé." },
+        { num: "Article 8", title: "Procédure d'instruction, gouvernance et contrôle", body: "8.1 Campagne annuelle alignée sur l'affiliation (dossier dématérialisé + Bilan Ann. 2). 8.2 Avis Ligue régionale sous 30 jours (réputé favorable au-delà) ; possibilité de régime conventionné (Commission Régionale + visites de 1/3 du parc/an). 8.3 Commission Nationale de Labellisation statue en dernier ressort. 8.4 Contrôles possibles sur toute la durée ; obligation de signaler tout changement substantiel." },
+        { num: "Article 9", title: "Durée de validité et maintien annuel", body: "Validité de 3 ans. Maintien annuel strictement conditionné à : (1) renouvellement affiliation/convention, (2) saisie obligatoire du Bilan d'activité annuel, (3) respect continu sécurité et encadrement. Renouvellement complet au bout de 3 ans." },
+        { num: "Article 10", title: "Contrat de progrès, sanctions et recours", body: "10.1 Contrat de progrès (6–12 mois) si Bloc B 100 % conforme mais écart matériel/accueil/volume. 10.2 Mise en demeure puis suspension/retrait contradictoire (immédiat si urgence sécurité ou perte d'affiliation) avec retrait immédiat de la signalétique. 10.3 Recours motivé sous 1 mois auprès du Bureau Exécutif / Comité Directeur (décision définitive)." },
+        { num: "Article 11", title: "Valorisation, signalétique et droits d'usage", body: "Droit d'usage officiel de la charte graphique pendant 3 ans + kits physiques (plaque 30×30, drapeaux 1×1 m ou 1,5×1,5 m, roll stop, kit balisage, macarons Mentions) + valorisation institutionnelle (ffcv.org, Offices de Tourisme, appui AOT, bonification ANS, tarifs négociés)." },
+        { num: "Article 12", title: "Dispositions finales", body: "Entrée en vigueur à l'adoption par le Comité Directeur. Situations particulières appréciées par le Comité Directeur sur avis de la Commission Nationale. Évolution possible du règlement et de ses annexes." }
+      ]
+    };
+
+    /* =========================================================================
+       NAVIGATION TABS
+       ========================================================================= */
+    document.querySelectorAll(".nav-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    /* =========================================================================
+       OVERVIEW TRACKER (LOCALSTORAGE PERSISTENCE)
+       ========================================================================= */
+    const STATUS_CYCLE = ["À rédiger", "À arbitrer", "En discussion", "En validation", "Prêt", "Validé"];
+    const STATUS_CLASS = {
+      "À rédiger": "badge-slate",
+      "À arbitrer": "badge-coral",
+      "En discussion": "badge-amber",
+      "En validation": "badge-navy",
+      "Prêt": "badge-green",
+      "Validé": "badge-green"
+    };
+
+    function getTrackerState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("ffcv_tracker_2027") || "{}");
+        return PROJECT_DATA.tracker.map(t => ({ ...t, status: saved[t.id] || t.status }));
+      } catch {
+        return PROJECT_DATA.tracker;
+      }
+    }
+
+    function renderTracker() {
+      const el = document.getElementById("overview-tracker");
+      const items = getTrackerState();
+      el.innerHTML = items.map(item => `
+        <div class="tracker-row">
+          <div>
+            <div style="font-weight:600; color:var(--navy-900); font-size:14px;">${item.label}</div>
+            <div style="font-size:12.5px; color:var(--ink-500);">Pilote : ${item.owner}</div>
+          </div>
+          <button type="button" class="badge ${STATUS_CLASS[item.status] || 'badge-slate'}" style="border:none; cursor:pointer;" onclick="cycleTracker('${item.id}')" title="Cliquer pour changer le statut">
+            ${item.status} ↻
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function cycleTracker(id) {
+      const saved = JSON.parse(localStorage.getItem("ffcv_tracker_2027") || "{}");
+      const current = getTrackerState().find(t => t.id === id).status;
+      const next = STATUS_CYCLE[(STATUS_CYCLE.indexOf(current) + 1) % STATUS_CYCLE.length];
+      saved[id] = next;
+      localStorage.setItem("ffcv_tracker_2027", JSON.stringify(saved));
+      renderTracker();
+    }
+
+    /* =========================================================================
+       AUDIT SIMULATOR (ANNEXE 1)
+       ========================================================================= */
+    let auditProfile = "efcv";
+    const auditState = {};
+    const mentionsState = {};
+
+    function initAuditDefaults() {
+      Object.values(PROJECT_DATA.auditBlocks).forEach(b => {
+        b.items.forEach(it => { auditState[it.code] = "Conforme"; });
+      });
+      PROJECT_DATA.mentionsAudit.forEach(m => {
+        m.items.forEach((_, idx) => { mentionsState[`${m.code}.${idx + 1}`] = "Non demandé"; });
+      });
+    }
+
+    function applyAuditPreset(type) {
+      Object.values(PROJECT_DATA.auditBlocks).forEach(b => {
+        b.items.forEach(it => {
+          if (type === "ok") auditState[it.code] = "Conforme";
+          else if (type === "reset") auditState[it.code] = "";
+          else if (type === "progress") {
+            if (it.req === "[ELIM]") auditState[it.code] = "Conforme";
+            else if (["A6", "D2", "D3", "C1.4", "C1.5", "C2.3", "C2.5"].includes(it.code)) auditState[it.code] = "Partiel";
+            else if (["A5", "C1.2", "C2.2"].includes(it.code)) auditState[it.code] = "Non conforme";
+            else auditState[it.code] = "Conforme";
+          }
+        });
+      });
+      renderAudit();
+    }
+
+    function scoreItem(item, status) {
+      if (status === "Conforme") return item.max;
+      if (status === "Partiel") return Math.round((item.max / 2) * 10) / 10;
+      return 0;
+    }
+
+    function computeBlock(key) {
+      const b = PROJECT_DATA.auditBlocks[key];
+      let pts = 0, blockers = 0, pending = 0;
+      b.items.forEach(it => {
+        const st = auditState[it.code] || "";
+        pts += scoreItem(it, st);
+        if (it.req === "[ELIM]") {
+          if (!st) pending++;
+          else if (st !== "Conforme") blockers++;
+        }
+      });
+      return { pts: Math.round(pts * 10) / 10, max: b.max, blockers, pending };
+    }
+
+    function decisionLabel(score, blockers, pending) {
+      if (pending > 0) return { text: "EN COURS DE SAISIE", cls: "badge-slate" };
+      if (blockers > 0) return { text: "DÉFAVORABLE (Critère [ELIM])", cls: "badge-coral" };
+      if (score >= 75) return { text: "FAVORABLE (3 ans)", cls: "badge-green" };
+      if (score >= 65) return { text: "CONTRAT DE PROGRÈS (6–12 mois)", cls: "badge-amber" };
+      return { text: "DÉFAVORABLE (< 65 pts)", cls: "badge-coral" };
+    }
+
+    function renderAudit() {
+      const A = computeBlock("A"), B = computeBlock("B"), D = computeBlock("D");
+      const C1 = computeBlock("C1"), C2 = computeBlock("C2");
+      const troncPts = Math.round((A.pts + B.pts + D.pts) * 10) / 10;
+      const troncBlock = A.blockers + B.blockers + D.blockers;
+      const troncPend = A.pending + B.pending + D.pending;
+
+      const sEFCV = Math.round((troncPts + C1.pts) * 10) / 10;
+      const dEFCV = decisionLabel(sEFCV, troncBlock + C1.blockers, troncPend + C1.pending);
+      const sSport = Math.round((troncPts + C2.pts) * 10) / 10;
+      const dSport = decisionLabel(sSport, troncBlock + C2.blockers, troncPend + C2.pending);
+
+      const kpiEl = document.getElementById("audit-kpis");
+      let cards = `
+        <div class="kpi-card">
+          <div class="kpi-label">Tronc commun (A + B + D)</div>
+          <div class="kpi-value">${troncPts} / 75</div>
+          <div class="kpi-note">Bloc B Sécurité : ${B.pts}/35 (${B.blockers > 0 ? B.blockers + ' bloquant(s)' : 'OK'})</div>
+        </div>
+      `;
+      if (auditProfile === "efcv" || auditProfile === "hybride") {
+        cards += `
+          <div class="kpi-card">
+            <div class="kpi-label">Score Label EFCV</div>
+            <div class="kpi-value">${sEFCV} / 100</div>
+            <div style="margin-top:6px;"><span class="badge ${dEFCV.cls}">${dEFCV.text}</span></div>
+          </div>
+        `;
+      }
+      if (auditProfile === "sport" || auditProfile === "hybride") {
+        cards += `
+          <div class="kpi-card">
+            <div class="kpi-label">Score École de Sport</div>
+            <div class="kpi-value">${sSport} / 100</div>
+            <div style="margin-top:6px;"><span class="badge ${dSport.cls}">${dSport.text}</span></div>
+          </div>
+        `;
+      }
+      if (auditProfile !== "hybride") {
+        const activeBlock = auditProfile === "efcv" ? C1 : C2;
+        cards += `
+          <div class="kpi-card">
+            <div class="kpi-label">Volet spécifique (${auditProfile === "efcv" ? "C1" : "C2"})</div>
+            <div class="kpi-value">${activeBlock.pts} / 25</div>
+            <div class="kpi-note">Seuil global requis : ≥ 75 / 100</div>
+          </div>
+        `;
+      }
+      cards += `
+        <div class="kpi-card">
+          <div class="kpi-label">Critères [ELIM] bloquants</div>
+          <div class="kpi-value" style="color:${(troncBlock + (auditProfile !== 'sport' ? C1.blockers : 0) + (auditProfile !== 'efcv' ? C2.blockers : 0)) > 0 ? 'var(--coral-700)' : 'var(--green-700)'}">
+            ${troncBlock + (auditProfile !== 'sport' ? C1.blockers : 0) + (auditProfile !== 'efcv' ? C2.blockers : 0)}
+          </div>
+          <div class="kpi-note">0 bloquant exigé pour avis favorable</div>
+        </div>
+      `;
+      kpiEl.innerHTML = cards;
+
+      const blocksToShow = ["A", "B", "D"];
+      if (auditProfile === "efcv" || auditProfile === "hybride") blocksToShow.push("C1");
+      if (auditProfile === "sport" || auditProfile === "hybride") blocksToShow.push("C2");
+
+      document.getElementById("audit-tables-container").innerHTML = blocksToShow.map(k => {
+        const b = PROJECT_DATA.auditBlocks[k];
+        const res = computeBlock(k);
+        return `
+          <div class="table-wrap" style="margin-bottom:16px;">
+            <div class="block-banner ${b.elimBanner ? 'elim' : ''}">
+              <span>${b.title}</span>
+              <span style="font-variant-numeric:tabular-nums;">${res.pts} / ${res.max} pts</span>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:68px;">Code</th>
+                  <th>Critère évalué &amp; preuves attendues</th>
+                  <th style="width:95px;">Exigence</th>
+                  <th class="num" style="width:68px;">Max</th>
+                  <th style="width:150px;">Statut</th>
+                  <th class="num" style="width:72px;">Pts</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${b.items.map(it => {
+                  const st = auditState[it.code] || "";
+                  const pts = scoreItem(it, st);
+                  const cls = st === "Conforme" ? "st-conforme" : st === "Partiel" ? "st-partiel" : st === "Non conforme" ? "st-non" : "";
+                  return `
+                    <tr>
+                      <td><strong>${it.code}</strong></td>
+                      <td>
+                        <div style="font-weight:600; color:var(--ink-900);">${it.label}</div>
+                        <div style="font-size:12px; color:var(--ink-500); margin-top:2px;">Preuve : ${it.proof}</div>
+                      </td>
+                      <td><span class="badge ${it.req === '[ELIM]' ? 'badge-coral' : 'badge-slate'}">${it.req}</span></td>
+                      <td class="num">${it.max}</td>
+                      <td>
+                        <select class="audit-select ${cls}" onchange="updateAudit('${it.code}', this.value)">
+                          <option value="" ${st === "" ? "selected" : ""}>À vérifier</option>
+                          <option value="Conforme" ${st === "Conforme" ? "selected" : ""}>Conforme</option>
+                          <option value="Partiel" ${st === "Partiel" ? "selected" : ""}>Partiel</option>
+                          <option value="Non conforme" ${st === "Non conforme" ? "selected" : ""}>Non conforme</option>
+                        </select>
+                      </td>
+                      <td class="num"><strong>${pts}</strong></td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }).join("");
+
+      // Mentions
+      document.getElementById("audit-mentions-container").innerHTML = PROJECT_DATA.mentionsAudit.map(m => {
+        const vals = m.items.map((_, idx) => mentionsState[`${m.code}.${idx + 1}`]);
+        let badge = `<span class="badge badge-slate">NON DEMANDÉE</span>`;
+        if (vals.every(v => v === "Conforme")) badge = `<span class="badge badge-green">VALIDÉE</span>`;
+        else if (vals.some(v => v === "Non conforme")) badge = `<span class="badge badge-coral">NON VALIDÉE</span>`;
+        else if (vals.some(v => v !== "Non demandé")) badge = `<span class="badge badge-amber">EN COURS</span>`;
+
+        return `
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+              <h3 style="margin:0; font-size:15px;">${m.code} — ${m.title}</h3>
+              ${badge}
+            </div>
+            ${m.items.map((txt, idx) => {
+              const key = `${m.code}.${idx + 1}`;
+              const st = mentionsState[key];
+              return `
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:7px 0; border-top:1px solid var(--border-soft); font-size:12.5px;">
+                  <span style="color:var(--ink-700);">${txt}</span>
+                  <select class="audit-select" style="font-size:12px;" onchange="updateMention('${key}', this.value)">
+                    <option value="Non demandé" ${st === "Non demandé" ? "selected" : ""}>Non demandé</option>
+                    <option value="Conforme" ${st === "Conforme" ? "selected" : ""}>Conforme</option>
+                    <option value="Non conforme" ${st === "Non conforme" ? "selected" : ""}>Non conforme</option>
+                  </select>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateAudit(code, val) {
+      auditState[code] = val;
+      renderAudit();
+    }
+
+    function updateMention(key, val) {
+      mentionsState[key] = val;
+      renderAudit();
+    }
+
+    document.querySelectorAll("#audit-profile-pills .pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#audit-profile-pills .pill-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        auditProfile = btn.dataset.profile;
+        renderAudit();
+      });
+    });
+
+    /* =========================================================================
+       SERVICES TABLE (ANNEXE 3)
+       ========================================================================= */
+    function renderServices(horizon = "all") {
+      const tbody = document.getElementById("services-tbody");
+      tbody.innerHTML = PROJECT_DATA.services.map(s => `
+        <tr>
+          <td><strong>${s.pilier}</strong></td>
+          <td class="col-2026">${s.s2026}</td>
+          <td class="col-2028">${s.s2028}</td>
+          <td><span class="badge badge-slate">${s.n1}</span></td>
+          <td><span class="badge badge-navy">${s.efcv}</span></td>
+          <td><span class="badge badge-green">${s.sport}</span></td>
+        </tr>
+      `).join("");
+
+      document.querySelectorAll(".col-2026").forEach(el => {
+        el.style.display = horizon === "2028" ? "none" : "";
+      });
+      document.querySelectorAll(".col-2028").forEach(el => {
+        el.style.display = horizon === "2026" ? "none" : "";
+      });
+    }
+
+    document.querySelectorAll("#service-horizon-pills .pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#service-horizon-pills .pill-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderServices(btn.dataset.horizon);
+      });
+    });
+
+    /* =========================================================================
+       FINANCIAL SIMULATOR & ROI
+       ========================================================================= */
+    const KIT_BRUT_3Y = {
+      n1: 35 * 1 + 25 * 0.6,                                 // 50 €
+      sport: 35 * 1 + 25 * 3 + 85 + 90 + 15 + 25,            // 325 €
+      efcv: 35 * 1 + 40 * 3 + 85 + 90 + 15 + 25,             // 370 €
+      hybride: 35 * 2 + 40 * 3 + 85 + 90 + 15 + 25           // 405 €
+    };
+    const FIXED_OPS_ANNUAL = 2500 + 3000 + 2000; // 7 500 €
+
+    function fmtEur(n) {
+      return new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
+    }
+
+    function resetFinanceParams() {
+      document.getElementById("in-n1").value = 20;
+      document.getElementById("in-n2s").value = 15;
+      document.getElementById("in-n2e").value = 15;
+      document.getElementById("in-nh").value = 15;
+      document.getElementById("in-cofin").value = 30;
+      document.getElementById("in-disc").value = 50;
+      document.getElementById("in-fee1").value = 30;
+      document.getElementById("in-fee2s").value = 150;
+      document.getElementById("in-fee2e").value = 300;
+      renderFinance();
+    }
+
+    function renderFinance() {
+      const n1 = +document.getElementById("in-n1").value;
+      const n2s = +document.getElementById("in-n2s").value;
+      const n2e = +document.getElementById("in-n2e").value;
+      const nh = +document.getElementById("in-nh").value;
+      const cofin = +document.getElementById("in-cofin").value / 100;
+      const disc = +document.getElementById("in-disc").value / 100;
+      const fee1 = +document.getElementById("in-fee1").value || 0;
+      const fee2s = +document.getElementById("in-fee2s").value || 0;
+      const fee2e = +document.getElementById("in-fee2e").value || 0;
+      const feeH = Math.round(fee2e + fee2s * (1 - disc));
+
+      document.getElementById("lbl-n1").textContent = n1;
+      document.getElementById("lbl-n2s").textContent = n2s;
+      document.getElementById("lbl-n2e").textContent = n2e;
+      document.getElementById("lbl-nh").textContent = nh;
+      document.getElementById("lbl-cofin").textContent = Math.round(cofin * 100) + " %";
+      document.getElementById("lbl-disc").textContent = Math.round(disc * 100) + " %";
+      document.getElementById("th-cofin").textContent = Math.round(cofin * 100);
+
+      const rows = [
+        { name: "Niveau 1 — Club Affilié FFCV", n: n1, fee: fee1, kit3: KIT_BRUT_3Y.n1 },
+        { name: "Niveau 2 — École de Sport & Compétition", n: n2s, fee: fee2s, kit3: KIT_BRUT_3Y.sport },
+        { name: "Niveau 2 — EFCV", n: n2e, fee: fee2e, kit3: KIT_BRUT_3Y.efcv },
+        { name: "Club Hybride — Cumul EFCV + École de Sport", n: nh, fee: feeH, kit3: KIT_BRUT_3Y.hybride }
+      ];
+
+      let totN = 0, totRev = 0, totKitBrut = 0, totKitNet = 0;
+      const profHtml = rows.map(r => {
+        const rev = r.n * r.fee;
+        const kitBrutY = r.n * r.kit3 / 3;
+        const kitNetY = kitBrutY * (1 - cofin);
+        const margin = rev - kitNetY;
+        totN += r.n; totRev += rev; totKitBrut += kitBrutY; totKitNet += kitNetY;
+        return `
+          <tr>
+            <td><strong>${r.name}</strong></td>
+            <td class="num">${r.n}</td>
+            <td class="num">${fmtEur(r.fee)}</td>
+            <td class="num">${fmtEur(rev)}</td>
+            <td class="num">${fmtEur(r.kit3)}</td>
+            <td class="num">${fmtEur(kitNetY)}</td>
+            <td class="num"><strong>${fmtEur(margin)}</strong></td>
+          </tr>
+        `;
+      }).join("") + `
+        <tr class="row-total">
+          <td>TOTAL PARC LABELLISÉ</td>
+          <td class="num">${totN}</td>
+          <td class="num">${totN ? fmtEur(totRev / totN) : "0 €"} moy.</td>
+          <td class="num">${fmtEur(totRev)}</td>
+          <td class="num">—</td>
+          <td class="num">${fmtEur(totKitNet)}</td>
+          <td class="num">${fmtEur(totRev - totKitNet)}</td>
+        </tr>
+      `;
+      document.getElementById("finance-profiles-tbody").innerHTML = profHtml;
+
+      const resA = totRev - totKitBrut - FIXED_OPS_ANNUAL;
+      const resB = totRev - totKitNet - FIXED_OPS_ANNUAL;
+
+      document.getElementById("finance-kpis").innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">Parc simulé</div>
+          <div class="kpi-value">${totN} structures</div>
+          <div class="kpi-note">Tarif Hybride calculé : ${fmtEur(feeH)} / an</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Recettes annuelles</div>
+          <div class="kpi-value">${fmtEur(totRev)}</div>
+          <div class="kpi-note">${fmtEur(totRev * 3)} sur un cycle de 3 ans</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Résultat Scénario A (0 % part.)</div>
+          <div class="kpi-value" style="color:${resA >= 0 ? 'var(--green-700)' : 'var(--coral-700)'}">${fmtEur(resA)} / an</div>
+          <div class="kpi-note">${fmtEur(resA * 3)} sur 3 ans</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Résultat Scénario B (${Math.round(cofin*100)} % part.)</div>
+          <div class="kpi-value" style="color:${resB >= 0 ? 'var(--green-700)' : 'var(--coral-700)'}">${fmtEur(resB)} / an</div>
+          <div style="margin-top:6px;"><span class="badge ${resB >= 0 ? 'badge-green' : 'badge-coral'}">${resB >= 0 ? 'AUTO-FINANCÉ' : 'DÉFICITAIRE'}</span></div>
+        </div>
+      `;
+
+      document.getElementById("finance-pl-tbody").innerHTML = `
+        <tr>
+          <td>Recettes cotisations de labellisation (hors licences &amp; affiliation)</td>
+          <td class="num">${fmtEur(totRev)}</td>
+          <td class="num">${fmtEur(totRev * 3)}</td>
+          <td class="num">${fmtEur(totRev)}</td>
+          <td class="num">${fmtEur(totRev * 3)}</td>
+        </tr>
+        <tr>
+          <td>(-) Coût des kits signalétiques (lissé sur 3 ans)</td>
+          <td class="num">-${fmtEur(totKitBrut)}</td>
+          <td class="num">-${fmtEur(totKitBrut * 3)}</td>
+          <td class="num">-${fmtEur(totKitNet)}</td>
+          <td class="num">-${fmtEur(totKitNet * 3)}</td>
+        </tr>
+        <tr>
+          <td>(-) Frais fixes de gestion, audits terrain &amp; portail web</td>
+          <td class="num">-${fmtEur(FIXED_OPS_ANNUAL)}</td>
+          <td class="num">-${fmtEur(FIXED_OPS_ANNUAL * 3)}</td>
+          <td class="num">-${fmtEur(FIXED_OPS_ANNUAL)}</td>
+          <td class="num">-${fmtEur(FIXED_OPS_ANNUAL * 3)}</td>
+        </tr>
+        <tr class="row-total">
+          <td>RÉSULTAT NET DU DISPOSITIF LABELLISATION</td>
+          <td class="num" style="color:${resA >= 0 ? 'var(--green-700)' : 'var(--coral-700)'}">${fmtEur(resA)}</td>
+          <td class="num" style="color:${resA >= 0 ? 'var(--green-700)' : 'var(--coral-700)'}">${fmtEur(resA * 3)}</td>
+          <td class="num" style="color:${resB >= 0 ? 'var(--green-700)' : 'var(--coral-700)'}">${fmtEur(resB)}</td>
+          <td class="num" style="color:${resB >= 0 ? 'var(--green-700)' : 'var(--coral-700)'}">${fmtEur(resB * 3)}</td>
+        </tr>
+      `;
+
+      // ROI Table
+      const kitY = { efcv: KIT_BRUT_3Y.efcv / 3, hyb: KIT_BRUT_3Y.hybride / 3, sport: KIT_BRUT_3Y.sport / 3, n1: KIT_BRUT_3Y.n1 / 3 };
+      const valEFCV = kitY.efcv + 300 + 270 + 150 + 0;
+      const valHyb = kitY.hyb + 350 + 270 + 150 + 300;
+      const valSport = kitY.sport + 120 + 60 + 50 + 250;
+      const valN1 = kitY.n1 + 40 + 0 + 20 + 0;
+
+      const ratio = (val, cost) => cost > 0 ? (val / cost).toFixed(1) + "×" : "—";
+
+      document.getElementById("finance-roi-tbody").innerHTML = `
+        <tr>
+          <td><strong>Cotisation annuelle de labellisation (COÛT)</strong></td>
+          <td class="num" style="color:var(--coral-700);">-${fmtEur(fee2e)}</td>
+          <td class="num" style="color:var(--coral-700);">-${fmtEur(feeH)}</td>
+          <td class="num" style="color:var(--coral-700);">-${fmtEur(fee2s)}</td>
+          <td class="num" style="color:var(--coral-700);">-${fmtEur(fee1)}</td>
+          <td>Tarif annuel paramétré (hors affiliation/assurance)</td>
+        </tr>
+        <tr>
+          <td>Valeur du kit signalétique inclus (lissé sur 3 ans)</td>
+          <td class="num">+${fmtEur(kitY.efcv)}</td>
+          <td class="num">+${fmtEur(kitY.hyb)}</td>
+          <td class="num">+${fmtEur(kitY.sport)}</td>
+          <td class="num">+${fmtEur(kitY.n1)}</td>
+          <td>Économie directe plaque, drapeaux, roll stop, balisage</td>
+        </tr>
+        <tr>
+          <td>Économies centrale de remises (-10 % pièces, voiles, EPI)</td>
+          <td class="num">+300 €</td>
+          <td class="num">+350 €</td>
+          <td class="num">+120 €</td>
+          <td class="num">+40 €</td>
+          <td>Ex. -10 % sur 3 000 €/an d'achats pour une EFCV</td>
+        </tr>
+        <tr>
+          <td>Apport commercial (marge nette clients via ffcv.org / OT)</td>
+          <td class="num">+270 €</td>
+          <td class="num">+270 €</td>
+          <td class="num">+60 €</td>
+          <td class="num">0 €</td>
+          <td>Hypothèse prudente : 10 clients/an × 45 € × 60 % marge</td>
+        </tr>
+        <tr>
+          <td>Gain temps juridique, bourse emploi saisonniers &amp; outils</td>
+          <td class="num">+150 €</td>
+          <td class="num">+150 €</td>
+          <td class="num">+50 €</td>
+          <td class="num">+20 €</td>
+          <td>Modèles CGV/estran, recrutement CQP, attestations mairies</td>
+        </tr>
+        <tr>
+          <td>Bonification / appui subventions publiques (ANS, collectivités)</td>
+          <td class="num">0 €</td>
+          <td class="num">+300 €</td>
+          <td class="num">+250 €</td>
+          <td class="num">0 €</td>
+          <td>Associations uniquement (0 € pour école commerciale)</td>
+        </tr>
+        <tr class="row-total">
+          <td>SOLDE NET ANNUEL POUR LA STRUCTURE (GAIN - COÛT)</td>
+          <td class="num" style="color:var(--green-700);">+${fmtEur(valEFCV - fee2e)}</td>
+          <td class="num" style="color:var(--green-700);">+${fmtEur(valHyb - feeH)}</td>
+          <td class="num" style="color:var(--green-700);">+${fmtEur(valSport - fee2s)}</td>
+          <td class="num" style="color:var(--green-700);">+${fmtEur(valN1 - fee1)}</td>
+          <td>Positif dès la 1re année pour tous les profils</td>
+        </tr>
+        <tr>
+          <td><strong>Ratio Valeur reçue / Cotisation payée</strong></td>
+          <td class="num"><span class="badge badge-green">${ratio(valEFCV, fee2e)}</span></td>
+          <td class="num"><span class="badge badge-green">${ratio(valHyb, feeH)}</span></td>
+          <td class="num"><span class="badge badge-green">${ratio(valSport, fee2s)}</span></td>
+          <td class="num"><span class="badge badge-green">${ratio(valN1, fee1)}</span></td>
+          <td>Objectif fédéral : au moins 2× la cotisation en valeur reçue</td>
+        </tr>
+      `;
+    }
+
+    ["in-n1", "in-n2s", "in-n2e", "in-nh", "in-cofin", "in-disc", "in-fee1", "in-fee2s", "in-fee2e"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderFinance);
+    });
+
+    /* =========================================================================
+       REGLEMENT ACCORDION
+       ========================================================================= */
+    function renderReglement(filter = "") {
+      const q = filter.trim().toLowerCase();
+      const container = document.getElementById("reglement-accordion");
+      const filtered = PROJECT_DATA.reglementArticles.filter(a =>
+        !q || (a.num + " " + a.title + " " + a.body).toLowerCase().includes(q)
+      );
+      container.innerHTML = filtered.map((a, i) => `
+        <div class="acc-item ${i === 0 || q ? 'open' : ''}">
+          <button class="acc-trigger" type="button" onclick="this.parentElement.classList.toggle('open')">
+            <span><span class="badge badge-navy" style="margin-right:8px;">${a.num}</span>${a.title}</span>
+            <span class="acc-chevron">▼</span>
+          </button>
+          <div class="acc-body">${a.body}</div>
+        </div>
+      `).join("") || `<div class="card">Aucun article ne correspond à « ${filter} ».</div>`;
+    }
+
+    function toggleAllArticles(open) {
+      document.querySelectorAll("#reglement-accordion .acc-item").forEach(el => {
+        el.classList.toggle("open", open);
+      });
+    }
+
+    document.getElementById("reg-search").addEventListener("input", e => renderReglement(e.target.value));
+
+    /* =========================================================================
+       DRIVE DOCUMENTS & MEETING NOTES
+       ========================================================================= */
+    function renderDriveDocs() {
+      document.getElementById("drive-docs-grid").innerHTML = PROJECT_DATA.driveDocs.map(d => `
+        <div class="doc-card">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span class="doc-type ${d.type === 'DOCX' ? 'doc-docx' : 'doc-xlsx'}">${d.type}</span>
+            </div>
+            <h3 style="margin:0 0 6px; font-size:15.5px; color:var(--navy-900);">${d.title}</h3>
+            <p style="margin:0; font-size:13px; color:var(--ink-500);">${d.role}</p>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding-top:10px; border-top:1px solid var(--border-soft);">
+            <span style="font-size:11.5px; color:var(--ink-400); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${d.name}">${d.name}</span>
+            <a class="btn btn-sm" href="https://drive.google.com/file/d/${d.id}/view" target="_blank" rel="noopener">Ouvrir ↗</a>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function getNotes() {
+      try { return JSON.parse(localStorage.getItem("ffcv_notes_2027") || "[]"); }
+      catch { return []; }
+    }
+
+    function renderNotes() {
+      const notes = getNotes();
+      const el = document.getElementById("notes-list");
+      if (!notes.length) {
+        el.innerHTML = `<div style="font-size:13px; color:var(--ink-400); padding:8px 0;">Aucune note enregistrée pour le moment.</div>`;
+        return;
+      }
+      el.innerHTML = notes.map((n, idx) => `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; padding:8px 0; border-bottom:1px solid var(--border-soft); font-size:13.5px;">
+          <div>
+            <div style="color:var(--ink-900);">${n.text}</div>
+            <div style="font-size:11.5px; color:var(--ink-400);">${n.date}</div>
+          </div>
+          <button type="button" class="btn btn-sm" style="padding:2px 8px;" onclick="deleteNote(${idx})" title="Supprimer">×</button>
+        </div>
+      `).join("");
+    }
+
+    function addNote() {
+      const input = document.getElementById("note-input");
+      const text = input.value.trim();
+      if (!text) return;
+      const notes = getNotes();
+      notes.unshift({ text, date: new Date().toLocaleDateString("fr-FR") });
+      localStorage.setItem("ffcv_notes_2027", JSON.stringify(notes));
+      input.value = "";
+      renderNotes();
+    }
+
+    function deleteNote(idx) {
+      const notes = getNotes();
+      notes.splice(idx, 1);
+      localStorage.setItem("ffcv_notes_2027", JSON.stringify(notes));
+      renderNotes();
+    }
+
+    function clearNotes() {
+      localStorage.removeItem("ffcv_notes_2027");
+      renderNotes();
+    }
+
+    function exportWorkspaceJSON() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        project: "FFCV Labellisation 2027",
+        tracker: getTrackerState(),
+        notes: getNotes(),
+        financeParams: {
+          n1: +document.getElementById("in-n1").value,
+          n2s: +document.getElementById("in-n2s").value,
+          n2e: +document.getElementById("in-n2e").value,
+          nh: +document.getElementById("in-nh").value,
+          cofinPct: +document.getElementById("in-cofin").value,
+          hybridDiscountPct: +document.getElementById("in-disc").value,
+          fee1: +document.getElementById("in-fee1").value,
+          fee2s: +document.getElementById("in-fee2s").value,
+          fee2e: +document.getElementById("in-fee2e").value
+        }
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "FFCV_Labellisation_2027_Arbitrages.json";
+      a.click();
+    }
+
+    /* =========================================================================
+       INIT
+       ========================================================================= */
+    initAuditDefaults();
+    renderTracker();
+    renderAudit();
+    renderServices("all");
+    renderFinance();
+    renderReglement("");
+    renderDriveDocs();
+    renderNotes();
+  </script>
+</body>
+</html>
