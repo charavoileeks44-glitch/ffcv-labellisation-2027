@@ -172,11 +172,12 @@
     }
 
     .nav-inner {
-      max-width: 1220px;
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 16px;
       display: flex;
-      gap: 4px;
+      justify-content: center;
+      gap: 2px;
       overflow-x: auto;
       scrollbar-width: none;
     }
@@ -189,9 +190,9 @@
       background: transparent;
       color: #A9C0D8;
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 12px;
       font-weight: 600;
-      padding: 11px 14px;
+      padding: 11px 8.5px;
       cursor: pointer;
       white-space: nowrap;
       border-bottom: 2.5px solid transparent;
@@ -804,6 +805,64 @@
 
     .doc-docx { background: #E3EEFA; color: #164E87; }
     .doc-xlsx { background: #E2F4EA; color: #146341; }
+    .doc-pdf { background: #FBE9EC; color: #A61724; }
+
+    /* Plaque Studio (Tab 8) */
+    .charter-banner {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+      background: linear-gradient(135deg, #004186 0%, #002B5C 100%);
+      color: #FFFFFF; border-radius: var(--radius-lg); padding: 18px 22px; margin-bottom: 22px;
+      border-bottom: 4px solid #E2001A; box-shadow: var(--shadow-md);
+    }
+    .swatch-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .swatch-chip {
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px;
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.24);
+      border-radius: 8px; font-size: 12px; font-weight: 700; color: #FFFFFF;
+    }
+    .swatch-box { width: 14px; height: 14px; border-radius: 3px; border: 1px solid rgba(255,255,255,0.45); flex-shrink: 0; }
+    .plaque-studio-grid { display: grid; grid-template-columns: 360px 1fr; gap: 22px; align-items: start; margin-bottom: 24px; }
+    .plaque-ctrl-group { margin-bottom: 14px; }
+    .plaque-ctrl-label { display: block; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--navy-800); margin-bottom: 6px; }
+    .plaque-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .plaque-seg-btn {
+      padding: 8px 6px; border-radius: var(--radius-sm); border: 1.5px solid var(--border);
+      background: var(--surface); font: inherit; font-size: 12px; font-weight: 700; color: var(--ink-700);
+      cursor: pointer; text-align: center; transition: all 0.15s ease;
+    }
+    .plaque-seg-btn.active { background: #004186; color: #FFFFFF; border-color: #004186; }
+    .plaque-input {
+      width: 100%; padding: 9px 11px; border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+      font: inherit; font-size: 13.5px; color: var(--ink-900); background: #FFFFFF;
+    }
+    .plaque-checks { display: grid; grid-template-columns: 1fr; gap: 6px; }
+    .plaque-check-item {
+      display: flex; align-items: center; gap: 9px; padding: 7px 10px;
+      border: 1px solid var(--border); border-radius: var(--radius-sm); background: #F8FAFC;
+      font-size: 12.5px; font-weight: 600; color: var(--ink-900); cursor: pointer;
+    }
+    .plaque-check-item input { accent-color: #004186; width: 15px; height: 15px; cursor: pointer; }
+    .plaque-stage-box {
+      background: #F4F2EC; border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 18px; display: flex; justify-content: center; align-items: center;
+    }
+    .plaque-stage-svg { width: 100%; max-width: 560px; filter: drop-shadow(0 12px 24px rgba(0, 43, 92, 0.18)); }
+    .plaque-stage-svg.wide { max-width: 680px; }
+    .plaque-gallery-3 { display: grid; grid-template-columns: 1fr 1fr 1.33fr; gap: 18px; align-items: start; }
+    .plaque-gallery-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .plaque-vignettes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .plaque-mini-card {
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius-md);
+      padding: 14px; transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .plaque-mini-card.selected { border-color: #004186; box-shadow: 0 0 0 3px rgba(0, 65, 134, 0.12); }
+    @media (max-width: 1040px) {
+      .plaque-studio-grid, .plaque-gallery-3 { grid-template-columns: 1fr; }
+      .plaque-vignettes-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .plaque-gallery-2, .plaque-vignettes-grid { grid-template-columns: 1fr; }
+    }
 
     /* Tracker items */
     .tracker-row {
@@ -888,6 +947,7 @@
         <button class="nav-tab" data-tab="finance">5. Modèle Financier &amp; ROI</button>
         <button class="nav-tab" data-tab="reglement">6. Règlement &amp; Bilan (Ann. 2)</button>
         <button class="nav-tab" data-tab="docs">7. Sources Drive &amp; Suivi</button>
+        <button class="nav-tab" data-tab="plaques">8. Maquettes Plaques</button>
       </div>
     </nav>
   </header>
@@ -1720,6 +1780,201 @@
         </div>
       </div>
     </section>
+
+    <!-- ===============================================================
+         TAB 8 : MAQUETTES PLAQUES MODULAIRES (CHARTE LOGO FFCV)
+         =============================================================== -->
+    <section id="tab-plaques" class="tab-panel">
+      <div class="charter-banner">
+        <div>
+          <div style="font-size:11.5px; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:#FFD166; margin-bottom:4px;">
+            Charte graphique officielle FFCV • Validation Commission &amp; DTN
+          </div>
+          <h2 style="margin:0; font-size:22px; color:#FFFFFF;">Maquettes de plaques d'affichage « Structure Affiliée FFCV »</h2>
+          <p style="margin:4px 0 0; font-size:13.5px; color:#DCE8F4;">
+            Plaque mère unique avec logo vectoriel FFCV intact sur cartouche blanc (≥ 20 mm), 2 emplacements Niveau 2 et 4 emplacements Mentions à vignettes autocollantes évolutives.
+          </p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; width:100%;">
+          <div class="swatch-row">
+            <span class="swatch-chip"><span class="swatch-box" style="background:#004186;"></span>Pantone 287 C • #004186 (C100 M75 J2 N17)</span>
+            <span class="swatch-chip"><span class="swatch-box" style="background:#E2001A;"></span>Pantone 485 C • #E2001A (C0 M100 J100 N0)</span>
+          </div>
+          <a class="btn btn-sm" style="background:#FFFFFF; color:#004186; font-weight:700;" href="https://drive.google.com/file/d/1hUTK2mU5P3mvyx2kQgCzu128-yB5-Ldw/view" target="_blank" rel="noopener">
+            Consulter charte-FFCV-LOGO.pdf ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- CONFIGURATEUR INTERACTIF -->
+      <div class="plaque-studio-grid">
+        <div class="card" style="margin-bottom:0;">
+          <h3 style="margin:0 0 12px; color:var(--navy-900); font-size:17px;">Configurateur de plaque en direct</h3>
+
+          <div class="plaque-ctrl-group">
+            <span class="plaque-ctrl-label">1. Modèle graphique</span>
+            <div class="plaque-seg">
+              <button type="button" class="plaque-seg-btn active" id="pl-model-A" onclick="setPlaqueModel('A')">Modèle A<br><small>Bleu 30×30</small></button>
+              <button type="button" class="plaque-seg-btn" id="pl-model-B" onclick="setPlaqueModel('B')">Modèle B<br><small>Clair 30×30</small></button>
+              <button type="button" class="plaque-seg-btn" id="pl-model-C" onclick="setPlaqueModel('C')">Modèle C<br><small>Pano 40×30</small></button>
+            </div>
+          </div>
+
+          <div class="plaque-ctrl-group">
+            <span class="plaque-ctrl-label">2. Support &amp; finition</span>
+            <div class="plaque-seg">
+              <button type="button" class="plaque-seg-btn active" id="pl-finish-dibond" onclick="setPlaqueFinish('dibond')">Dibond 3 mm</button>
+              <button type="button" class="plaque-seg-btn" id="pl-finish-plexi" onclick="setPlaqueFinish('plexi')">Plexi 5 mm</button>
+              <button type="button" class="plaque-seg-btn" id="pl-finish-alu" onclick="setPlaqueFinish('alu')">Alu brossé</button>
+            </div>
+          </div>
+
+          <div class="plaque-ctrl-group">
+            <label class="plaque-ctrl-label" for="pl-struct">3. Nom de la structure</label>
+            <input type="text" id="pl-struct" class="plaque-input" value="Club Nautique du Littoral" maxlength="40" placeholder="Ex. Club de Char à Voile..." oninput="setPlaqueText()">
+          </div>
+
+          <div class="plaque-ctrl-group">
+            <label class="plaque-ctrl-label" for="pl-cycle">4. Cycle d'attribution</label>
+            <select id="pl-cycle" class="plaque-input" onchange="setPlaqueText()">
+              <option value="2027 – 2029">Cycle 2027 – 2029 (3 ans)</option>
+              <option value="2028 – 2030">Cycle 2028 – 2030 (3 ans)</option>
+            </select>
+          </div>
+
+          <div class="plaque-ctrl-group">
+            <span class="plaque-ctrl-label">5. Labels &amp; Mentions apposés (vignettes)</span>
+            <div class="plaque-checks">
+              <label class="plaque-check-item" style="background:#EEF5FC; border-color:#B7CFE8;">
+                <input type="checkbox" checked disabled>
+                <span><strong>Niveau 1</strong> — Structure Affiliée FFCV (prérequis fixe)</span>
+              </label>
+              <label class="plaque-check-item">
+                <input type="checkbox" id="pl-chk-efcv" checked onchange="togglePlaqueVignette('efcv', this.checked)">
+                <span><strong>Niveau 2</strong> — École Française de Char à Voile (EFCV)</span>
+              </label>
+              <label class="plaque-check-item">
+                <input type="checkbox" id="pl-chk-sport" checked onchange="togglePlaqueVignette('sport', this.checked)">
+                <span><strong>Niveau 2</strong> — École de Sport &amp; Compétition</span>
+              </label>
+              <label class="plaque-check-item">
+                <input type="checkbox" id="pl-chk-m1" checked onchange="togglePlaqueVignette('m1', this.checked)">
+                <span><strong>M1</strong> — Para Sport / Handi-Char</span>
+              </label>
+              <label class="plaque-check-item">
+                <input type="checkbox" id="pl-chk-m2" onchange="togglePlaqueVignette('m2', this.checked)">
+                <span><strong>M2</strong> — Pratiques Alternatives &amp; Aérotractées</span>
+              </label>
+              <label class="plaque-check-item">
+                <input type="checkbox" id="pl-chk-m3" onchange="togglePlaqueVignette('m3', this.checked)">
+                <span><strong>M3</strong> — Pratique Autonome Coachée (Niv. 4+)</span>
+              </label>
+              <label class="plaque-check-item">
+                <input type="checkbox" id="pl-chk-m4" checked onchange="togglePlaqueVignette('m4', this.checked)">
+                <span><strong>M4</strong> — Sport-Santé / Capital Santé</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="plaque-ctrl-group">
+            <span class="plaque-ctrl-label">Préréglages types</span>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <button type="button" class="btn btn-sm" onclick="setPlaquePreset('n1')">Niv. 1 seul</button>
+              <button type="button" class="btn btn-sm" onclick="setPlaquePreset('efcv_m3')">EFCV + M3</button>
+              <button type="button" class="btn btn-sm" onclick="setPlaquePreset('sport_m1')">Sport + M1</button>
+              <button type="button" class="btn btn-sm" onclick="setPlaquePreset('hybride')">Hybride complet (6/6)</button>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; padding-top:10px; border-top:1px solid var(--border-soft);">
+            <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="downloadPlaqueSVG()">Télécharger SVG ⬇</button>
+            <button type="button" class="btn btn-sm" style="flex:1;" onclick="downloadPlaquePNG()">Exporter PNG HD ⬇</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:0;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+            <div>
+              <h3 style="margin:0; font-size:17px; color:var(--navy-900);">Aperçu temps réel de la plaque</h3>
+              <div id="plaque-live-meta" style="font-size:13px; color:var(--ink-500); margin-top:2px;"></div>
+            </div>
+            <span class="badge badge-navy" id="plaque-active-count">4 vignettes actives / 6</span>
+          </div>
+          <div class="plaque-stage-box">
+            <div id="plaque-live-stage" class="plaque-stage-svg"></div>
+          </div>
+          <p style="margin:12px 0 0; font-size:12.5px; color:var(--ink-500);">
+            <strong>Principe évolutif :</strong> la structure reçoit une plaque mère « Structure Affiliée FFCV » pour le cycle de 3 ans. Chaque label Niveau 2 ou Mention obtenu se matérialise par une vignette vinyle polymère anti-UV collée sur son emplacement dédié ; les cases non obtenues restent discrètement réservées pour les évolutions futures.
+          </p>
+        </div>
+      </div>
+
+      <!-- COMPARATIF DES 3 MODELES -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+          <div>
+            <h3 style="margin:0; color:var(--navy-900);">Comparatif des 3 pistes graphiques (synchronisé avec votre sélection)</h3>
+            <p style="margin:4px 0 0; font-size:13px; color:var(--ink-500);">Cliquez sur « Activer dans l'atelier » pour tester un modèle en grand format et voir ses 4 déclinaisons.</p>
+          </div>
+        </div>
+        <div id="plaque-compare-3" class="plaque-gallery-3"></div>
+      </div>
+
+      <!-- 4 DECLINAISONS DU MODELE SELECTIONNE -->
+      <div class="card">
+        <div style="margin-bottom:14px;">
+          <h3 style="margin:0; color:var(--navy-900);" id="plaque-declinations-title">Déclinaisons selon les labels obtenus</h3>
+          <p style="margin:4px 0 0; font-size:13px; color:var(--ink-500);">Visualisation des 4 profils types sur le modèle sélectionné : prérequis Niveau 1 seul, EFCV, École de Sport, et Structure Hybride complète.</p>
+        </div>
+        <div id="plaque-declinations-4" class="plaque-gallery-2"></div>
+      </div>
+
+      <!-- PLANCHE DES 6 VIGNETTES & CHIFFRAGE 79 STRUCTURES -->
+      <div class="card">
+        <h3 style="margin:0 0 6px; color:var(--navy-900);">Jeu des 6 vignettes vinyle anti-UV &amp; dimensionnement (base DTN : 79 structures)</h3>
+        <p style="margin:0 0 16px; font-size:13px; color:var(--ink-500);">Vignettes autocollantes résistantes aux UV, au sel marin et au sable pour la mise à jour sans remplacer la plaque mère.</p>
+        <div id="plaque-vignettes-6" class="plaque-vignettes-grid" style="margin-bottom:20px;"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Élément du kit signalétique</th>
+                <th>Spécification technique</th>
+                <th class="num">Volumétrie 79 structures</th>
+                <th>Statut / Action Commission</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Plaque mère « Structure Affiliée FFCV »</strong></td>
+                <td>Dibond alu 3 mm (ou Plexi 5 mm + 4 entretoises inox), format 30×30 cm (A/B) ou 40×30 cm (C), logo FFCV ≥ 20 mm sur fond blanc</td>
+                <td class="num">79 plaques (59 clubs + 20 agréées)</td>
+                <td><span class="badge badge-navy">Choix A / B / C à trancher</span></td>
+              </tr>
+              <tr>
+                <td><strong>Vignettes Niveau 2 — EFCV</strong></td>
+                <td>Vinyle polymère coulé avec lamination anti-UV mate, découpe mi-chair</td>
+                <td class="num">48 unités (10 EFCV + 38 hybrides) + marge (~60 ex.)</td>
+                <td><span class="badge badge-slate">Devis imprimeur à valider</span></td>
+              </tr>
+              <tr>
+                <td><strong>Vignettes Niveau 2 — École de Sport</strong></td>
+                <td>Vinyle polymère coulé anti-UV mate, coloris Pantone 485 C</td>
+                <td class="num">69 unités (31 sport + 38 hybrides) + marge (~80 ex.)</td>
+                <td><span class="badge badge-slate">Devis imprimeur à valider</span></td>
+              </tr>
+              <tr>
+                <td><strong>Vignettes 4 Mentions (M1, M2, M3, M4)</strong></td>
+                <td>Planches multi-stickers selon déclarations annuelles (incluses ou optionnelles)</td>
+                <td class="num">Tirage mutualisé par planches</td>
+                <td><span class="badge badge-amber">Cohérent point à trancher #8</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -1804,7 +2059,7 @@
       tracker: [
         { id: "t1", label: "Mise à jour du site HTML & classement du simulateur d'audit par label", owner: "Matthieu", status: "Prêt" },
         { id: "t2", label: "Intégration des écarts DTN (Niv. 1 obligatoire, 20–25 séances, M4 Sport-Santé, 79 struct.) + points à trancher", owner: "Matthieu / Commission", status: "En validation" },
-        { id: "t3", label: "Lister supports de visibilité, chiffrer sur 79 structures & produire un visuel de plaque à vignettes", owner: "Matthieu", status: "À rédiger" },
+        { id: "t3", label: "3 modèles de plaque à vignettes créés (Onglet 8) • Reste à trancher A/B/C & valider devis 79 structures", owner: "Matthieu", status: "En validation" },
         { id: "t4", label: "Lister et arbitrer les 8 points à trancher avant présentation Commission Développement", owner: "Ambre, Matthieu, Christian", status: "À arbitrer" },
         { id: "t5", label: "Formaliser le processus opérationnel de mise en œuvre et suivi pluriannuel (CD/Ligues/ETR)", owner: "Commission / DTN", status: "À rédiger" },
         { id: "t6", label: "Rédiger le protocole officiel de remise des labels", owner: "Commission / Bureau", status: "À rédiger" }
@@ -1852,6 +2107,13 @@
           title: "Document de cadrage initial (RAF 2026)",
           type: "DOCX",
           role: "Archive de base initiale (mars 2026) : enjeux stratégiques, visuels signalétiques et première mouture."
+        },
+        {
+          id: "1hUTK2mU5P3mvyx2kQgCzu128-yB5-Ldw",
+          name: "charte-FFCV-LOGO.pdf",
+          title: "Charte Graphique Logo FFCV (Pantone 287 C / 485 C)",
+          type: "PDF",
+          role: "Charte officielle du logo fédéral, règles d'utilisation (≥ 20 mm, fond blanc, courbes de vent) et références CMJN/Pantone."
         }
       ],
 
@@ -2699,7 +2961,7 @@
         <div class="doc-card">
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-              <span class="doc-type ${d.type === 'DOCX' ? 'doc-docx' : 'doc-xlsx'}">${d.type}</span>
+              <span class="doc-type ${d.type === 'DOCX' ? 'doc-docx' : d.type === 'PDF' ? 'doc-pdf' : 'doc-xlsx'}">${d.type}</span>
             </div>
             <h3 style="margin:0 0 6px; font-size:15.5px; color:var(--navy-900);">${d.title}</h3>
             <p style="margin:0; font-size:13px; color:var(--ink-500);">${d.role}</p>
@@ -2871,6 +3133,800 @@
     }
 
     /* =========================================================================
+   PLAQUE STUDIO — MODÈLES OFFICIELS CHARTE FFCV (PANTONE 287 C / 485 C)
+   ========================================================================= */
+const FFCV_LOGO_VIEWBOX = "0 0 108.34 145.37";
+const FFCV_LOGO_INNER = "<path d=\"M55.861 46.607C54.937 42.527 56.0 40.813 56.856 40.112C56.606 40.345 55.58 41.6 56.39 46.012C57.881 54.137 62.227 75.075 62.227 75.075C62.227 75.075 57.281 52.89 55.861 46.607M57.226 39.493C57.226 39.493 53.943 40.176 55.364 46.457C56.782 52.737 62.151 76.802 62.151 76.802C62.151 76.802 68.47 79.072 75.403 78.997C75.999 78.923 77.932 78.014 77.932 78.014Z\" fill=\"#004186\" fill-rule=\"evenodd\"/>\n  <path d=\"M91.822 83.037C91.414 83.223 91.3 83.436 91.3 83.436C91.486 82.924 92.018 82.644 92.482 82.811C92.482 82.811 92.23 82.851 91.822 83.037\" fill=\"#004186\"/>\n  <path d=\"M65.159 84.721C65.107 84.736 65.06 84.754 65.009 84.765C65.062 84.754 65.107 84.736 65.159 84.721\" fill=\"#004186\"/>\n  <path d=\"M66.555 83.484C66.541 83.523 66.525 83.563 66.508 83.601C66.525 83.563 66.541 83.523 66.555 83.484\" fill=\"#FFFFFF\"/>\n  <path d=\"M22.191 93.707L21.729 120.342L21.729 93.25L32.578 93.25ZM34.076 98.561L34.076 92.692L21.17 92.692L21.17 122.037L28.792 122.037L28.792 109.715L33.494 109.715L33.494 104.137L28.792 104.137L28.792 98.561Z\" fill=\"#E2001A\"/>\n  <path d=\"M37.002 93.707L36.534 120.342L36.534 93.25L47.382 93.25ZM48.844 98.561L48.844 92.692L35.936 92.692L35.936 122.037L43.562 122.037L43.562 109.715L48.259 109.715L48.259 104.137L43.562 104.137L43.562 98.561Z\" fill=\"#E2001A\"/>\n  <path d=\"M53.112 95.757C52.455 96.623 51.686 97.491 51.53 100.319C51.157 106.934 51.046 112.173 51.046 112.173L51.046 103.602C51.046 101.487 51.117 99.905 51.263 98.848C51.406 97.79 51.837 96.774 52.555 95.793C53.274 94.816 54.271 94.047 55.543 93.485C56.818 92.923 58.283 92.642 59.936 92.642C59.936 92.642 55.159 93.056 53.112 95.757M68.503 105.477L68.503 102.689C68.503 99.951 68.276 97.933 67.819 96.636C67.357 95.339 66.399 94.256 64.939 93.387C63.478 92.519 61.625 92.085 59.377 92.085C57.724 92.085 56.259 92.365 54.986 92.926C53.713 93.488 52.716 94.258 51.998 95.236C51.28 96.214 50.847 97.232 50.704 98.288C50.558 99.345 50.489 100.929 50.489 103.045L50.489 111.613C50.489 114.487 50.721 116.641 51.191 118.072C51.661 119.503 52.623 120.623 54.071 121.433C55.52 122.242 57.36 122.647 59.594 122.647C61.743 122.647 63.551 122.168 65.017 121.213C66.488 120.258 67.436 119.146 67.864 117.875C68.293 116.605 68.503 114.454 68.503 111.417L68.503 110.274L60.884 110.274L60.884 113.959C60.884 115.566 60.795 116.59 60.62 117.026C60.444 117.459 60.071 117.677 59.505 117.677C58.912 117.677 58.529 117.462 58.361 117.027C58.193 116.592 58.109 115.66 58.109 114.238L58.109 100.62C58.109 99.134 58.193 98.168 58.361 97.722C58.529 97.274 58.931 97.052 59.559 97.052C60.117 97.052 60.473 97.234 60.637 97.602C60.802 97.972 60.884 98.894 60.884 100.377L60.884 105.477Z\" fill=\"#E2001A\"/>\n  <path d=\"M82.26 93.615L80.235 112.513C80.641 106.855 80.922 103.099 81.349 98.712L81.87 93.25L88.312 93.25ZM74.241 120.902L70.082 93.25L76.672 93.25L70.524 93.707ZM81.309 92.692L80.79 98.151C80.365 102.539 79.95 107.559 79.545 113.216C79.134 107.622 78.471 100.778 77.557 92.692L69.522 92.692L73.938 122.037L85.468 122.037L89.344 92.692Z\" fill=\"#E2001A\"/>\n  <path d=\"M10.037 127.248L13.551 127.248L13.551 128.317L11.338 128.317L11.338 129.634L13.409 129.634L13.409 130.696L11.338 130.696L11.338 133.015L10.037 133.015Z\" fill=\"#004186\"/>\n  <path d=\"M10.037 127.248L13.551 127.248L13.551 128.317L11.338 128.317L11.338 129.634L13.409 129.634L13.409 130.696L11.338 130.696L11.338 133.015L10.037 133.015L10.037 127.248Z\" fill=\"none\" stroke=\"#004186\" stroke-width=\"0.118\" stroke-linejoin=\"round\"/>\n  <path d=\"M17.745 125.865L16.675 126.941L15.649 126.941L16.393 125.865ZM17.884 130.576L15.761 130.576L15.761 131.945L18.13 131.945L18.13 133.015L14.46 133.015L14.46 127.248L18.008 127.248L18.008 128.317L15.761 128.317L15.761 129.515L17.884 129.515Z\" fill=\"#004186\"/>\n  <path d=\"M17.745 125.865L16.675 126.941L15.649 126.941L16.393 125.865L17.745 125.865ZM17.884 130.576L15.761 130.576L15.761 131.945L18.13 131.945L18.13 133.015L14.46 133.015L14.46 127.248L18.008 127.248L18.008 128.317L15.761 128.317L15.761 129.515L17.884 129.515L17.884 130.576Z\" fill=\"none\" stroke=\"#004186\" stroke-width=\"0.118\" stroke-linejoin=\"round\"/>\n  <path d=\"M20.234 132.03C20.345 132.055 20.532 132.055 20.687 132.055C21.875 132.065 22.655 131.414 22.655 130.037C22.655 128.797 21.956 128.208 20.826 128.208C20.545 128.208 20.345 128.233 20.234 128.258ZM18.936 127.334C19.411 127.248 20.039 127.206 20.687 127.206C21.791 127.206 22.509 127.386 23.06 127.805C23.655 128.252 24.031 128.969 24.031 129.995C24.031 131.099 23.629 131.859 23.081 132.33C22.475 132.834 21.542 133.072 20.415 133.072C19.741 133.072 19.251 133.03 18.936 132.988Z\" fill=\"#004186\"/>\n  <path d=\"M20.234 132.03C20.345 132.055 20.532 132.055 20.687 132.055C21.875 132.065 22.655 131.414 22.655 130.037C22.655 128.797 21.956 128.208 20.826 128.208C20.545 128.208 20.345 128.233 20.234 128.258L20.234 132.03ZM18.936 127.334C19.411 127.248 20.039 127.206 20.687 127.206C21.791 127.206 22.509 127.386 23.06 127.805C23.655 128.252 24.031 128.969 24.031 129.995C24.031 131.099 23.629 131.859 23.081 132.33C22.475 132.834 21.542 133.072 20.415 133.072C19.741 133.072 19.251 133.03 18.936 132.988L18.936 127.334Z\" fill=\"none\" stroke=\"#004186\" stroke-width=\"0.118\" stroke-linejoin=\"round\"/>\n  <path d=\"M28.097 125.865L27.025 126.941L26.0 126.941L26.743 125.865ZM28.231 130.576L26.114 130.576L26.114 131.945L28.48 131.945L28.48 133.015L24.811 133.015L24.811 127.248L28.363 127.248L28.363 128.317L26.114 128.317L26.114 129.515L28.231 129.515Z\" fill=\"#004186\"/>\n  <path d=\"M28.097 125.865L27.025 126.941L26.0 126.941L26.743 125.865L28.097 125.865ZM28.231 130.576L26.114 130.576L26.114 131.945L28.48 131.945L28.48 133.015L24.811 133.015L24.811 127.248L28.363 127.248L28.363 128.317L26.114 128.317L26.114 129.515L28.231 129.515L28.231 130.576Z\" fill=\"none\" stroke=\"#004186\" stroke-width=\"0.118\" stroke-linejoin=\"round\"/>\n  <path d=\"M30.577 129.807L31.091 129.807C31.739 129.807 32.127 129.481 32.127 128.975C32.127 128.456 31.765 128.181 31.168 128.181C30.851 128.181 30.673 128.2 30.577 128.224ZM29.287 127.334C29.704 127.258 30.321 127.206 31.023 127.206C31.878 127.206 32.477 127.334 32.887 127.667C33.238 127.941 33.425 128.342 33.425 128.875C33.425 129.6 32.905 130.106 32.408 130.285L32.408 130.309C32.809 130.472 33.03 130.849 33.179 131.381C33.357 132.04 33.53 132.792 33.64 133.015L32.306 133.015C32.222 132.852 32.076 132.38 31.911 131.669C31.75 130.944 31.502 130.754 30.963 130.748L30.577 130.748L30.577 133.015L29.287 133.015Z\" fill=\"#004186\"/>\n  <path d=\"M30.577 129.807L31.091 129.807C31.739 129.807 32.127 129.481 32.127 128.975C32.127 128.456 31.765 128.181 31.168 128.181C30.851 128.181 30.673 128.2 30.577 128.224L30.577 129.807ZM29.287 127.334C29.704 127.258 30.321 127.206 31.023 127.206C31.878 127.206 32.477 127.334 32.887 127.667C33.238 127.941 33.425 128.342 33.425 128.875C33.425 129.6 32.905 130.106 32.408 130.285L32.408 130.309C32.809 130.472 33.03 130.849 33.179 131.381C33.357 132.04 33.53 132.792 33.64 133.015L32.306 133.015C32.222 132.852 32.076 132.38 31.911 131.669C31.75 130.944 31.502 130.754 30.963 130.748L30.577 130.748L30.577 133.015L29.287 133.015L29.287 127.334Z\" fill=\"none\" stroke=\"#004186\" stroke-width=\"0.118\" stroke-linejoin=\"round\"/>\n  <path d=\"M37.144 130.56L36.786 129.335C36.691 128.993 36.59 128.557 36.504 128.224L36.476 128.224C36.403 128.566 36.304 129.001 36.22 129.335L35.869 130.56ZM35.683 131.534L35.282 133.015L33.928 133.015L35.69 127.248L37.393 127.248L39.188 133.015L37.784 133.015L37.342 131.534Z\" fill=\"#004186\"/>\n  <path d=\"M37.144 130.56L36.786 129.335C36.691 128.993 36.59 128.557 36.504 128.224L36.476 128.224C36.403 128.566 36.304 129.001 36.22 129.335L35.869 130.56L37.144 130.56ZM35.683 131.534L35.282 133.015L33.928 133.015L35.69 127.248L37.393 127.248L39.188 133.015L37.784 133.015L37.342 131.534L35.683 131.534Z\" fill=\"none\" stroke=\"#004186\" stroke-width=\"0.118\" stroke-linejoin=\"round\"/>\n  <path d=\"M40.228 128.342L38.669 128.342L38.669 127.248L43.1 127.248L43.1 128.342L41.527 128.342L41.527 133.015L40.228 133.015Z\" fill=\"#004186\"/>\n  <path d=\"M40.228 128.342L38.669 128.342L38.669 127.248L43.1 127.248L43.1 128.342L41.527 128.342L41.527 133.015L40.228 133.015L40.228 128.342Z\" fill=\"none\" stroke=\"#004186\" stroke-width=\"0.118\" stroke-linejoin=\"round\"/>\n  <path d=\"M45.017 133.015L43.718 133.015L43.718 127.248L45.017 127.248Z\" fill=\"#004186\" stroke=\"#004186\" stroke-width=\"0.118\" stroke-linejoin=\"round\"/>\n  <path d=\"M48.566 132.072C49.446 132.072 49.951 131.241 49.951 130.115C49.951 129.08 49.466 128.189 48.566 128.189C47.669 128.189 47.164 129.063 47.164 130.14C47.164 131.226 47.685 132.072 48.559 132.072ZM48.507 133.107C46.805 133.107 45.796 131.816 45.796 130.173C45.796 128.446 46.907 127.155 48.601 127.155C50.372 127.155 51.339 128.48 51.339 130.071C51.339 131.969 50.2 133.107 48.515 133.107Z\" fill=\"#004186\"/>\n  <path d=\"M48.566 132.072C49.446 132.072 49.951 131.241 49.951 130.115C49.951 129.08 49.466 128.189 48.566 128.189C47.669 128.189 47.164 129.063 47.164 130.14C47.164 131.226 47.685 132.072 48.559 132.072L48.566 132.072ZM48.507 133.107C46.805 133.107 45.796 131.816 45.796 130.173C45.796 128.446 46.907 127.155 48.601 127.155C50.372 127.155 51.339 128.48 51.339 130.071C51.339 131.969 50.2 133.107 48.515 133.107L48.507 133.107Z\" fill=\"none\" stroke=\"#004186\" stroke-width=\"0.118\" stroke-linejoin=\"round\"/>\n  <path d=\"M52.108 133.015L52.108 127.248L53.632 127.248L54.83 129.362C55.173 129.969 55.503 130.688 55.769 131.337L55.786 131.337C55.708 130.576 55.685 129.798 55.685 128.925L55.685 127.248L56.881 127.248L56.881 133.015L55.514 133.015L54.282 130.79C53.94 130.165 53.554 129.431 53.28 128.754L53.248 128.754C53.288 129.524 53.306 130.338 53.306 131.277L53.306 133.015Z\" fill=\"#004186\"/>\n  <path d=\"M52.108 133.015L52.108 127.248L53.632 127.248L54.83 129.362C55.173 129.969 55.503 130.688 55.769 131.337L55.786 131.337C55.708 130.576 55.685 129.798 55.685 128.925L55.685 127.248L56.881 127.248L56.881 133.015L55.514 133.015L54.282 130.79C53.94 130.165 53.554 129.431 53.28 128.754L53.248 128.754C53.288 129.524 53.306 130.338 53.306 131.277L53.306 133.015L52.108 133.015Z\" fill=\"none\" stroke=\"#004186\" stroke-width=\"0.118\" stroke-linejoin=\"round\"/>\n  <path d=\"M59.576 127.248L63.091 127.248L63.091 128.317L60.878 128.317L60.878 129.634L62.944 129.634L62.944 130.696L60.878 130.696L60.878 133.015L59.576 133.015Z\" fill=\"#004186\"/>\n  <path d=\"M59.576 127.248L63.091 127.248L63.091 128.317L60.878 128.317L60.878 129.634L62.944 129.634L62.944 130.696L60.878 130.696L60.878 133.015L59.576 133.015L59.576 127.248Z\" fill=\"none\" stroke=\"#004186\" stroke-width=\"0.118\" stroke-linejoin=\"round\"/>\n  <path d=\"M65.283 129.807L65.795 129.807C66.447 129.807 66.833 129.481 66.833 128.975C66.833 128.456 66.471 128.181 65.873 128.181C65.557 128.181 65.378 128.2 65.283 128.224ZM63.989 127.334C64.41 127.258 65.028 127.206 65.728 127.206C66.581 127.206 67.181 127.334 67.591 127.667C67.942 127.941 68.13 128.342 68.13 128.875C68.13 129.6 67.607 130.106 67.114 130.285L67.114 130.309C67.516 130.472 67.738 130.849 67.884 131.381C68.06 132.04 68.234 132.792 68.345 133.015L67.01 133.015C66.926 132.852 66.779 132.38 66.617 131.669C66.453 130.944 66.208 130.754 65.671 130.748L65.283 130.748L65.283 133.015L63.989 133.015Z\" fill=\"#004186\"/>\n  <path d=\"M65.283 129.807L65.795 129.807C66.447 129.807 66.833 129.481 66.833 128.975C66.833 128.456 66.471 128.181 65.873 128.181C65.557 128.181 65.378 128.2 65.283 128.224L65.283 129.807ZM63.989 127.334C64.41 127.258 65.028 127.206 65.728 127.206C66.581 127.206 67.181 127.334 67.591 127.667C67.942 127.941 68.13 128.342 68.13 128.875C68.13 129.6 67.607 130.106 67.114 130.285L67.114 130.309C67.516 130.472 67.738 130.849 67.884 131.381C68.06 132.04 68.234 132.792 68.345 133.015L67.01 133.015C66.926 132.852 66.779 132.38 66.617 131.669C66.453 130.944 66.208 130.754 65.671 130.748L65.283 130.748L65.283 133.015L63.989 133.015L63.989 127.334Z\" fill=\"none\" stroke=\"#004186\" stroke-width=\"0.118\" stroke-linejoin=\"round\"/>\n  <path d=\"M71.851 130.56L71.491 129.335C71.398 128.993 71.296 128.557 71.212 128.224L71.183 128.224C71.105 128.566 71.013 129.001 70.926 129.335L70.577 130.56ZM70.386 131.534L69.987 133.015L68.635 133.015L70.396 127.248L72.099 127.248L73.897 133.015L72.492 133.015L72.046 131.534Z\" fill=\"#004186\"/>\n  <path d=\"M71.851 130.56L71.491 129.335C71.398 128.993 71.296 128.557 71.212 128.224L71.183 128.224C71.105 128.566 71.013 129.001 70.926 129.335L70.577 130.56L71.851 130.56ZM70.386 131.534L69.987 133.015L68.635 133.015L70.396 127.248L72.099 127.248L73.897 133.015L72.492 133.015L72.046 131.534L70.386 131.534Z\" fill=\"none\" stroke=\"#004186\" stroke-width=\"0.118\" stroke-linejoin=\"round\"/>\n  <path d=\"M74.581 133.015L74.581 127.248L76.103 127.248L77.3 129.362C77.643 129.969 77.978 130.688 78.242 131.337L78.259 131.337C78.183 130.576 78.155 129.798 78.155 128.925L78.155 127.248L79.35 127.248L79.35 133.015L77.983 133.015L76.754 130.79C76.408 130.165 76.024 129.431 75.751 128.754L75.717 128.754C75.761 129.524 75.778 130.338 75.778 131.277L75.778 133.015Z\" fill=\"#004186\"/>\n  <path d=\"M74.581 133.015L74.581 127.248L76.103 127.248L77.3 129.362C77.643 129.969 77.978 130.688 78.242 131.337L78.259 131.337C78.183 130.576 78.155 129.798 78.155 128.925L78.155 127.248L79.35 127.248L79.35 133.015L77.983 133.015L76.754 130.79C76.408 130.165 76.024 129.431 75.751 128.754L75.717 128.754C75.761 129.524 75.778 130.338 75.778 131.277L75.778 133.015L74.581 133.015Z\" fill=\"none\" stroke=\"#004186\" stroke-width=\"0.118\" stroke-linejoin=\"round\"/>\n  <path d=\"M84.624 132.858C84.394 132.972 83.846 133.107 83.15 133.107C81.159 133.107 80.133 131.859 80.133 130.209C80.133 128.242 81.536 127.155 83.279 127.155C83.956 127.155 84.467 127.292 84.697 127.41L84.427 128.438C84.169 128.326 83.801 128.224 83.33 128.224C82.307 128.224 81.503 128.849 81.503 130.14C81.503 131.293 82.186 132.021 83.34 132.021C83.743 132.021 84.169 131.945 84.436 131.833Z\" fill=\"#004186\"/>\n  <path d=\"M84.624 132.858C84.394 132.972 83.846 133.107 83.15 133.107C81.159 133.107 80.133 131.859 80.133 130.209C80.133 128.242 81.536 127.155 83.279 127.155C83.956 127.155 84.467 127.292 84.697 127.41L84.427 128.438C84.169 128.326 83.801 128.224 83.33 128.224C82.307 128.224 81.503 128.849 81.503 130.14C81.503 131.293 82.186 132.021 83.34 132.021C83.743 132.021 84.169 131.945 84.436 131.833L84.624 132.858Z\" fill=\"none\" stroke=\"#004186\" stroke-width=\"0.118\" stroke-linejoin=\"round\"/>\n  <path d=\"M88.282 130.56L87.924 129.335C87.829 128.993 87.727 128.557 87.639 128.224L87.616 128.224C87.538 128.566 87.443 129.001 87.359 129.335L87.009 130.56ZM86.819 131.534L86.419 133.015L85.066 133.015L86.828 127.248L88.531 127.248L90.329 133.015L88.926 133.015L88.48 131.534Z\" fill=\"#004186\"/>\n  <path d=\"M88.282 130.56L87.924 129.335C87.829 128.993 87.727 128.557 87.639 128.224L87.616 128.224C87.538 128.566 87.443 129.001 87.359 129.335L87.009 130.56L88.282 130.56ZM86.819 131.534L86.419 133.015L85.066 133.015L86.828 127.248L88.531 127.248L90.329 133.015L88.926 133.015L88.48 131.534L86.819 131.534Z\" fill=\"none\" stroke=\"#004186\" stroke-width=\"0.118\" stroke-linejoin=\"round\"/>\n  <path d=\"M92.317 133.015L91.02 133.015L91.02 127.248L92.317 127.248Z\" fill=\"#004186\" stroke=\"#004186\" stroke-width=\"0.118\" stroke-linejoin=\"round\"/>\n  <path d=\"M93.407 131.68C93.747 131.859 94.297 132.04 94.85 132.04C95.453 132.04 95.768 131.791 95.768 131.406C95.768 131.055 95.494 130.839 94.801 130.602C93.845 130.261 93.21 129.729 93.21 128.883C93.21 127.899 94.04 127.155 95.391 127.155C96.049 127.155 96.52 127.284 96.864 127.446L96.571 128.488C96.349 128.378 95.928 128.215 95.374 128.215C94.81 128.215 94.536 128.48 94.536 128.771C94.536 129.141 94.85 129.303 95.605 129.592C96.624 129.969 97.094 130.499 97.094 131.32C97.094 132.288 96.358 133.107 94.775 133.107C94.116 133.107 93.465 132.927 93.142 132.748Z\" fill=\"#004186\"/>\n  <path d=\"M93.407 131.68C93.747 131.859 94.297 132.04 94.85 132.04C95.453 132.04 95.768 131.791 95.768 131.406C95.768 131.055 95.494 130.839 94.801 130.602C93.845 130.261 93.21 129.729 93.21 128.883C93.21 127.899 94.04 127.155 95.391 127.155C96.049 127.155 96.52 127.284 96.864 127.446L96.571 128.488C96.349 128.378 95.928 128.215 95.374 128.215C94.81 128.215 94.536 128.48 94.536 128.771C94.536 129.141 94.85 129.303 95.605 129.592C96.624 129.969 97.094 130.499 97.094 131.32C97.094 132.288 96.358 133.107 94.775 133.107C94.116 133.107 93.465 132.927 93.142 132.748L93.407 131.68Z\" fill=\"none\" stroke=\"#004186\" stroke-width=\"0.118\" stroke-linejoin=\"round\"/>\n  <path d=\"M101.327 130.576L99.208 130.576L99.208 131.945L101.575 131.945L101.575 133.015L97.91 133.015L97.91 127.248L101.459 127.248L101.459 128.317L99.208 128.317L99.208 129.515L101.327 129.515Z\" fill=\"#004186\"/>\n  <path d=\"M101.327 130.576L99.208 130.576L99.208 131.945L101.575 131.945L101.575 133.015L97.91 133.015L97.91 127.248L101.459 127.248L101.459 128.317L99.208 128.317L99.208 129.515L101.327 129.515L101.327 130.576Z\" fill=\"none\" stroke=\"#004186\" stroke-width=\"0.118\" stroke-linejoin=\"round\"/>\n  <path d=\"M25.417 142.297C25.527 142.322 25.715 142.322 25.868 142.322C27.057 142.329 27.837 141.68 27.837 140.304C27.837 139.063 27.133 138.472 26.005 138.472C25.723 138.472 25.527 138.498 25.417 138.525ZM24.115 137.599C24.595 137.515 25.219 137.472 25.868 137.472C26.97 137.472 27.688 137.651 28.238 138.069C28.838 138.514 29.214 139.234 29.214 140.259C29.214 141.363 28.812 142.123 28.264 142.596C27.657 143.099 26.724 143.339 25.594 143.339C24.92 143.339 24.431 143.296 24.115 143.253Z\" fill=\"#004186\"/>\n  <path d=\"M25.417 142.297C25.527 142.322 25.715 142.322 25.868 142.322C27.057 142.329 27.837 141.68 27.837 140.304C27.837 139.063 27.133 138.472 26.005 138.472C25.723 138.472 25.527 138.498 25.417 138.525L25.417 142.297ZM24.115 137.599C24.595 137.515 25.219 137.472 25.868 137.472C26.97 137.472 27.688 137.651 28.238 138.069C28.838 138.514 29.214 139.234 29.214 140.259C29.214 141.363 28.812 142.123 28.264 142.596C27.657 143.099 26.724 143.339 25.594 143.339C24.92 143.339 24.431 143.296 24.115 143.253L24.115 137.599Z\" fill=\"none\" stroke=\"#004186\" stroke-width=\"0.118\" stroke-linejoin=\"round\"/>\n  <path d=\"M33.413 140.842L31.294 140.842L31.294 142.209L33.662 142.209L33.662 143.278L29.993 143.278L29.993 137.515L33.542 137.515L33.542 138.583L31.294 138.583L31.294 139.781L33.413 139.781Z\" fill=\"#004186\"/>\n  <path d=\"M33.413 140.842L31.294 140.842L31.294 142.209L33.662 142.209L33.662 143.278L29.993 143.278L29.993 137.515L33.542 137.515L33.542 138.583L31.294 138.583L31.294 139.781L33.413 139.781L33.413 140.842Z\" fill=\"none\" stroke=\"#004186\" stroke-width=\"0.118\" stroke-linejoin=\"round\"/>\n  <path d=\"M40.335 143.125C40.105 143.236 39.555 143.372 38.863 143.372C36.87 143.372 35.843 142.123 35.843 140.474C35.843 138.506 37.247 137.42 38.99 137.42C39.667 137.42 40.18 137.557 40.41 137.676L40.136 138.704C39.882 138.592 39.513 138.489 39.042 138.489C38.016 138.489 37.211 139.115 37.211 140.406C37.211 141.56 37.896 142.287 39.053 142.287C39.454 142.287 39.882 142.209 40.145 142.099Z\" fill=\"#004186\"/>\n  <path d=\"M40.335 143.125C40.105 143.236 39.555 143.372 38.863 143.372C36.87 143.372 35.843 142.123 35.843 140.474C35.843 138.506 37.247 137.42 38.99 137.42C39.667 137.42 40.18 137.557 40.41 137.676L40.136 138.704C39.882 138.592 39.513 138.489 39.042 138.489C38.016 138.489 37.211 139.115 37.211 140.406C37.211 141.56 37.896 142.287 39.053 142.287C39.454 142.287 39.882 142.209 40.145 142.099L40.335 143.125Z\" fill=\"none\" stroke=\"#004186\" stroke-width=\"0.118\" stroke-linejoin=\"round\"/>\n  <path d=\"M42.422 137.515L42.422 139.739L44.568 139.739L44.568 137.515L45.869 137.515L45.869 143.278L44.568 143.278L44.568 140.875L42.422 140.875L42.422 143.278L41.121 143.278L41.121 137.515Z\" fill=\"#004186\"/>\n  <path d=\"M42.422 137.515L42.422 139.739L44.568 139.739L44.568 137.515L45.869 137.515L45.869 143.278L44.568 143.278L44.568 140.875L42.422 140.875L42.422 143.278L41.121 143.278L41.121 137.515L42.422 137.515Z\" fill=\"none\" stroke=\"#004186\" stroke-width=\"0.118\" stroke-linejoin=\"round\"/>\n  <path d=\"M49.717 140.824L49.359 139.603C49.266 139.258 49.161 138.823 49.077 138.489L49.051 138.489C48.976 138.833 48.881 139.268 48.792 139.603L48.444 140.824ZM48.255 141.8L47.854 143.278L46.501 143.278L48.263 137.515L49.966 137.515L51.764 143.278L50.361 143.278L49.915 141.8Z\" fill=\"#004186\"/>\n  <path d=\"M49.717 140.824L49.359 139.603C49.266 139.258 49.161 138.823 49.077 138.489L49.051 138.489C48.976 138.833 48.881 139.268 48.792 139.603L48.444 140.824L49.717 140.824ZM48.255 141.8L47.854 143.278L46.501 143.278L48.263 137.515L49.966 137.515L51.764 143.278L50.361 143.278L49.915 141.8L48.255 141.8Z\" fill=\"none\" stroke=\"#004186\" stroke-width=\"0.118\" stroke-linejoin=\"round\"/>\n  <path d=\"M53.741 140.071L54.253 140.071C54.904 140.071 55.287 139.747 55.287 139.242C55.287 138.723 54.929 138.447 54.332 138.447C54.013 138.447 53.833 138.464 53.741 138.489ZM52.447 137.599C52.868 137.523 53.482 137.472 54.186 137.472C55.039 137.472 55.637 137.599 56.049 137.934C56.398 138.208 56.589 138.609 56.589 139.139C56.589 139.866 56.066 140.372 55.568 140.55L55.568 140.577C55.97 140.738 56.195 141.115 56.34 141.646C56.519 142.303 56.691 143.057 56.801 143.278L55.467 143.278C55.383 143.115 55.236 142.646 55.075 141.937C54.911 141.21 54.662 141.021 54.124 141.013L53.741 141.013L53.741 143.278L52.447 143.278Z\" fill=\"#004186\"/>\n  <path d=\"M53.741 140.071L54.253 140.071C54.904 140.071 55.287 139.747 55.287 139.242C55.287 138.723 54.929 138.447 54.332 138.447C54.013 138.447 53.833 138.464 53.741 138.489L53.741 140.071ZM52.447 137.599C52.868 137.523 53.482 137.472 54.186 137.472C55.039 137.472 55.637 137.599 56.049 137.934C56.398 138.208 56.589 138.609 56.589 139.139C56.589 139.866 56.066 140.372 55.568 140.55L55.568 140.577C55.97 140.738 56.195 141.115 56.34 141.646C56.519 142.303 56.691 143.057 56.801 143.278L55.467 143.278C55.383 143.115 55.236 142.646 55.075 141.937C54.911 141.21 54.662 141.021 54.124 141.013L53.741 141.013L53.741 143.278L52.447 143.278L52.447 137.599Z\" fill=\"none\" stroke=\"#004186\" stroke-width=\"0.118\" stroke-linejoin=\"round\"/>\n  <path d=\"M61.874 140.824L61.516 139.603C61.424 139.258 61.317 138.823 61.233 138.489L61.208 138.489C61.131 138.833 61.036 139.268 60.951 139.603L60.601 140.824ZM61.122 136.122L61.866 137.189L60.842 137.189L59.771 136.122ZM60.411 141.8L60.009 143.278L58.661 143.278L60.423 137.515L62.122 137.515L63.921 143.278L62.516 143.278L62.07 141.8Z\" fill=\"#004186\"/>\n  <path d=\"M61.874 140.824L61.516 139.603C61.424 139.258 61.317 138.823 61.233 138.489L61.208 138.489C61.131 138.833 61.036 139.268 60.951 139.603L60.601 140.824L61.874 140.824ZM61.122 136.122L61.866 137.189L60.842 137.189L59.771 136.122L61.122 136.122ZM60.411 141.8L60.009 143.278L58.661 143.278L60.423 137.515L62.122 137.515L63.921 143.278L62.516 143.278L62.07 141.8L60.411 141.8Z\" fill=\"none\" stroke=\"#004186\" stroke-width=\"0.118\" stroke-linejoin=\"round\"/>\n  <path d=\"M67.291 143.278L65.444 137.515L66.874 137.515L67.574 139.953C67.77 140.645 67.951 141.294 68.085 142.015L68.113 142.015C68.259 141.319 68.437 140.638 68.635 139.979L69.371 137.515L70.755 137.515L68.814 143.278Z\" fill=\"#004186\"/>\n  <path d=\"M67.291 143.278L65.444 137.515L66.874 137.515L67.574 139.953C67.77 140.645 67.951 141.294 68.085 142.015L68.113 142.015C68.259 141.319 68.437 140.638 68.635 139.979L69.371 137.515L70.755 137.515L68.814 143.278L67.291 143.278Z\" fill=\"none\" stroke=\"#004186\" stroke-width=\"0.118\" stroke-linejoin=\"round\"/>\n  <path d=\"M73.631 142.339C74.513 142.339 75.015 141.508 75.015 140.378C75.015 139.346 74.53 138.454 73.631 138.454C72.735 138.454 72.229 139.328 72.229 140.406C72.229 141.492 72.75 142.339 73.623 142.339ZM73.572 143.372C71.871 143.372 70.86 142.081 70.86 140.439C70.86 138.712 71.972 137.42 73.664 137.42C75.436 137.42 76.402 138.746 76.402 140.336C76.402 142.235 75.264 143.372 73.58 143.372Z\" fill=\"#004186\"/>\n  <path d=\"M73.631 142.339C74.513 142.339 75.015 141.508 75.015 140.378C75.015 139.346 74.53 138.454 73.631 138.454C72.735 138.454 72.229 139.328 72.229 140.406C72.229 141.492 72.75 142.339 73.623 142.339L73.631 142.339ZM73.572 143.372C71.871 143.372 70.86 142.081 70.86 140.439C70.86 138.712 71.972 137.42 73.664 137.42C75.436 137.42 76.402 138.746 76.402 140.336C76.402 142.235 75.264 143.372 73.58 143.372L73.572 143.372Z\" fill=\"none\" stroke=\"#004186\" stroke-width=\"0.118\" stroke-linejoin=\"round\"/>\n  <path d=\"M78.485 143.278L77.183 143.278L77.183 137.515L78.485 137.515Z\" fill=\"#004186\" stroke=\"#004186\" stroke-width=\"0.118\" stroke-linejoin=\"round\"/>\n  <path d=\"M79.537 137.515L80.835 137.515L80.835 142.184L83.128 142.184L83.128 143.278L79.537 143.278Z\" fill=\"#004186\"/>\n  <path d=\"M79.537 137.515L80.835 137.515L80.835 142.184L83.128 142.184L83.128 143.278L79.537 143.278L79.537 137.515Z\" fill=\"none\" stroke=\"#004186\" stroke-width=\"0.118\" stroke-linejoin=\"round\"/>\n  <path d=\"M87.241 140.842L85.122 140.842L85.122 142.209L87.49 142.209L87.49 143.278L83.822 143.278L83.822 137.515L87.371 137.515L87.371 138.583L85.122 138.583L85.122 139.781L87.241 139.781Z\" fill=\"#004186\"/>\n  <path d=\"M87.241 140.842L85.122 140.842L85.122 142.209L87.49 142.209L87.49 143.278L83.822 143.278L83.822 137.515L87.371 137.515L87.371 138.583L85.122 138.583L85.122 139.781L87.241 139.781L87.241 140.842Z\" fill=\"none\" stroke=\"#004186\" stroke-width=\"0.118\" stroke-linejoin=\"round\"/>\n  <path d=\"M28.536 82.0C26.582 82.0 24.964 83.364 24.69 85.143C24.69 85.143 25.077 84.105 26.363 83.199C27.65 82.296 28.536 82.0 28.536 82.0\" fill=\"#004186\"/>\n  <path d=\"M80.215 86.882C80.215 86.882 80.434 86.473 81.221 86.115C82.014 85.755 82.501 85.678 82.501 85.678C81.598 85.355 80.575 85.896 80.215 86.882M83.621 88.046C83.206 89.186 82.026 89.809 80.988 89.438C79.946 89.066 79.438 87.842 79.851 86.702C80.267 85.563 81.444 84.938 82.488 85.311C83.528 85.683 84.036 86.907 83.621 88.046M82.79 84.487C81.328 83.965 79.679 84.838 79.098 86.433C78.521 88.027 79.229 89.743 80.688 90.262C82.143 90.782 83.795 89.91 84.375 88.315C84.955 86.721 84.244 85.007 82.79 84.487M91.355 82.939C91.641 82.619 92.08 82.48 92.474 82.621C92.712 82.706 92.891 82.874 93.005 83.085C92.464 83.035 91.916 82.984 91.355 82.939M68.028 81.195C67.49 81.212 67.045 81.223 66.577 81.229C66.577 81.229 66.446 81.026 66.204 80.835C66.847 80.835 67.591 80.838 68.255 80.838C72.609 80.838 75.739 81.067 80.248 81.897C80.248 81.897 74.088 80.994 68.028 81.195M63.28 81.68C63.335 81.636 63.387 81.592 63.452 81.548L64.575 80.926C63.926 80.926 63.347 81.222 62.981 81.674C62.875 81.673 62.768 81.671 62.659 81.669C62.758 81.515 62.867 81.367 62.998 81.244C63.02 81.223 63.047 81.205 63.068 81.186C63.124 81.139 63.177 81.097 63.236 81.056C63.292 81.02 63.344 80.982 63.403 80.951C63.431 80.934 63.463 80.919 63.494 80.905C63.596 80.855 63.704 80.809 63.817 80.773C63.876 80.755 63.934 80.738 63.993 80.723C64.047 80.712 64.095 80.702 64.142 80.693C64.261 80.676 64.384 80.663 64.511 80.663C64.639 80.663 64.764 80.676 64.885 80.695C64.936 80.706 64.983 80.715 65.033 80.725C65.096 80.739 65.155 80.759 65.217 80.779C65.349 80.822 65.481 80.875 65.598 80.942C65.612 80.948 65.624 80.953 65.637 80.961C65.702 80.997 65.763 81.041 65.822 81.085C65.859 81.111 65.893 81.139 65.929 81.17C65.973 81.205 66.021 81.243 66.063 81.285C66.146 81.366 66.224 81.452 66.292 81.546C66.296 81.548 66.296 81.551 66.296 81.551C66.34 81.607 66.369 81.673 66.404 81.734C65.375 81.711 64.329 81.695 63.28 81.68M60.389 80.838L62.82 80.838C62.691 80.942 62.528 81.144 62.528 81.144C60.916 81.023 60.389 80.838 60.389 80.838M58.496 83.887C58.496 83.887 46.599 82.138 34.893 82.526C34.006 82.556 33.391 82.587 32.604 82.601C32.604 82.601 32.134 82.038 31.831 81.817C33.052 81.817 34.07 81.841 35.332 81.841C43.74 81.841 49.79 82.28 58.496 83.887M34.521 88.504C33.922 88.504 33.363 88.352 32.884 88.088C32.868 88.109 32.851 88.127 32.838 88.15C32.957 87.971 33.063 87.783 33.158 87.59C34.113 87.461 35.471 87.365 37.101 87.296C36.504 88.03 35.572 88.504 34.521 88.504M31.897 87.8C31.129 88.843 29.857 89.526 28.413 89.526C26.071 89.526 24.174 87.729 24.174 85.507C24.174 85.306 24.188 85.108 24.218 84.913C24.521 82.974 26.287 81.488 28.413 81.488C30.754 81.488 32.653 83.287 32.653 85.507C32.653 86.358 32.373 87.148 31.897 87.8M20.502 81.868L25.068 81.868C24.853 82.043 24.652 82.234 24.473 82.442C21.488 82.213 20.502 81.868 20.502 81.868M93.487 83.13C93.361 82.702 93.059 82.348 92.632 82.196C91.978 81.96 91.243 82.27 90.866 82.898C88.772 82.723 86.531 82.562 84.143 82.42C83.06 82.198 81.749 81.937 80.173 81.647C75.663 80.813 72.534 80.585 68.177 80.585L65.901 80.585C65.495 80.349 65.022 80.209 64.511 80.209C64.0 80.209 63.525 80.349 63.124 80.585L59.624 80.585C59.624 80.585 59.852 81.118 60.31 81.118C60.568 81.118 60.951 81.288 61.438 81.653C61.664 81.653 56.87 81.607 54.169 81.607C51.161 81.607 48.216 81.63 45.344 81.673C42.248 81.46 39.111 81.381 35.552 81.381L31.173 81.381C30.387 80.919 29.461 80.65 28.468 80.65C27.474 80.65 26.551 80.919 25.764 81.381L19.022 81.381C19.022 81.381 19.464 82.403 20.351 82.403C20.576 82.403 20.854 82.478 21.172 82.614C11.806 83.264 4.919 84.182 2.0 85.239L22.968 83.78C23.138 83.918 23.315 84.072 23.497 84.231C23.374 84.65 23.301 85.091 23.301 85.546C23.301 88.251 25.614 90.444 28.468 90.444C30.091 90.444 31.539 89.731 32.485 88.621C32.482 88.627 32.474 88.637 32.47 88.644C33.069 88.982 33.769 89.179 34.521 89.179C36.005 89.179 37.295 88.406 37.982 87.264C48.37 86.913 67.982 87.52 69.931 87.52C72.439 87.52 76.869 87.813 76.869 87.813L76.869 86.351C76.869 86.351 75.538 86.205 73.77 86.205C72.0 86.205 67.422 85.035 58.719 83.427C56.968 83.105 55.335 82.832 53.759 82.595L54.169 82.595C56.771 82.595 59.332 82.61 61.848 82.64C62.002 82.644 62.297 82.647 62.319 82.647L62.327 82.647C63.803 82.663 65.263 82.686 66.707 82.713L66.707 82.715C66.705 82.704 66.703 82.725 66.703 82.715C66.863 82.717 67.019 82.721 67.184 82.725C75.798 82.894 83.743 83.233 90.626 83.697L90.626 83.699C90.764 83.709 90.903 83.718 91.042 83.727C91.741 83.774 92.429 83.824 93.103 83.875C93.246 83.885 93.385 83.897 93.523 83.906C98.498 84.287 102.841 84.734 106.342 85.241C104.125 84.437 99.624 83.715 93.487 83.13M13.674 3.195C13.743 3.129 13.785 3.103 13.785 3.103C13.747 3.129 13.711 3.166 13.674 3.195C13.175 3.665 11.223 6.115 12.778 14.588C15.658 30.282 24.056 70.734 24.056 70.734C24.056 70.734 14.5 27.875 11.755 15.742C9.973 7.868 12.018 4.554 13.674 3.195M23.907 74.07C23.907 74.07 36.112 78.457 49.509 78.309C50.657 78.163 54.39 76.409 54.39 76.409L14.394 2.0C14.394 2.0 8.049 3.314 10.794 15.447C13.538 27.583 23.907 74.07 23.907 74.07\" fill=\"#004186\"/>";
+
+const PLAQUE_META = {
+  colors: {
+    blue: "#004186",
+    blueDark: "#002B5C",
+    blueSoft: "#E6EFF8",
+    red: "#E2001A",
+    white: "#FFFFFF",
+    ink: "#1A171C",
+    muted: "#64748B",
+    m1: "#004186",
+    m2: "#0B6E8A",
+    m3: "#163A63",
+    m4: "#157A52"
+  },
+  vignettes: [
+    {
+      id: "efcv",
+      kind: "label",
+      badge: "NIVEAU 2 • ENSEIGNEMENT",
+      shortTitle: "EFCV",
+      title1: "ÉCOLE FRANÇAISE",
+      title2: "DE CHAR À VOILE",
+      sub: "Découverte • Initiation • Loisir",
+      color: "#004186",
+      bgTint: "#EEF5FC"
+    },
+    {
+      id: "sport",
+      kind: "label",
+      badge: "NIVEAU 2 • SPORT",
+      shortTitle: "ÉCOLE DE SPORT",
+      title1: "ÉCOLE DE SPORT",
+      title2: "& COMPÉTITION",
+      sub: "20–25 séances/an • Vie fédérale",
+      color: "#E2001A",
+      bgTint: "#FDF0F2"
+    },
+    {
+      id: "m1",
+      kind: "mention",
+      code: "M1",
+      title1: "PARA SPORT",
+      title2: "HANDI-CHAR",
+      sub: "Accueil inclusif & adapté",
+      color: "#004186",
+      bgTint: "#EEF5FC"
+    },
+    {
+      id: "m2",
+      kind: "mention",
+      code: "M2",
+      title1: "PRATIQUES",
+      title2: "ALTERNATIVES",
+      sub: "Kite-Buggy, Wing, Speed Sail",
+      color: "#0B6E8A",
+      bgTint: "#EAF6F9"
+    },
+    {
+      id: "m3",
+      kind: "mention",
+      code: "M3",
+      title1: "PRATIQUE",
+      title2: "AUTONOME",
+      sub: "Coachée • Niveau 4+",
+      color: "#163A63",
+      bgTint: "#EDF2F8"
+    },
+    {
+      id: "m4",
+      kind: "mention",
+      code: "M4",
+      title1: "SPORT-SANTÉ",
+      title2: "CAPITAL SANTÉ",
+      sub: "Prévention & bien-être",
+      color: "#157A52",
+      bgTint: "#EAF7F1"
+    }
+  ]
+};
+
+function escXml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function renderOfficialLogo(x, y, w, h) {
+  return `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${FFCV_LOGO_VIEWBOX}">${FFCV_LOGO_INNER}</svg>`;
+}
+
+function renderVignetteIcon(id, cx, cy, scale, strokeCol) {
+  const s = scale || 1;
+  let inner = "";
+  if (id === "efcv") {
+    // Sail + wheel landyacht
+    inner = `
+      <path d="M-2 -10 L7 5 L-5 5 Z" fill="${strokeCol}" opacity="0.9"/>
+      <path d="M-10 7 L10 7" stroke="${strokeCol}" stroke-width="2.1" stroke-linecap="round"/>
+      <circle cx="-6" cy="9.5" r="2.2" fill="none" stroke="${strokeCol}" stroke-width="1.8"/>
+      <circle cx="6.5" cy="9.5" r="2.2" fill="none" stroke="${strokeCol}" stroke-width="1.8"/>
+    `;
+  } else if (id === "sport") {
+    // Racing flag / speed pennants
+    inner = `
+      <path d="M-7 10 L-7 -10" stroke="${strokeCol}" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M-6 -9.5 L9 -5 L-6 -0.5 Z" fill="${strokeCol}"/>
+      <path d="M-3 3 L9 6 L-3 9 Z" fill="${strokeCol}" opacity="0.65"/>
+    `;
+  } else if (id === "m1") {
+    // Inclusive wheel / adaptive sport figure
+    inner = `
+      <circle cx="0" cy="-8" r="2.3" fill="${strokeCol}"/>
+      <path d="M-1 -4 L0 2 L7 2 L9 8" fill="none" stroke="${strokeCol}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-3.5 -0.5 A6 6 0 1 0 4.5 7.5" fill="none" stroke="${strokeCol}" stroke-width="2.1" stroke-linecap="round"/>
+    `;
+  } else if (id === "m2") {
+    // Traction wing / kite arc
+    inner = `
+      <path d="M-10 -2 C-5 -10, 5 -10, 10 -2 C5 -4.5, -5 -4.5, -10 -2 Z" fill="${strokeCol}"/>
+      <path d="M-8 -1.5 L0 9.5 L8 -1.5" fill="none" stroke="${strokeCol}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="9.5" r="1.8" fill="${strokeCol}"/>
+    `;
+  } else if (id === "m3") {
+    // Compass / autonomous pilot N4
+    inner = `
+      <circle cx="0" cy="0" r="9.5" fill="none" stroke="${strokeCol}" stroke-width="2"/>
+      <polygon points="0,-6.5 3.2,0 0,6.5 -3.2,0" fill="${strokeCol}"/>
+      <circle cx="0" cy="0" r="1.5" fill="#FFFFFF"/>
+    `;
+  } else if (id === "m4") {
+    // Heart + pulse / health
+    inner = `
+      <path d="M0 8.5 C-7 3.5 -10 -1.5 -10 -4.8 A5.2 5.2 0 0 1 0 -6.2 A5.2 5.2 0 0 1 10 -4.8 C10 -1.5 7 3.5 0 8.5 Z" fill="none" stroke="${strokeCol}" stroke-width="2"/>
+      <path d="M-6 0 L-2.5 0 L-0.8 -3.5 L1.2 3 L2.8 0 L6 0" fill="none" stroke="${strokeCol}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    `;
+  }
+  return `<g transform="translate(${cx},${cy}) scale(${s})">${inner}</g>`;
+}
+
+function renderCheckBadge(cx, cy, bgCol) {
+  return `
+    <circle cx="${cx}" cy="${cy}" r="9" fill="${bgCol}"/>
+    <path d="M${cx - 4} ${cy + 0.3} L${cx - 1.2} ${cy + 3.2} L${cx + 4.2} ${cy - 3}" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  `;
+}
+
+function renderWindCurves(W, H, strokeCol, opacity) {
+  const lines = [];
+  for (let i = 0; i < 11; i++) {
+    const y0 = Math.round(H * (0.28 + i * 0.048));
+    const y1 = Math.round(H * (0.64 + i * 0.022));
+    const y2 = Math.round(H * (0.72 + i * 0.015));
+    const cx1 = Math.round(W * (0.24 + i * 0.015));
+    const cx2 = Math.round(W * (0.64 - i * 0.01));
+    lines.push(`<path d="M-10 ${y0} C${cx1} ${y1}, ${cx2} ${y2}, ${W + 15} ${Math.round(H * (0.68 + i * 0.018))}" fill="none" stroke="${strokeCol}" stroke-width="1.1" opacity="${opacity}"/>`);
+  }
+  return lines.join("");
+}
+
+function renderCornersAndFinish(W, H, finish, uid) {
+  let defs = "";
+  let overlay = "";
+  if (finish === "alu") {
+    defs = `
+      <pattern id="alu-${uid}" width="60" height="4" patternUnits="userSpaceOnUse">
+        <rect width="60" height="4" fill="transparent"/>
+        <line x1="0" y1="1" x2="60" y2="1" stroke="#64748B" stroke-width="0.6" opacity="0.12"/>
+        <line x1="0" y1="3" x2="60" y2="3" stroke="#FFFFFF" stroke-width="0.6" opacity="0.22"/>
+      </pattern>`;
+    overlay += `<rect x="0" y="0" width="${W}" height="${H}" fill="url(#alu-${uid})" pointer-events="none"/>`;
+  } else if (finish === "plexi") {
+    defs = `
+      <linearGradient id="gloss-${uid}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+        <stop offset="42%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+        <stop offset="43%" stop-color="#FFFFFF" stop-opacity="0"/>
+        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      </linearGradient>`;
+    overlay += `<polygon points="0,0 ${Math.round(W * 0.72)},0 ${Math.round(W * 0.25)},${H} 0,${H}" fill="url(#gloss-${uid})" pointer-events="none"/>`;
+    overlay += `<rect x="2" y="2" width="${W - 4}" height="${H - 4}" rx="12" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.5"/>`;
+  }
+  // 4 mounting screw / standoff caps
+  const off = 18;
+  const rOut = finish === "plexi" ? 9.5 : 6.5;
+  const rIn = finish === "plexi" ? 6 : 4;
+  const pts = [[off, off], [W - off, off], [off, H - off], [W - off, H - off]];
+  const screws = pts.map(([sx, sy]) => `
+    <circle cx="${sx}" cy="${sy + 1}" r="${rOut}" fill="rgba(0,0,0,0.22)"/>
+    <circle cx="${sx}" cy="${sy}" r="${rOut}" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+    <circle cx="${sx}" cy="${sy}" r="${rIn}" fill="#F8FAFC"/>
+  `).join("");
+  return { defs, overlay: overlay + screws };
+}
+
+function renderPlaqueSVG(cfg) {
+  const model = cfg.model || "A";
+  const finish = cfg.finish || "dibond";
+  const cycle = escXml(cfg.cycle || "2027 – 2029");
+  const rawStruct = (cfg.structureName || "").trim();
+  const structName = escXml(rawStruct);
+  const structAB = escXml(rawStruct.slice(0, 38));
+  const structC = escXml(rawStruct.slice(0, 32));
+  const structCSize = rawStruct.length > 26 ? 10.8 : rawStruct.length > 21 ? 11.8 : 13;
+  const active = {
+    efcv: !!cfg.efcv,
+    sport: !!cfg.sport,
+    m1: !!cfg.m1,
+    m2: !!cfg.m2,
+    m3: !!cfg.m3,
+    m4: !!cfg.m4
+  };
+  const uid = `${model}-${Math.random().toString(36).slice(2, 7)}`;
+  const vMap = Object.fromEntries(PLAQUE_META.vignettes.map(v => [v.id, v]));
+
+  /* =======================================================================
+     MODÈLE A — INSTITUTIONNEL CHARTE FFCV (30×30 cm, 600×600)
+     ======================================================================= */
+  if (model === "A") {
+    const W = 600, H = 600;
+    const fin = renderCornersAndFinish(W, H, finish, uid);
+
+    const lvl2Card = (v, x, y, w, h) => {
+      const on = active[v.id];
+      if (on) {
+        return `
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="11" fill="#FFFFFF" stroke="${v.color}" stroke-width="2"/>
+          <rect x="${x}" y="${y}" width="8" height="${h}" rx="4" fill="${v.color}"/>
+          <rect x="${x + 4}" y="${y}" width="6" height="${h}" fill="${v.color}"/>
+          <circle cx="${x + 42}" cy="${y + h / 2}" r="24" fill="${v.bgTint}" stroke="${v.color}" stroke-width="1.2"/>
+          ${renderVignetteIcon(v.id, x + 42, y + h / 2, 1.35, v.color)}
+          <text x="${x + 78}" y="${y + 38}" font-family="Arial,Helvetica,sans-serif" font-size="14.5" font-weight="900" fill="${v.color}">${v.title1}</text>
+          <text x="${x + 78}" y="${y + 57}" font-family="Arial,Helvetica,sans-serif" font-size="14.5" font-weight="900" fill="#1A171C">${v.title2}</text>
+          <text x="${x + 78}" y="${y + 80}" font-family="Arial,Helvetica,sans-serif" font-size="11.2" font-weight="600" fill="#5B6B7F">${v.sub}</text>
+          <rect x="${x + 78}" y="${y + 92}" width="90" height="19" rx="9.5" fill="${v.bgTint}"/>
+          <text x="${x + 123}" y="${y + 105}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="800" fill="${v.color}">${v.badge}</text>
+          ${renderCheckBadge(x + w - 20, y + 20, v.color)}
+        `;
+      }
+      return `
+        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="11" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.32)" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <circle cx="${x + 42}" cy="${y + h / 2}" r="22" fill="rgba(255,255,255,0.07)"/>
+        ${renderVignetteIcon(v.id, x + 42, y + h / 2, 1.2, "rgba(255,255,255,0.38)")}
+        <text x="${x + 76}" y="${y + 44}" font-family="Arial,Helvetica,sans-serif" font-size="13.5" font-weight="700" fill="rgba(255,255,255,0.45)">${v.title1}</text>
+        <text x="${x + 76}" y="${y + 62}" font-family="Arial,Helvetica,sans-serif" font-size="13.5" font-weight="700" fill="rgba(255,255,255,0.45)">${v.title2}</text>
+        <text x="${x + 76}" y="${y + 88}" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="600" fill="rgba(255,255,255,0.35)">EMPLACEMENT VIGNETTE NIV. 2</text>
+      `;
+    };
+
+    const mentionCard = (v, x, y, w, h) => {
+      const on = active[v.id];
+      if (on) {
+        return `
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#FFFFFF" stroke="${v.color}" stroke-width="1.8"/>
+          <path d="M${x} ${y + 10} Q${x} ${y} ${x + 10} ${y} L${x + w - 10} ${y} Q${x + w} ${y} ${x + w} ${y + 10} L${x + w} ${y + 24} L${x} ${y + 24} Z" fill="${v.color}"/>
+          <text x="${x + 10}" y="${y + 16}" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="800" fill="#FFFFFF">MENTION ${v.code}</text>
+          ${renderCheckBadge(x + w - 15, y + 12, "#166547")}
+          <circle cx="${x + w / 2}" cy="${y + 56}" r="21" fill="${v.bgTint}"/>
+          ${renderVignetteIcon(v.id, x + w / 2, y + 56, 1.25, v.color)}
+          <text x="${x + w / 2}" y="${y + 96}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11.5" font-weight="900" fill="#1A171C">${v.title1}</text>
+          <text x="${x + w / 2}" y="${y + 111}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="800" fill="${v.color}">${v.title2}</text>
+          <text x="${x + w / 2}" y="${y + 131}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="8.4" font-weight="600" fill="#64748B">${v.sub}</text>
+        `;
+      }
+      return `
+        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.28)" stroke-width="1.3" stroke-dasharray="5 4"/>
+        <text x="${x + w / 2}" y="${y + 19}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" fill="rgba(255,255,255,0.38)">${v.code}</text>
+        <circle cx="${x + w / 2}" cy="${y + 56}" r="19" fill="rgba(255,255,255,0.06)"/>
+        ${renderVignetteIcon(v.id, x + w / 2, y + 56, 1.15, "rgba(255,255,255,0.35)")}
+        <text x="${x + w / 2}" y="${y + 96}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10.8" font-weight="700" fill="rgba(255,255,255,0.42)">${v.title1}</text>
+        <text x="${x + w / 2}" y="${y + 111}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10.3" font-weight="600" fill="rgba(255,255,255,0.38)">${v.title2}</text>
+      `;
+    };
+
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" style="width:100%;height:auto;display:block;">
+      <defs>
+        <linearGradient id="bgA-${uid}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#004186"/>
+          <stop offset="100%" stop-color="#002B5C"/>
+        </linearGradient>
+        ${fin.defs}
+      </defs>
+      <rect x="0" y="0" width="600" height="600" rx="14" fill="url(#bgA-${uid})"/>
+      ${renderWindCurves(600, 600, "#FFFFFF", "0.13")}
+
+      <!-- Header cartouche blanc conforme Charte FFCV -->
+      <rect x="26" y="24" width="548" height="154" rx="14" fill="#FFFFFF"/>
+      <rect x="26" y="172" width="548" height="6" rx="2" fill="#E2001A"/>
+      ${renderOfficialLogo(44, 34, 96, 128)}
+
+      <line x1="154" y1="42" x2="154" y2="156" stroke="#E2E8F0" stroke-width="1.5"/>
+      <text x="172" y="57" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="800" letter-spacing="1.2" fill="#004186">FÉDÉRATION FRANÇAISE DE CHAR À VOILE</text>
+      <text x="172" y="91" font-family="Arial,Helvetica,sans-serif" font-size="27.5" font-weight="900" letter-spacing="-0.4" fill="#004186">STRUCTURE AFFILIÉE</text>
+      <text x="172" y="116" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" fill="${structName ? '#E2001A' : '#475569'}">${structName ? structAB : "Qualité • Sécurité • Encadrement fédéral"}</text>
+
+      <rect x="172" y="131" width="128" height="24" rx="12" fill="#E2001A"/>
+      <text x="236" y="147" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF">CYCLE ${cycle}</text>
+      <rect x="308" y="131" width="126" height="24" rx="12" fill="#EEF5FC" stroke="#004186" stroke-width="1.2"/>
+      <text x="371" y="147" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="800" fill="#004186">NIVEAU 1 VALIDÉ</text>
+
+      <!-- Section Niveau 2 -->
+      <text x="28" y="205" font-family="Arial,Helvetica,sans-serif" font-size="11.5" font-weight="800" letter-spacing="1.2" fill="#FFFFFF">LABELS D'ACTIVITÉ — NIVEAU 2</text>
+      <line x1="252" y1="201" x2="572" y2="201" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      ${lvl2Card(vMap.efcv, 26, 217, 267, 126)}
+      ${lvl2Card(vMap.sport, 307, 217, 267, 126)}
+
+      <!-- Section 4 Mentions -->
+      <text x="28" y="370" font-family="Arial,Helvetica,sans-serif" font-size="11.5" font-weight="800" letter-spacing="1.2" fill="#FFFFFF">MENTIONS COMPLÉMENTAIRES TRANSVERSALES</text>
+      <line x1="354" y1="366" x2="572" y2="366" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      ${mentionCard(vMap.m1, 26, 383, 130, 146)}
+      ${mentionCard(vMap.m2, 165, 383, 130, 146)}
+      ${mentionCard(vMap.m3, 305, 383, 130, 146)}
+      ${mentionCard(vMap.m4, 444, 383, 130, 146)}
+
+      <!-- Footer -->
+      <line x1="26" y1="548" x2="574" y2="548" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+      <text x="30" y="571" font-family="Arial,Helvetica,sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF">ffcv.org</text>
+      <text x="300" y="571" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="600" fill="#B4CBE0">CAP 2028 ENSEMBLE  •  Modèle A : Institutionnel Charte</text>
+      <text x="570" y="571" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">30×30 cm</text>
+
+      ${fin.overlay}
+    </svg>`;
+  }
+
+  /* =======================================================================
+     MODÈLE B — LITTORAL CLAIR & MODERNE (30×30 cm, 600×600)
+     ======================================================================= */
+  if (model === "B") {
+    const W = 600, H = 600;
+    const fin = renderCornersAndFinish(W, H, finish, uid);
+    const bgBase = finish === "alu" ? "#EEF2F6" : "#FFFFFF";
+
+    const lvl2CardB = (v, x, y, w, h) => {
+      const on = active[v.id];
+      if (on) {
+        const badgeW = v.id === "efcv" ? 172 : 126;
+        return `
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${v.bgTint}" stroke="${v.color}" stroke-width="2.2"/>
+          <rect x="${x + 14}" y="${y + 13}" width="${badgeW}" height="20" rx="10" fill="${v.color}"/>
+          <text x="${x + 14 + badgeW / 2}" y="${y + 26.5}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="9.2" font-weight="800" fill="#FFFFFF">${v.badge}</text>
+          ${renderCheckBadge(x + w - 20, y + 22, v.color)}
+          <circle cx="${x + 42}" cy="${y + 78}" r="24" fill="#FFFFFF" stroke="${v.color}" stroke-width="1.3"/>
+          ${renderVignetteIcon(v.id, x + 42, y + 78, 1.35, v.color)}
+          <text x="${x + 76}" y="${y + 66}" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="900" fill="${v.color}">${v.title1}</text>
+          <text x="${x + 76}" y="${y + 85}" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="900" fill="#1A171C">${v.title2}</text>
+          <text x="${x + 76}" y="${y + 106}" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="600" fill="#475569">${v.sub}</text>
+        `;
+      }
+      return `
+        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <circle cx="${x + 42}" cy="${y + 66}" r="22" fill="#F1F5F9"/>
+        ${renderVignetteIcon(v.id, x + 42, y + 66, 1.2, "#94A3B8")}
+        <text x="${x + 76}" y="${y + 58}" font-family="Arial,Helvetica,sans-serif" font-size="13.5" font-weight="700" fill="#94A3B8">${v.title1}</text>
+        <text x="${x + 76}" y="${y + 76}" font-family="Arial,Helvetica,sans-serif" font-size="13.5" font-weight="700" fill="#94A3B8">${v.title2}</text>
+        <text x="${x + 76}" y="${y + 100}" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="600" fill="#94A3B8">Emplacement réservé Niv. 2</text>
+      `;
+    };
+
+    const mentionCardB = (v, x, y, w, h) => {
+      const on = active[v.id];
+      if (on) {
+        return `
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#FFFFFF" stroke="${v.color}" stroke-width="2"/>
+          <rect x="${x + 8}" y="${y + 8}" width="${w - 16}" height="22" rx="6" fill="${v.color}"/>
+          <text x="${x + 16}" y="${y + 22.5}" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="800" fill="#FFFFFF">MENTION ${v.code}</text>
+          ${renderCheckBadge(x + w - 18, y + 19, "#166547")}
+          <circle cx="${x + w / 2}" cy="${y + 62}" r="21" fill="${v.bgTint}"/>
+          ${renderVignetteIcon(v.id, x + w / 2, y + 62, 1.25, v.color)}
+          <text x="${x + w / 2}" y="${y + 100}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11.2" font-weight="900" fill="#1A171C">${v.title1}</text>
+          <text x="${x + w / 2}" y="${y + 115}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10.8" font-weight="800" fill="${v.color}">${v.title2}</text>
+          <text x="${x + w / 2}" y="${y + 132}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="8.3" font-weight="600" fill="#64748B">${v.sub}</text>
+        `;
+      }
+      return `
+        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="5 4"/>
+        <text x="${x + w / 2}" y="${y + 22}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" fill="#94A3B8">${v.code}</text>
+        <circle cx="${x + w / 2}" cy="${y + 60}" r="19" fill="#F1F5F9"/>
+        ${renderVignetteIcon(v.id, x + w / 2, y + 60, 1.15, "#94A3B8")}
+        <text x="${x + w / 2}" y="${y + 98}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="700" fill="#94A3B8">${v.title1}</text>
+        <text x="${x + w / 2}" y="${y + 113}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10.2" font-weight="600" fill="#94A3B8">${v.title2}</text>
+      `;
+    };
+
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" style="width:100%;height:auto;display:block;">
+      <defs>${fin.defs}</defs>
+      <rect x="0" y="0" width="600" height="600" rx="14" fill="${bgBase}"/>
+      ${renderWindCurves(600, 600, "#C9B99A", "0.22")}
+
+      <!-- Bandeau supérieur biseauté Bleu FFCV + filet Rouge -->
+      <polygon points="0,12 600,12 600,148 0,170" fill="#004186"/>
+      <rect x="0" y="0" width="600" height="22" rx="12" fill="#004186"/>
+      <polygon points="0,170 600,148 600,155 0,177" fill="#E2001A"/>
+
+      <!-- Cartouche blanc du logo officiel FFCV -->
+      <rect x="26" y="18" width="122" height="148" rx="12" fill="#FFFFFF" stroke="#DCE3EC" stroke-width="1"/>
+      ${renderOfficialLogo(40, 26, 94, 126)}
+
+      <text x="168" y="47" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="800" letter-spacing="1.2" fill="#B4CBE0">LABEL OFFICIEL • FÉDÉRATION FRANÇAISE DE CHAR À VOILE</text>
+      <text x="168" y="82" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="900" fill="#FFFFFF">STRUCTURE AFFILIÉE</text>
+      <text x="168" y="106" font-family="Arial,Helvetica,sans-serif" font-size="13.5" font-weight="700" fill="${structName ? '#FFD166' : '#DCE8F4'}">${structName ? structAB : "Accueil tout public • Sécurité • Environnement"}</text>
+
+      <rect x="168" y="121" width="132" height="23" rx="11.5" fill="#E2001A"/>
+      <text x="234" y="136.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="800" fill="#FFFFFF">VALIDITÉ ${cycle}</text>
+      <rect x="308" y="121" width="126" height="23" rx="11.5" fill="rgba(255,255,255,0.14)" stroke="#FFFFFF" stroke-width="1"/>
+      <text x="371" y="136.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">NIVEAU 1 VALIDÉ</text>
+
+      <!-- Labels Niveau 2 -->
+      <text x="26" y="205" font-family="Arial,Helvetica,sans-serif" font-size="11.5" font-weight="900" letter-spacing="1.1" fill="#004186">LABELS MÉTIERS (NIVEAU 2)</text>
+      <line x1="224" y1="201" x2="574" y2="201" stroke="#CBD5E1" stroke-width="1.2"/>
+      ${lvl2CardB(vMap.efcv, 26, 216, 267, 128)}
+      ${lvl2CardB(vMap.sport, 307, 216, 267, 128)}
+
+      <!-- 4 Mentions -->
+      <text x="26" y="370" font-family="Arial,Helvetica,sans-serif" font-size="11.5" font-weight="900" letter-spacing="1.1" fill="#004186">4 MENTIONS COMPLÉMENTAIRES</text>
+      <line x1="244" y1="366" x2="574" y2="366" stroke="#CBD5E1" stroke-width="1.2"/>
+      ${mentionCardB(vMap.m1, 26, 382, 130, 144)}
+      ${mentionCardB(vMap.m2, 165, 382, 130, 144)}
+      ${mentionCardB(vMap.m3, 305, 382, 130, 144)}
+      ${mentionCardB(vMap.m4, 444, 382, 130, 144)}
+
+      <!-- Footer -->
+      <line x1="26" y1="544" x2="574" y2="544" stroke="#CBD5E1" stroke-width="1.2"/>
+      <text x="30" y="566" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="900" fill="#004186">ffcv.org</text>
+      <text x="30" y="582" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="600" fill="#64748B">Modèle B : Littoral Clair (30×30 cm) • CAP 2028 ENSEMBLE</text>
+      <!-- Mini pastille vérification -->
+      <rect x="444" y="553" width="130" height="30" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+      <rect x="451" y="559" width="18" height="18" rx="2" fill="#004186"/>
+      <rect x="454" y="562" width="5" height="5" fill="#FFFFFF"/>
+      <rect x="461" y="562" width="5" height="5" fill="#FFFFFF"/>
+      <rect x="454" y="569" width="5" height="5" fill="#FFFFFF"/>
+      <rect x="461" y="569" width="5" height="5" fill="#E2001A"/>
+      <text x="476" y="572" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="800" fill="#004186">CONTRÔLE FFCV</text>
+
+      ${fin.overlay}
+    </svg>`;
+  }
+
+  /* =======================================================================
+     MODÈLE C — PANNEAU ACCUEIL PANORAMIQUE (40×30 cm, 800×600)
+     ======================================================================= */
+  const W = 800, H = 600;
+  const fin = renderCornersAndFinish(W, H, finish, uid);
+
+  const lvl2WideC = (v, x, y, w, h) => {
+    const on = active[v.id];
+    if (on) {
+      return `
+        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="#FFFFFF" stroke="${v.color}" stroke-width="2.2"/>
+        <rect x="${x}" y="${y}" width="78" height="${h}" rx="11" fill="${v.color}"/>
+        <rect x="${x + 64}" y="${y}" width="14" height="${h}" fill="${v.color}"/>
+        <circle cx="${x + 39}" cy="${y + h / 2}" r="24" fill="rgba(255,255,255,0.16)"/>
+        ${renderVignetteIcon(v.id, x + 39, y + h / 2, 1.45, "#FFFFFF")}
+        <text x="${x + 96}" y="${y + 30}" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.8" fill="${v.color}">${v.badge}</text>
+        <text x="${x + 96}" y="${y + 56}" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="900" fill="#1A171C">${v.title1} ${v.title2}</text>
+        <text x="${x + 96}" y="${y + 78}" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="600" fill="#5B6B7F">${v.sub}</text>
+        ${renderCheckBadge(x + w - 22, y + h / 2, "#166547")}
+      `;
+    }
+    return `
+      <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <circle cx="${x + 42}" cy="${y + h / 2}" r="22" fill="#F1F5F9"/>
+      ${renderVignetteIcon(v.id, x + 42, y + h / 2, 1.3, "#94A3B8")}
+      <text x="${x + 82}" y="${y + 42}" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="700" fill="#94A3B8">${v.title1} ${v.title2}</text>
+      <text x="${x + 82}" y="${y + 64}" font-family="Arial,Helvetica,sans-serif" font-size="11.5" font-weight="600" fill="#94A3B8">Emplacement vignette Niveau 2 (non actif)</text>
+    `;
+  };
+
+  const mentionGridC = (v, x, y, w, h) => {
+    const on = active[v.id];
+    if (on) {
+      return `
+        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#FFFFFF" stroke="${v.color}" stroke-width="2"/>
+        <path d="M${x} ${y + 10} Q${x} ${y} ${x + 10} ${y} L${x + w - 10} ${y} Q${x + w} ${y} ${x + w} ${y + 10} L${x + w} ${y + 26} L${x} ${y + 26} Z" fill="${v.color}"/>
+        <text x="${x + 12}" y="${y + 17}" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="800" fill="#FFFFFF">MENTION ${v.code}</text>
+        ${renderCheckBadge(x + w - 16, y + 13, "#166547")}
+        <circle cx="${x + 36}" cy="${y + 68}" r="20" fill="${v.bgTint}"/>
+        ${renderVignetteIcon(v.id, x + 36, y + 68, 1.25, v.color)}
+        <text x="${x + 68}" y="${y + 56}" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="900" fill="#1A171C">${v.title1}</text>
+        <text x="${x + 68}" y="${y + 73}" font-family="Arial,Helvetica,sans-serif" font-size="12.5" font-weight="800" fill="${v.color}">${v.title2}</text>
+        <text x="${x + 68}" y="${y + 93}" font-family="Arial,Helvetica,sans-serif" font-size="9.6" font-weight="600" fill="#64748B">${v.sub}</text>
+      `;
+    }
+    return `
+      <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="5 4"/>
+      <text x="${x + 12}" y="${y + 20}" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" fill="#94A3B8">MENTION ${v.code}</text>
+      <circle cx="${x + 36}" cy="${y + 66}" r="18" fill="#F1F5F9"/>
+      ${renderVignetteIcon(v.id, x + 36, y + 66, 1.15, "#94A3B8")}
+      <text x="${x + 66}" y="${y + 52}" font-family="Arial,Helvetica,sans-serif" font-size="11.5" font-weight="700" fill="#94A3B8">${v.title1}</text>
+      <text x="${x + 66}" y="${y + 68}" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" fill="#94A3B8">${v.title2}</text>
+      <text x="${x + 66}" y="${y + 88}" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="600" fill="#94A3B8">Emplacement vignette</text>
+    `;
+  };
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" style="width:100%;height:auto;display:block;">
+    <defs>
+      <linearGradient id="bgC-${uid}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#004186"/>
+        <stop offset="100%" stop-color="#002B5C"/>
+      </linearGradient>
+      ${fin.defs}
+    </defs>
+    <!-- Fond droit blanc/alu -->
+    <rect x="0" y="0" width="800" height="600" rx="14" fill="${finish === 'alu' ? '#EEF2F6' : '#FFFFFF'}"/>
+    <!-- Colonne gauche Bleu FFCV fixe -->
+    <path d="M14 0 L284 0 L284 600 L14 600 Q0 600 0 586 L0 14 Q0 0 14 0 Z" fill="url(#bgC-${uid})"/>
+    ${renderWindCurves(284, 600, "#FFFFFF", "0.14")}
+    <rect x="284" y="0" width="6" height="600" fill="#E2001A"/>
+
+    <!-- Cartouche blanc du logo officiel -->
+    <rect x="36" y="38" width="212" height="240" rx="14" fill="#FFFFFF"/>
+    ${renderOfficialLogo(67, 52, 150, 202)}
+
+    <text x="142" y="324" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="900" fill="#FFFFFF">STRUCTURE AFFILIÉE</text>
+    <text x="142" y="349" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#B4CBE0">NIVEAU 1 FFCV</text>
+    ${structName
+      ? `<rect x="20" y="370" width="244" height="36" rx="8" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+         <text x="142" y="392.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="${structCSize}" font-weight="800" fill="#FFFFFF">${structC}</text>`
+      : `<text x="142" y="392" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="600" fill="#DCE8F4">Qualité • Sécurité • Encadrement</text>`}
+
+    <rect x="64" y="430" width="156" height="28" rx="14" fill="#E2001A"/>
+    <text x="142" y="448" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">CYCLE ${cycle}</text>
+
+    <line x1="36" y1="528" x2="248" y2="528" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+    <text x="142" y="553" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">ffcv.org</text>
+    <text x="142" y="572" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="600" fill="#B4CBE0">Modèle C : Panneau 40×30 cm</text>
+
+    <!-- Colonne droite modulable -->
+    <text x="316" y="42" font-family="Arial,Helvetica,sans-serif" font-size="12.5" font-weight="900" letter-spacing="1.1" fill="#004186">LABELS D'ACTIVITÉ — NIVEAU 2</text>
+    <line x1="546" y1="38" x2="772" y2="38" stroke="#CBD5E1" stroke-width="1.2"/>
+    ${lvl2WideC(vMap.efcv, 316, 56, 456, 98)}
+    ${lvl2WideC(vMap.sport, 316, 168, 456, 98)}
+
+    <text x="316" y="302" font-family="Arial,Helvetica,sans-serif" font-size="12.5" font-weight="900" letter-spacing="1.1" fill="#004186">4 MENTIONS COMPLÉMENTAIRES</text>
+    <line x1="548" y1="298" x2="772" y2="298" stroke="#CBD5E1" stroke-width="1.2"/>
+    ${mentionGridC(vMap.m1, 316, 316, 221, 114)}
+    ${mentionGridC(vMap.m2, 551, 316, 221, 114)}
+    ${mentionGridC(vMap.m3, 316, 444, 221, 114)}
+    ${mentionGridC(vMap.m4, 551, 444, 221, 114)}
+
+    <text x="772" y="582" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="600" fill="#64748B">CAP 2028 ENSEMBLE • Plaque évolutive par vignettes</text>
+    ${fin.overlay}
+  </svg>`;
+}
+
+function renderVignetteStickerSVG(id) {
+  const v = PLAQUE_META.vignettes.find(x => x.id === id);
+  if (!v) return "";
+  const isLabel = v.kind === "label";
+  const topTag = isLabel ? v.badge : `MENTION ${v.code}`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 150" style="width:100%;height:auto;display:block;">
+    <rect x="4" y="4" width="272" height="142" rx="12" fill="#FFFFFF" stroke="${v.color}" stroke-width="2.5"/>
+    <rect x="4" y="4" width="272" height="142" rx="12" fill="none" stroke="#CBD5E1" stroke-width="0.8" stroke-dasharray="4 3"/>
+    <path d="M4 16 Q4 4 16 4 L264 4 Q276 4 276 16 L276 34 L4 34 Z" fill="${v.color}"/>
+    <text x="16" y="23" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="800" letter-spacing="0.8" fill="#FFFFFF">${topTag}  •  FFCV</text>
+    ${renderCheckBadge(256, 19, "#166547")}
+    <circle cx="52" cy="88" r="30" fill="${v.bgTint}" stroke="${v.color}" stroke-width="1.4"/>
+    ${renderVignetteIcon(v.id, 52, 88, 1.65, v.color)}
+    <text x="96" y="74" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="900" fill="${v.color}">${v.title1}</text>
+    <text x="96" y="95" font-family="Arial,Helvetica,sans-serif" font-size="15.5" font-weight="900" fill="#1A171C">${v.title2}</text>
+    <text x="96" y="118" font-family="Arial,Helvetica,sans-serif" font-size="11.5" font-weight="600" fill="#5B6B7F">${v.sub}</text>
+    <text x="266" y="137" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" fill="#94A3B8">Vinyle polymère anti-UV • Cycle 2027–2029</text>
+  </svg>`;
+}
+
+
+    /* =========================================================================
+       TAB 8 — PLAQUE STUDIO CONTROLLER
+       ========================================================================= */
+    const plaqueState = {
+      model: "A",
+      finish: "dibond",
+      structureName: "Club Nautique du Littoral",
+      cycle: "2027 – 2029",
+      efcv: true,
+      sport: true,
+      m1: true,
+      m2: false,
+      m3: false,
+      m4: true
+    };
+
+    const PLAQUE_MODEL_DESCS = {
+      A: {
+        name: "Modèle A — Institutionnel Charte FFCV (30×30 cm)",
+        desc: "Fond Bleu Pantone 287 C, courbes de vent de la charte et cartouche blanc officiel sous logo."
+      },
+      B: {
+        name: "Modèle B — Littoral Clair & Moderne (30×30 cm)",
+        desc: "Bandeau biseauté Bleu/Rouge, corps clair ultra-lisible en plein soleil et pastille contrôle FFCV."
+      },
+      C: {
+        name: "Modèle C — Panneau Accueil Panoramique (40×30 cm)",
+        desc: "Colonne identitaire fixe à gauche + grille droite large format pour l'entrée de base ou clubhouse."
+      }
+    };
+
+    const PLAQUE_FINISH_LABELS = {
+      dibond: "Dibond alu 3 mm (mat anti-reflets)",
+      plexi: "Plexi 5 mm + entretoises inox",
+      alu: "Aluminium brossé"
+    };
+
+    function syncPlaqueUI() {
+      ["A", "B", "C"].forEach(m => {
+        const el = document.getElementById("pl-model-" + m);
+        if (el) el.classList.toggle("active", plaqueState.model === m);
+      });
+      ["dibond", "plexi", "alu"].forEach(f => {
+        const el = document.getElementById("pl-finish-" + f);
+        if (el) el.classList.toggle("active", plaqueState.finish === f);
+      });
+      const structEl = document.getElementById("pl-struct");
+      if (structEl && structEl.value !== plaqueState.structureName) structEl.value = plaqueState.structureName;
+      const cycleEl = document.getElementById("pl-cycle");
+      if (cycleEl) cycleEl.value = plaqueState.cycle;
+      ["efcv", "sport", "m1", "m2", "m3", "m4"].forEach(k => {
+        const chk = document.getElementById("pl-chk-" + k);
+        if (chk) chk.checked = !!plaqueState[k];
+      });
+    }
+
+    function renderPlaqueStudio() {
+      const stage = document.getElementById("plaque-live-stage");
+      if (!stage || typeof renderPlaqueSVG !== "function") return;
+
+      stage.classList.toggle("wide", plaqueState.model === "C");
+      stage.innerHTML = renderPlaqueSVG(plaqueState);
+
+      const countActive = ["efcv", "sport", "m1", "m2", "m3", "m4"].filter(k => plaqueState[k]).length;
+      const countEl = document.getElementById("plaque-active-count");
+      if (countEl) countEl.textContent = `${countActive} vignette${countActive > 1 ? "s" : ""} active${countActive > 1 ? "s" : ""} / 6 (+ Niv. 1)`;
+
+      const metaEl = document.getElementById("plaque-live-meta");
+      if (metaEl) {
+        metaEl.textContent = `${PLAQUE_MODEL_DESCS[plaqueState.model].name} • Support : ${PLAQUE_FINISH_LABELS[plaqueState.finish]}`;
+      }
+
+      const cmpEl = document.getElementById("plaque-compare-3");
+      if (cmpEl) {
+        cmpEl.innerHTML = ["A", "B", "C"].map(m => {
+          const info = PLAQUE_MODEL_DESCS[m];
+          const isSel = plaqueState.model === m;
+          return `
+            <div class="plaque-mini-card ${isSel ? "selected" : ""}">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:8px;">
+                <div>
+                  <div style="font-size:14.5px; font-weight:800; color:var(--navy-900);">${info.name}</div>
+                  <div style="font-size:12px; color:var(--ink-500); margin-top:2px;">${info.desc}</div>
+                </div>
+              </div>
+              <div style="filter:drop-shadow(0 6px 14px rgba(0,43,92,0.14)); margin:10px 0 12px;">
+                ${renderPlaqueSVG({ ...plaqueState, model: m })}
+              </div>
+              <button type="button" class="btn btn-sm ${isSel ? "btn-primary" : ""}" style="width:100%;" onclick="setPlaqueModel('${m}')">
+                ${isSel ? "✓ Modèle actif dans l'atelier" : "Activer ce modèle dans l'atelier"}
+              </button>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const declTitleEl = document.getElementById("plaque-declinations-title");
+      if (declTitleEl) {
+        declTitleEl.textContent = `4 déclinaisons selon les labels obtenus — ${PLAQUE_MODEL_DESCS[plaqueState.model].name}`;
+      }
+      const declEl = document.getElementById("plaque-declinations-4");
+      if (declEl) {
+        const declConfigs = [
+          {
+            title: "1. Niveau 1 seul — Structure Affiliée FFCV",
+            sub: "Prérequis universel : aucun label Niveau 2 ni mention active (6 emplacements réservés).",
+            cfg: { structureName: "Association Voile & Estran", efcv: false, sport: false, m1: false, m2: false, m3: false, m4: false }
+          },
+          {
+            title: "2. Niveau 2 EFCV + Mention M3 Autonome Coachée",
+            sub: "Profil école dédiée à l'enseignement découverte et au coaching Niveau 4+.",
+            cfg: { structureName: "École de Char Côte d'Opale", efcv: true, sport: false, m1: false, m2: false, m3: true, m4: false }
+          },
+          {
+            title: "3. Niveau 2 École de Sport + Mention M1 Para Sport",
+            sub: "Profil club sportif engagé en compétition territoriale/nationale et accueil inclusif.",
+            cfg: { structureName: "Club Sportif Atlantique", efcv: false, sport: true, m1: true, m2: false, m3: false, m4: false }
+          },
+          {
+            title: "4. Structure Hybride complète (2 Labels + 4 Mentions)",
+            sub: "Cumul intégral : EFCV + École de Sport + M1 Para + M2 Alternatives + M3 Autonome + M4 Sport-Santé.",
+            cfg: { structureName: "Centre Fédéral Baie des Sables", efcv: true, sport: true, m1: true, m2: true, m3: true, m4: true }
+          }
+        ];
+        declEl.innerHTML = declConfigs.map(d => `
+          <div class="plaque-mini-card">
+            <div style="font-size:14px; font-weight:800; color:var(--navy-900); margin-bottom:2px;">${d.title}</div>
+            <div style="font-size:12px; color:var(--ink-500); margin-bottom:10px;">${d.sub}</div>
+            <div style="filter:drop-shadow(0 6px 14px rgba(0,43,92,0.14));">
+              ${renderPlaqueSVG({ ...plaqueState, ...d.cfg })}
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const vigEl = document.getElementById("plaque-vignettes-6");
+      if (vigEl && vigEl.childElementCount === 0 && typeof renderVignetteStickerSVG === "function") {
+        vigEl.innerHTML = PLAQUE_META.vignettes.map(v => `
+          <div class="plaque-mini-card" style="padding:10px; background:#F8FAFC;">
+            <div style="filter:drop-shadow(0 4px 10px rgba(0,0,0,0.08));">
+              ${renderVignetteStickerSVG(v.id)}
+            </div>
+          </div>
+        `).join("");
+      }
+    }
+
+    function setPlaqueModel(m) {
+      plaqueState.model = m;
+      syncPlaqueUI();
+      renderPlaqueStudio();
+    }
+
+    function setPlaqueFinish(f) {
+      plaqueState.finish = f;
+      syncPlaqueUI();
+      renderPlaqueStudio();
+    }
+
+    function setPlaqueText() {
+      const s = document.getElementById("pl-struct");
+      const c = document.getElementById("pl-cycle");
+      if (s) plaqueState.structureName = s.value;
+      if (c) plaqueState.cycle = c.value;
+      renderPlaqueStudio();
+    }
+
+    function togglePlaqueVignette(key, val) {
+      plaqueState[key] = !!val;
+      renderPlaqueStudio();
+    }
+
+    function setPlaquePreset(preset) {
+      if (preset === "n1") {
+        Object.assign(plaqueState, { efcv: false, sport: false, m1: false, m2: false, m3: false, m4: false });
+      } else if (preset === "efcv_m3") {
+        Object.assign(plaqueState, { efcv: true, sport: false, m1: false, m2: false, m3: true, m4: false });
+      } else if (preset === "sport_m1") {
+        Object.assign(plaqueState, { efcv: false, sport: true, m1: true, m2: false, m3: false, m4: false });
+      } else if (preset === "hybride") {
+        Object.assign(plaqueState, { efcv: true, sport: true, m1: true, m2: true, m3: true, m4: true });
+      }
+      syncPlaqueUI();
+      renderPlaqueStudio();
+    }
+
+    function downloadPlaqueSVG() {
+      const svgStr = renderPlaqueSVG(plaqueState);
+      const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `Plaque_FFCV_Modele_${plaqueState.model}_${plaqueState.finish}.svg`;
+      a.click();
+    }
+
+    function downloadPlaquePNG() {
+      const outW = plaqueState.model === "C" ? 1600 : 1200;
+      const outH = 1200;
+      const rawSvg = renderPlaqueSVG(plaqueState).replace('style="width:100%;height:auto;display:block;"', `width="${outW}" height="${outH}"`);
+      const blob = new Blob([rawSvg], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = outW;
+        canvas.height = outH;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, outW, outH);
+        URL.revokeObjectURL(url);
+        const a = document.createElement("a");
+        a.href = canvas.toDataURL("image/png");
+        a.download = `Plaque_FFCV_Modele_${plaqueState.model}_${plaqueState.finish}_HD.png`;
+        a.click();
+      };
+      img.src = url;
+    }
+
+    function initPlaqueStudio() {
+      syncPlaqueUI();
+      renderPlaqueStudio();
+    }
+
+    /* =========================================================================
        INIT
        ========================================================================= */
     initAuditDefaults();
@@ -2883,6 +3939,7 @@
     renderDriveDocs();
     renderNotes();
     loadGitHubIssues();
+    initPlaqueStudio();
   </script>
 </body>
 </html>
