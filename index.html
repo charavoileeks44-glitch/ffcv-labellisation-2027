@@ -768,6 +768,12 @@
       background: var(--green-100);
     }
 
+    .callout.tbd {
+      border-left-color: #D97706;
+      background: #FEF3C7;
+      color: #78350F;
+    }
+
     /* Drive doc cards */
     .doc-card {
       background: var(--surface);
@@ -892,46 +898,69 @@
     <!-- ========================================================= -->
     <section id="tab-overview" class="tab-panel active">
       <div class="hero">
-        <div class="hero-eyebrow">Fédération Française de Char à Voile • Document de travail 2027</div>
+        <div class="hero-eyebrow">Fédération Française de Char à Voile • Document de travail 2027 (MàJ post-réunion DTN 02/12/2026)</div>
         <h1>Refonte du dispositif national de labellisation des structures</h1>
         <p>
-          Dans le cadre de <strong>CAP 2028 ENSEMBLE</strong>, la labellisation devient un levier structurant de qualité, de sécurité sur l'estran et de développement du nombre de licenciés. Ce portail rassemble l'ensemble du dossier consolidé pour les échanges entre la <strong>Commission Développement</strong> et le <strong>DTN</strong>.
+          Dans le cadre de <strong>CAP 2028 ENSEMBLE</strong>, la labellisation devient un levier structurant de qualité, de sécurité sur l'estran et de développement du nombre de licenciés. Cette version intègre les orientations de la <strong>réunion DTN du 2 décembre 2026</strong> et signale explicitement les <strong>8 points restant à trancher</strong> en Commission Développement.
         </p>
         <div class="hero-meta">
-          <span><strong>Statut :</strong> Version consolidée 2027</span>
-          <span><strong>Périmètre :</strong> Associations affiliées, écoles commerciales &amp; municipales, clubs hybrides</span>
-          <span><strong>Cycle :</strong> Validité 3 ans avec maintien annuel</span>
-          <span><strong>Livrables :</strong> 6 documents sources sur Google Drive</span>
+          <span><strong>Statut :</strong> Travaux consolidés 2027 (MàJ 02/12/2026)</span>
+          <span><strong>Périmètre :</strong> 79 structures éligibles (59 clubs + 20 structures agréées)</span>
+          <span><strong>Architecture :</strong> 2 niveaux (Niv. 1 obligatoire) + 4 Mentions</span>
+          <span><strong>Arbitrages :</strong> 8 points à trancher annotés</span>
         </div>
       </div>
 
       <div class="kpi-grid">
         <div class="kpi-card">
           <div class="kpi-label">Architecture</div>
-          <div class="kpi-value">4 étages</div>
-          <div class="kpi-note">Socle commun, Niv. 1, 2 Labels Métiers cumulables, 3 Mentions</div>
+          <div class="kpi-value">2 niv. + 4 mentions</div>
+          <div class="kpi-note">Socle commun, Niv. 1 obligatoire, 2 Labels Niv. 2, 4 Mentions (dont M4 Sport-Santé)</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Audit unifié</div>
           <div class="kpi-value">100 pts</div>
-          <div class="kpi-note">Seuil ≥ 75 pts + 100 % sécurité [ELIM] • Contrat progrès 65–74 pts</div>
+          <div class="kpi-note">Simulateur classé par label (DTN) • Seuil ≥ 75 pts + 100 % [ELIM]</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Cycle &amp; Contrôle</div>
-          <div class="kpi-value">3 ans</div>
-          <div class="kpi-note">Maintien annuel via affiliation + Bilan d'activité (Annexe 2)</div>
+          <div class="kpi-label">Parc réel (Note CQP)</div>
+          <div class="kpi-value">79 structures</div>
+          <div class="kpi-note">59 clubs + 20 agréées • 31 Sport / 10 EFCV / 38 Hybrides</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Équilibre cible</div>
-          <div class="kpi-value">65 structures</div>
-          <div class="kpi-note">Dispositif auto-financé (+4 175 € / 3 ans avec 30 % co-fin.)</div>
+          <div class="kpi-label">Commission Dév.</div>
+          <div class="kpi-value" style="color:#9A5504;">8 points</div>
+          <div class="kpi-note">Points à trancher &amp; vigilances remontés (Ambre, Matthieu, Christian)</div>
         </div>
       </div>
 
       <div class="section-head">
         <div>
+          <h2>Points à trancher &amp; Points de vigilance (Suite réunion DTN 02/12/2026)</h2>
+          <p>Synthèse des arbitrages restant à acter avant présentation définitive. Cliquez sur « Arbitrer ↗ » pour ouvrir une fiche de décision dans le dépôt GitHub.</p>
+        </div>
+        <span class="badge badge-amber">À trancher en Commission</span>
+      </div>
+      <div class="table-wrap" style="margin-bottom:24px;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:46px;">#</th>
+              <th style="width:24%;">Point à trancher</th>
+              <th>Vigilance / Question précise identifiée</th>
+              <th style="width:15%;">Pilote(s)</th>
+              <th style="width:110px;">Statut</th>
+              <th style="width:110px;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="overview-tbd-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="section-head">
+        <div>
           <h2>Enjeux stratégiques par partie prenante</h2>
-          <p>Positionnement issu du cadrage __RAF_2027__ et consolidé dans la Charte d'engagements réciproques.</p>
+          <p>Positionnement issu du cadrage RAF 2026, consolidé dans la Charte d'engagements réciproques et ajusté avec le DTN.</p>
         </div>
       </div>
       <div class="grid-3">
@@ -941,24 +970,24 @@
           <ul class="clean-list">
             <li>Assurance d'un environnement sécurisé conforme aux Recommandations n°1 &amp; n°2.</li>
             <li>Garantie de conditions d'accueil, de matériel et d'encadrement vérifiées.</li>
-            <li>Identification immédiate des spécialités (École, Sport, Para Sport, Glisses aérotractées, Autonome).</li>
+            <li>Identification immédiate des spécialités (École, Sport, Para Sport, Pratiques alternatives, Autonome, Sport-Santé).</li>
           </ul>
         </div>
         <div class="card">
-          <span class="badge badge-green" style="margin-bottom:10px;">Clubs &amp; Écoles</span>
+          <span class="badge badge-green" style="margin-bottom:10px;">Structures affiliées &amp; agréées</span>
           <h3>Attractivité et retour sur investissement</h3>
           <ul class="clean-list">
-            <li>Reconnaissance fédérale et marque de qualité opposable aux mairies et préfectures (AOT/DSP).</li>
+            <li>Plaque unique « Structure Affiliée FFCV » à vignettes modulaires (Niv. 2 et Mentions).</li>
             <li>Services concrets dès 2027 : centrale de remises, visibilité Offices de Tourisme, bourse à l'emploi.</li>
-            <li>Bonification des dossiers de subventions (ANS, collectivités) et kit signalétique inclus sur 3 ans.</li>
+            <li>Bonification des dossiers de subventions ANS (École de Sport, Para Sport, Sport-Santé — assos éligibles).</li>
           </ul>
         </div>
         <div class="card">
           <span class="badge badge-amber" style="margin-bottom:10px;">Fédération (FFCV)</span>
           <h3>Pilotage et crédibilité institutionnelle</h3>
           <ul class="clean-list">
-            <li>Outil stratégique pour développer la prise de licences et de titres temporaires.</li>
-            <li>Image de sérieux auprès des administrations de tutelle, préfectures maritimes et rectorats.</li>
+            <li>Outil stratégique pour développer la prise de licences, titres temporaires et CQP/Animateur Fédéral.</li>
+            <li>Image de sérieux auprès des administrations de tutelle, préfectures maritimes, rectorats et réseaux santé.</li>
             <li>Déconcentration possible de l'instruction terrain vers les Ligues régionales conventionnées.</li>
           </ul>
         </div>
@@ -967,7 +996,7 @@
       <div class="section-head">
         <div>
           <h2>Déroulé de la procédure d'instruction et de gouvernance</h2>
-          <p>Processus complet aligné sur la campagne annuelle d'affiliation (Article 8 du Règlement).</p>
+          <p>Processus complet aligné sur la campagne annuelle d'affiliation (Article 8 du Règlement) — processus opérationnel détaillé et protocole de remise en cours de formalisation.</p>
         </div>
       </div>
       <div class="timeline">
@@ -988,19 +1017,19 @@
         </div>
         <div class="step-card">
           <div class="step-num">4</div>
-          <h4>Décision &amp; Dotation</h4>
-          <p>Notification écrite : <strong>Favorable (3 ans)</strong>, <strong>Contrat de progrès (6–12 mois)</strong> ou Refus motivé (recours possible sous 1 mois). Envoi du kit signalétique.</p>
+          <h4>Décision &amp; Remise</h4>
+          <p>Notification écrite : <strong>Favorable (3 ans)</strong>, <strong>Contrat de progrès (6–12 mois)</strong> ou Refus motivé. Remise de la plaque à vignettes selon le protocole à définir.</p>
         </div>
         <div class="step-card">
           <div class="step-num">5</div>
           <h4>Maintien annuel</h4>
-          <p>Conditionné chaque saison à : (1) renouvellement d'affiliation/convention, (2) saisie du Bilan annuel, (3) respect continu des critères sécurité &amp; encadrement.</p>
+          <p>Conditionné chaque saison à : (1) renouvellement d'affiliation/convention, (2) saisie du Bilan annuel, (3) respect continu sécurité, vie fédérale &amp; encadrement.</p>
         </div>
       </div>
 
       <div class="section-head">
         <div>
-          <h2>Suivi d'avancement du chantier (Commission Développement &amp; DTN)</h2>
+          <h2>Suivi d'avancement des travaux (Réunion DTN 02/12/2026)</h2>
           <p>Cliquez sur le statut d'un chantier pour le mettre à jour pendant vos réunions (sauvegardé localement).</p>
         </div>
       </div>
@@ -1013,8 +1042,8 @@
     <section id="tab-architecture" class="tab-panel">
       <div class="section-head">
         <div>
-          <h2>Architecture en 4 composantes complémentaires</h2>
-          <p>Un dispositif pensé pour reconnaître la diversité réelle des acteurs sans créer de hiérarchie artificielle entre enseignement touristique et pratique sportive.</p>
+          <h2>Architecture : Socle Commun + 2 Niveaux + 4 Mentions</h2>
+          <p>Évolution actée avec le DTN : le Niveau 1 (« Structure Affiliée FFCV ») devient le prérequis obligatoire pour accéder aux Labels Métiers de Niveau 2, complétés par 4 Mentions transversales.</p>
         </div>
       </div>
 
@@ -1027,7 +1056,7 @@
         <div class="grid-2" style="gap:10px;">
           <div>
             <ul class="clean-list" style="margin-top:0;">
-              <li><strong>Statut administratif :</strong> affilié FFCV (bureau ≥ 3 licenciés pour asso) ou conventionné, situation financière régulière.</li>
+              <li><strong>Statut administratif :</strong> affilié FFCV (bureau ≥ 3 licenciés pour asso) ou conventionné/agréé, situation financière régulière.</li>
               <li><strong>Titres fédéraux :</strong> délivrance systématique d'une licence ou titre fédéral d'initiation à tous les pratiquants.</li>
               <li><strong>Site autorisé :</strong> conformité réglementaire locale et partage du domaine public maritime/terrestre.</li>
               <li><strong>Sécurité &amp; Rec. n°1 et n°2 :</strong> Code du sport, balisage estran, priorité piétons, affichage obligatoire, DSI (radio/tél + trousse).</li>
@@ -1042,27 +1071,32 @@
             </ul>
           </div>
         </div>
+        <div class="callout tbd" style="margin-bottom:0;">
+          <strong>[À TRANCHER — Réunion DTN 02/12/2026] :</strong> Les critères du Socle Commun doivent être retravaillés afin de les harmoniser avec le Niveau 1 universel (« Structure Affiliée FFCV ») et éviter les doublons entre Socle Commun, Niveau 1 et Niveau 2.
+        </div>
       </div>
 
       <div class="card" style="margin-bottom: 18px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-          <h3 style="margin:0;">Niveau 1 — Label « Club Affilié FFCV » (Article 4)</h3>
-          <span class="badge badge-navy">Associations affiliées • 30 € / an</span>
+          <h3 style="margin:0;">Niveau 1 — Label « Structure Affiliée FFCV » (Article 4)</h3>
+          <span class="badge badge-navy">PRÉREQUIS OBLIGATOIRE NIVEAU 2 • 79 structures éligibles (59 clubs + 20 agréées)</span>
         </div>
-        <p>Reconnaissance fondamentale destinée à structurer toute association affiliée respectant les fondamentaux fédéraux au bénéfice de ses membres.</p>
+        <p>Reconnaissance fondamentale destinée à structurer toute structure affiliée ou agréée respectant les fondamentaux fédéraux. <strong>Une structure doit obligatoirement détenir le Niveau 1 pour prétendre à un label de Niveau 2.</strong></p>
         <div class="grid-3" style="margin-top:12px;">
           <div style="background:var(--sand-50); padding:12px; border-radius:8px; border:1px solid var(--border-soft);">
-            <strong>Conditions complémentaires</strong>
+            <strong>Conditions &amp; Vie fédérale</strong>
             <ul class="clean-list">
               <li>Respect intégral du Socle Commun.</li>
               <li>Désignation formelle d'un Responsable Technique licencié.</li>
-              <li>Au moins 1 encadrant titulaire de l'Animateur Fédéral (ou supérieur) en cadre bénévole.</li>
+              <li>Au moins 1 encadrant titulaire de l'Animateur Fédéral (ou supérieur).</li>
+              <li><strong>Vie fédérale (nouveau) :</strong> participation aux AG (CD, Ligue, FFCV) et participation aux formations d'Animateur Fédéral.</li>
             </ul>
           </div>
           <div style="background:var(--sand-50); padding:12px; border-radius:8px; border:1px solid var(--border-soft);">
-            <strong>Signalétique incluse (3 ans)</strong>
+            <strong>Signalétique unique (3 ans)</strong>
             <ul class="clean-list">
-              <li>Plaque officielle 30×30 cm « Club Affilié FFCV ».</li>
+              <li><strong>Plaque unique « Structure Affiliée FFCV » à vignettes modulaires</strong> (emplacements remplis ou non selon labels Niv. 2 et Mentions détenus).</li>
+              <li><em>Visuel et devis sur 79 structures en préparation.</em></li>
             </ul>
           </div>
           <div style="background:var(--sand-50); padding:12px; border-radius:8px; border:1px solid var(--border-soft);">
@@ -1073,59 +1107,63 @@
             </ul>
           </div>
         </div>
+        <div class="callout tbd" style="margin-bottom:0;">
+          <strong>[POINT DE VIGILANCE / À TRANCHER] :</strong> L'obligation du Niveau 1 pour les écoles commerciales/agréées oblige à arbitrer : (1) comment adapter les critères <em>« participation aux AG »</em> (statut / droit de vote) et <em>« formations d'Animateur Fédéral »</em> (diplôme bénévole) à une structure commerciale ; (2) si la cotisation Niveau 1 (30 €) est incluse ou cumulée au tarif Niveau 2.
+        </div>
       </div>
 
       <div class="section-head">
         <div>
           <h2>Niveau 2 — Labels Métiers « Activités » (Non hiérarchisés &amp; Cumulables)</h2>
-          <p>Une association affiliée peut cumuler les deux labels (Club Hybride) avec 50 % de remise sur le second label.</p>
+          <p>Sous réserve de détenir le Niveau 1 (« Structure Affiliée FFCV »). Potentiel note CQP : <strong>31 École de Sport seule • 10 EFCV seule • 38 Hybrides (cumul)</strong>.</p>
         </div>
       </div>
       <div class="grid-2" style="margin-bottom:22px;">
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:10px;">
             <h3 style="margin:0;">École Française de Char à Voile (EFCV)</h3>
-            <span class="badge badge-navy">300 € / an</span>
+            <span class="badge badge-navy">300 € / an • 10 seules + 38 hybrides</span>
           </div>
-          <p><strong>Public cible :</strong> Structures commerciales, municipales ou associatives dédiées à l'accueil tout public, la découverte, les stages vacances, le loisir touristique et les scolaires.</p>
+          <p><strong>Public cible :</strong> Structures commerciales, municipales ou associatives (titulaires du Niv. 1) dédiées à l'accueil tout public, découverte, stages vacances, loisir touristique et scolaires.</p>
           <ul class="clean-list">
             <li><strong>Offre :</strong> prestations structurées et affichées, adaptées à la saisonnalité réelle du site (estivale ou annuelle).</li>
             <li><strong>Flotte :</strong> 10 à 12 chars minimum (dérogation motivée possible pour mono-encadrant), registre de maintenance à jour.</li>
             <li><strong>Direction technique :</strong> RTQ licencié titulaire d'un diplôme d'État niv. 4 Char à voile (BEES 1° / BPJEPS).</li>
-            <li><strong>Encadrement rémunéré :</strong> strictement conforme à l'art. L. 212-1 (BEES/BPJEPS ≤ 12 chars, ou diplôme tiers + CQP Initiateur ≤ 8 chars, ≥ 8 ans, ≤ 6 Beaufort).</li>
-            <li><strong>Pédagogie :</strong> utilisation systématique du Livret du Pilote (niveaux 1 à 4) et délivrance des titres fédéraux.</li>
+            <li><strong>Encadrement rémunéré :</strong> conforme art. L. 212-1 (BEES/BPJEPS ≤ 12 chars, ou diplôme tiers + CQP Initiateur ≤ 8 chars, ≥ 8 ans, ≤ 6 Bft).</li>
+            <li><strong>Pédagogie :</strong> Livret du Pilote (niveaux 1 à 4) et délivrance systématique des titres fédéraux.</li>
+            <li><strong>Vie fédérale (nouveau) :</strong> participation au réseau des professionnels (séminaires FFCV, ETR) et présence de <strong>[x % — À TRANCHER]</strong> de moniteurs Formateur-Tuteur-Évaluateur (FTE) CQP.</li>
           </ul>
-          <div class="callout" style="margin-bottom:0;">
-            <strong>Pack 3 ans :</strong> Plaque 30×30 cm + 3 drapeaux 1,5×1,5 m + 1 roll stop + 1 kit balisage + appui AOT/Offices de Tourisme.
+          <div class="callout tbd" style="margin-bottom:0;">
+            <strong>[À TRANCHER] :</strong> (1) Fixer le pourcentage <strong>x % de FTE CQP</strong> et prévoir une règle/dérogation pour les EFCV mono-encadrant ; (2) Valider la liste des supports complémentaires (vignette EFCV sur plaque + drapeaux/panneau/roll stop/balisage) et le devis sur 79 structures.
           </div>
         </div>
 
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:10px;">
             <h3 style="margin:0;">École de Sport &amp; Club Compétition</h3>
-            <span class="badge badge-green">150 € / an</span>
+            <span class="badge badge-green">150 € / an • 31 seules + 38 hybrides</span>
           </div>
-          <p><strong>Public cible :</strong> Réservé aux associations affiliées développant la pratique régulière à l'année, la progression sportive, la compétition et l'animation de la vie fédérale.</p>
+          <p><strong>Public cible :</strong> Élargi aux <strong>structures</strong> affiliées ou agréées (titulaires du Niv. 1) développant la pratique régulière à l'année, la progression sportive, la compétition et la vie fédérale.</p>
           <ul class="clean-list">
-            <li><strong>Rythme :</strong> au moins 1 séance hebdomadaire encadrée (entraînement, perfectionnement ou loisir structuré).</li>
+            <li><strong>Rythme (actualisé) :</strong> au moins <strong>20 à 25 séances encadrées par an</strong> (entraînement, perfectionnement ou loisir structuré).</li>
             <li><strong>Moyens &amp; effectifs :</strong> ≥ 5 chars opérationnels et ≥ 5 licenciés pratiquants réguliers.</li>
             <li><strong>Encadrement :</strong> bénévole (≥ 1 Animateur ou Moniteur Fédéral licencié sous l'autorité du RT) ou rémunéré conforme art. L. 212-1.</li>
             <li><strong>Compétition :</strong> participation effective à au moins 1 étape territoriale (Départementale / Ligue) ou nationale.</li>
             <li><strong>Vie fédérale :</strong> ≥ 2 actions/saison (organisation compétition, journées à thème / baptêmes, instances Ligue/CD, formation cadres/officiels).</li>
           </ul>
-          <div class="callout ok" style="margin-bottom:0;">
-            <strong>Pack 3 ans :</strong> Plaque 30×30 cm + 3 drapeaux 1×1 m + 1 roll stop + 1 kit balisage + bonification dossiers ANS.
+          <div class="callout tbd" style="margin-bottom:0;">
+            <strong>[À TRANCHER] :</strong> Avec l'élargissement de « association » à <strong>« structure »</strong>, faut-il retirer le mot « Club » de l'intitulé <em>« École de Sport &amp; Club Compétition »</em> et préciser que la bonification <strong>ANS</strong> reste réservée aux associations éligibles ?
           </div>
         </div>
       </div>
 
       <div class="section-head">
         <div>
-          <h2>Mentions Complémentaires Transversales (Article 6)</h2>
-          <p>Cumulables, sans surcoût de cotisation (0 €), adossées à un label de Niveau 1 ou de Niveau 2.</p>
+          <h2>4 Mentions Complémentaires Transversales (Article 6)</h2>
+          <p>Cumulables, sans surcoût de cotisation (0 €), matérialisées par une vignette dédiée sur la plaque « Structure Affiliée FFCV ».</p>
         </div>
       </div>
-      <div class="grid-3">
+      <div class="grid-2">
         <div class="card">
           <span class="badge badge-navy" style="margin-bottom:8px;">Mention M1</span>
           <h3>Para Sport / Handi-Char</h3>
@@ -1135,8 +1173,10 @@
             <li>Matériel adapté conforme (autonomie ou biplace sécurisé).</li>
             <li>Démarche pédagogique inclusive / entre pairs.</li>
             <li>Éducateur DE (L. 212-1) ou moniteur fédéral bénévole formé handicap (CPSF).</li>
+            <li><strong>Plus-value (ajout DTN) :</strong> bonification aux dossiers de subventions <strong>ANS</strong>.</li>
           </ul>
         </div>
+
         <div class="card">
           <span class="badge badge-amber" style="margin-bottom:8px;">Mention M2</span>
           <h3>Pratiques Alternatives &amp; Glisses Aérotractées</h3>
@@ -1146,7 +1186,11 @@
             <li>Compétences et prérogatives spécifiques de l'encadrement (ailes de traction).</li>
             <li>Protocole de sécurité et zonage estran dédiés (décollage/atterrissage, couloirs, EPI renforcés).</li>
           </ul>
+          <div class="callout tbd" style="margin-bottom:0;">
+            <strong>[À CONFIRMER] :</strong> Maintenir <em>« Glisses Aérotractées »</em> ou adopter <em>« Glisses Alternatives »</em> (tel que noté dans le CR DTN) ?
+          </div>
         </div>
+
         <div class="card">
           <span class="badge badge-green" style="margin-bottom:8px;">Mention M3</span>
           <h3>Pratique Autonome Coachée</h3>
@@ -1156,6 +1200,27 @@
             <li>Moniteur qualifié sur zone : briefing météo/estran, réglages, coaching, débriefing.</li>
             <li>Inclusion complète des pilotes dans le DSI et le périmètre balisé.</li>
           </ul>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+            <span class="badge badge-coral">Mention M4 — NOUVEAU (CR DTN 02/12/2026)</span>
+            <span class="badge badge-green">+ Bonification ANS</span>
+          </div>
+          <h3>Sport-Santé / Préservation du capital santé</h3>
+          <p>Accueil des personnes éloignées de la pratique sportive, sédentaires ou seniors dans une démarche de préservation du capital santé (activité physique, bien-être, prévention des risques).</p>
+          <ul class="clean-list">
+            <li><strong>Locaux accessibles :</strong> sanitaires accessibles et <strong>vestiaires non mixtes</strong>.</li>
+            <li><strong>Accès au site :</strong> accès facilité à la zone de roulage.</li>
+            <li><strong>Matériel réglable et sécurisé :</strong> biplace, tailles de voiles adaptées.</li>
+            <li><strong>Bien-être :</strong> prise en compte de la santé physique et mentale, du bien-être et du plaisir de pratiquer.</li>
+            <li><strong>Prévention des risques :</strong> sensibilisation (fatigue, exposition solaire, hydratation, conditions météorologiques).</li>
+            <li><strong>Encadrement :</strong> éducateurs <strong>BE / BPJEPS</strong> (art. L. 212-1) en prévention primaire conformément aux prérogatives de leurs diplômes.</li>
+            <li><strong>Plus-value :</strong> bonification aux dossiers de subventions <strong>ANS</strong>.</li>
+          </ul>
+          <div class="callout" style="margin-bottom:0;">
+            <strong>Nota Bene — Sport sur ordonnance :</strong> la prise en charge du sport sur ordonnance n'est possible aux moniteurs qu'en cas de passage d'une certification complémentaire reconnue (<strong>CC Sport-Santé, CQP</strong>) permettant la prise en charge de personnes atteintes de limitations minimes à modérées.
+          </div>
         </div>
       </div>
     </section>
@@ -1167,18 +1232,27 @@
       <div class="section-head">
         <div>
           <h2>Simulateur de la Grille d'Audit Nationale (Annexe 1)</h2>
-          <p>Version interactive fidèle au fichier Excel <code>Grille_Audit_Nationale_Labellisation_FFCV_2027.xlsx</code>. Testez en direct les seuils et critères éliminatoires.</p>
+          <p>Classement des critères <strong>par label</strong> (demande DTN du 02/12/2026) ou vue par blocs Annexe 1 (<code>Grille_Audit_Nationale_Labellisation_FFCV_2027.xlsx</code>).</p>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <div class="pill-group" id="audit-view-pills">
+            <button class="pill-btn active" data-view="byLabel">Classé par Label (DTN)</button>
+            <button class="pill-btn" data-view="byBlock">Par Blocs Annexe 1 (A/B/D/C)</button>
+          </div>
           <div class="pill-group" id="audit-profile-pills">
-            <button class="pill-btn active" data-profile="efcv">EFCV (Tronc + C1)</button>
-            <button class="pill-btn" data-profile="sport">École de Sport (Tronc + C2)</button>
-            <button class="pill-btn" data-profile="hybride">Hybride (C1 + C2)</button>
+            <button class="pill-btn" data-profile="n1">Niveau 1 seul</button>
+            <button class="pill-btn active" data-profile="efcv">EFCV (Niv. 1 + C1)</button>
+            <button class="pill-btn" data-profile="sport">École de Sport (Niv. 1 + C2)</button>
+            <button class="pill-btn" data-profile="hybride">Hybride (Niv. 1 + C1 + C2)</button>
           </div>
           <button class="btn btn-sm" type="button" onclick="applyAuditPreset('ok')">Scénario Favorable</button>
           <button class="btn btn-sm" type="button" onclick="applyAuditPreset('progress')">Contrat de progrès</button>
           <button class="btn btn-sm" type="button" onclick="applyAuditPreset('reset')">Réinitialiser</button>
         </div>
+      </div>
+
+      <div class="callout tbd" style="margin-top:0; margin-bottom:16px;">
+        <strong>[Points à trancher intégrés à la grille] :</strong> (1) Socle commun à retravailler (Art. 3) ; (2) Adaptation des critères <em>Vie fédérale Niv. 1</em> (AG + Animateur Fédéral) aux structures agréées/commerciales ; (3) Fixation du seuil <strong>x % de moniteurs FTE CQP</strong> en EFCV ; (4) Intitulé <em>« Club »</em> sur École de Sport.
       </div>
 
       <div class="audit-summary-bar" id="audit-kpis"></div>
@@ -1187,11 +1261,11 @@
 
       <div class="section-head" style="margin-top:28px;">
         <div>
-          <h2>Contrôle des Mentions Complémentaires</h2>
+          <h2>Contrôle des 4 Mentions Complémentaires (dont M4 Sport-Santé)</h2>
           <p>Tous les critères d'une mention sollicitée doivent être « Conforme » pour la valider.</p>
         </div>
       </div>
-      <div class="grid-3" id="audit-mentions-container"></div>
+      <div class="grid-2" id="audit-mentions-container"></div>
     </section>
 
     <!-- ========================================================= -->
@@ -1212,7 +1286,7 @@
           <ul class="clean-list">
             <li><strong>Conformité &amp; sécurité :</strong> respect continu du Code du sport, Rec. n°1 &amp; n°2, quotas, registre de maintenance et honorabilité.</li>
             <li><strong>Traçabilité &amp; vie fédérale :</strong> délivrance systématique d'une licence ou titre fédéral, usage du Livret du Pilote, saisie annuelle du Bilan d'activité.</li>
-            <li><strong>Image &amp; réseau :</strong> affichage de la signalétique officielle en bon état, respect de la charte graphique et des contreparties partenaires.</li>
+            <li><strong>Image &amp; réseau :</strong> affichage de la plaque unique à vignettes en bon état, respect de la charte graphique et des contreparties partenaires.</li>
             <li><strong>Transparence &amp; audit :</strong> accueil des référents FFCV/Ligue et signalement sans délai de tout changement substantiel (RTQ, site, flotte, sinistre).</li>
           </ul>
         </div>
@@ -1247,7 +1321,7 @@
               <th style="width:17%;">Pilier de service</th>
               <th class="col-2026">Socle Garanti dès 2027 (Engagement ferme)</th>
               <th class="col-2028">Développements Cibles 2028–2029</th>
-              <th>Club Affilié</th>
+              <th>Structure Affiliée</th>
               <th>EFCV</th>
               <th>École de Sport</th>
             </tr>
@@ -1258,22 +1332,45 @@
 
       <div class="section-head">
         <div>
-          <h2>Principes d'équilibre financier &amp; transparence (Partie 3)</h2>
+          <h2>Services spécifiques des 4 Mentions Complémentaires (Section 2.2)</h2>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-bottom:22px;">
+        <div class="card">
+          <h3>M1 — Para Sport / Handi-Char</h3>
+          <p><strong>Bonification aux dossiers de subventions ANS</strong> (structures associatives éligibles), mise en avant cartographique, réseau CPSF / Handisport / Sport Adapté et appui matériel adapté.</p>
+          <h3 style="margin-top:14px;">M2 — Pratiques Alternatives &amp; Glisses Aérotractées</h3>
+          <p>Valorisation dédiée sur le portail fédéral et partage des protocoles de sécurité. <em>[Intitulé « Glisses Alternatives » vs « Glisses Aérotractées » à confirmer]</em>.</p>
+        </div>
+        <div class="card">
+          <h3>M3 — Pratique Autonome Coachée</h3>
+          <p>Identification sur la carte nationale des sites accueillant les titulaires du Niveau 4 (Brevet de Pilote), favorisant la fidélisation inter-sites.</p>
+          <h3 style="margin-top:14px;">M4 — Sport-Santé / Préservation du capital santé</h3>
+          <p><strong>Bonification aux dossiers de subventions ANS</strong> (structures associatives éligibles), mise en avant cartographie prévention primaire &amp; réseaux sport-santé. <em>[NB : sport sur ordonnance = certification CC Sport-Santé / CQP obligatoire]</em>.</p>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2>Principes d'équilibre financier &amp; points à trancher (Partie 3)</h2>
         </div>
       </div>
       <div class="grid-2">
         <div class="card">
           <h3>1. Amortissement sur le cycle de 3 ans</h3>
-          <p>Cotisation et kit signalétique calibrés sur le cycle triennal, évitant les frais de renouvellement superflus chaque année.</p>
+          <p>Cotisation et plaque à vignettes calibrées sur le cycle triennal, évitant les frais de renouvellement superflus chaque année.</p>
           <h3 style="margin-top:14px;">2. Tarification différenciée et dégressive</h3>
-          <p>Distinction Niveau 1 / Niveau 2 et <strong>remise de 50 % sur le second label</strong> pour les clubs hybrides cumulant EFCV et École de Sport.</p>
+          <p>Articulation Niveau 1 obligatoire / Niveau 2 et <strong>remise de 50 % sur le second label</strong> pour les structures hybrides cumulant EFCV et École de Sport.</p>
         </div>
         <div class="card">
           <h3>3. Co-financement partenarial</h3>
-          <p>Réduction du reste à charge via le co-financement des kits signalétiques et tenues par des partenaires institutionnels ou privés.</p>
+          <p>Réduction du reste à charge via le co-financement des plaques, vignettes, supports et tenues par des partenaires institutionnels ou privés.</p>
           <h3 style="margin-top:14px;">4. Clause de révision annuelle en AG</h3>
           <p>Bilan annuel d'effectivité des services présenté en Assemblée Générale ; ajustement des contreparties si un service du Socle Garanti n'est pas délivré.</p>
         </div>
+      </div>
+      <div class="callout tbd" style="margin-top:16px;">
+        <strong>[À TRANCHER — Équilibre financier &amp; Signalétique] :</strong> (1) La cotisation Niveau 1 (30 €) est-elle incluse ou cumulée aux tarifs Niveau 2 ? (2) Valider la liste des supports complémentaires (drapeaux, panneau, roll stop, stickers), le visuel de la plaque à vignettes et le devis sur la base réelle de <strong>79 structures</strong> ; (3) Confirmer que la bonification ANS concerne exclusivement les structures associatives éligibles.
       </div>
     </section>
 
@@ -1284,29 +1381,36 @@
       <div class="section-head">
         <div>
           <h2>Simulateur Budgétaire FFCV &amp; ROI Structures</h2>
-          <p>Calculs dynamiques identiques à <code>Simulation_Grille_Tarifaire_Labellisation_FFCV_2027.xlsx</code>. Ajustez les paramètres pour tester vos hypothèses en séance.</p>
+          <p>Pré-calibré sur les <strong>chiffres réels de la note d'opportunité CQP (79 structures)</strong>, synchronisé avec <code>Simulation_Grille_Tarifaire_Labellisation_FFCV_2027.xlsx</code>.</p>
         </div>
-        <button class="btn btn-sm" type="button" onclick="resetFinanceParams()">Rétablir les hypothèses 2027</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" type="button" onclick="resetFinanceParams('cqp79')">Base note CQP (79 structures)</button>
+          <button class="btn btn-sm" type="button" onclick="resetFinanceParams('legacy65')">Hypothèse initiale (65)</button>
+        </div>
+      </div>
+
+      <div class="callout tbd" style="margin-top:0; margin-bottom:16px;">
+        <strong>[À TRANCHER — Arbitrages budgétaires &amp; signalétiques] :</strong> (1) Cotisation Niveau 1 obligatoire (30 €) incluse ou cumulée au Niveau 2 ? (2) Taux d'adhésion réaliste et part de structures restant au Niveau 1 seul par rapport au potentiel total de 79 structures (59 clubs + 20 agréées) ; (3) Coût définitif du kit plaque unique à vignettes et supports complémentaires sur 79 structures.
       </div>
 
       <div class="card" style="margin-bottom:20px;">
         <h3 style="margin-bottom:14px;">Paramètres ajustables en direct</h3>
         <div class="param-grid">
           <div class="field">
-            <label><span>Nb Club Affilié (Niv. 1)</span><strong id="lbl-n1">20</strong></label>
-            <input type="range" id="in-n1" min="0" max="60" value="20" />
+            <label><span>Nb Structure Affiliée seule (Niv. 1)</span><strong id="lbl-n1">0</strong></label>
+            <input type="range" id="in-n1" min="0" max="80" value="0" />
           </div>
           <div class="field">
-            <label><span>Nb École de Sport (Niv. 2)</span><strong id="lbl-n2s">15</strong></label>
-            <input type="range" id="in-n2s" min="0" max="50" value="15" />
+            <label><span>Nb École de Sport seule (Niv. 2)</span><strong id="lbl-n2s">31</strong></label>
+            <input type="range" id="in-n2s" min="0" max="60" value="31" />
           </div>
           <div class="field">
-            <label><span>Nb EFCV seule (Niv. 2)</span><strong id="lbl-n2e">15</strong></label>
-            <input type="range" id="in-n2e" min="0" max="50" value="15" />
+            <label><span>Nb EFCV seule (Niv. 2)</span><strong id="lbl-n2e">10</strong></label>
+            <input type="range" id="in-n2e" min="0" max="60" value="10" />
           </div>
           <div class="field">
-            <label><span>Nb Club Hybride (EFCV + Sport)</span><strong id="lbl-nh">15</strong></label>
-            <input type="range" id="in-nh" min="0" max="50" value="15" />
+            <label><span>Nb Structure Hybride (EFCV + Sport)</span><strong id="lbl-nh">38</strong></label>
+            <input type="range" id="in-nh" min="0" max="60" value="38" />
           </div>
           <div class="field">
             <label><span>Co-financement partenaire kits</span><strong id="lbl-cofin">30 %</strong></label>
@@ -1338,7 +1442,7 @@
       <div class="section-head">
         <div>
           <h2>Compte de résultat du dispositif FFCV (Annuel &amp; Cycle 3 ans)</h2>
-          <p>Comparaison Scénario A (0 % partenaire) vs Scénario B (avec co-financement paramétré). Frais fixes annuels : 7 500 € (portail/OT 2 500 € + audits terrain 3 000 € + outils/Livrets 2 000 €).</p>
+          <p>Comparaison Scénario A (0 % partenaire) vs Scénario B (avec co-financement paramétré). Frais fixes annuels estimés : 7 500 € (portail/OT 2 500 € + audits terrain 3 000 € + outils/Livrets 2 000 € — à ajuster selon 1/3 de 79 structures ≈ 26 audits/an).</p>
         </div>
       </div>
       <div class="table-wrap" style="margin-bottom:24px;">
@@ -1359,6 +1463,7 @@
       <div class="section-head">
         <div>
           <h2>Détail par profil de structure &amp; coûts des kits physiques (cycle 3 ans)</h2>
+          <p>Hybride recalculé avec <strong>1 plaque unique à vignettes</strong> (370 € brut / 3 ans au lieu de 405 €) — devis définitif des supports à valider sur 79 structures.</p>
         </div>
       </div>
       <div class="table-wrap" style="margin-bottom:24px;">
@@ -1390,9 +1495,9 @@
             <tr>
               <th>Poste annuel (€ / an)</th>
               <th class="num">École Commerciale EFCV</th>
-              <th class="num">Club Hybride</th>
-              <th class="num">Club Sportif (École Sport)</th>
-              <th class="num">Club Affilié (Niv. 1)</th>
+              <th class="num">Structure Hybride</th>
+              <th class="num">École de Sport</th>
+              <th class="num">Structure Affiliée (Niv. 1)</th>
               <th>Base de calcul</th>
             </tr>
           </thead>
@@ -1408,10 +1513,10 @@
       <div class="section-head">
         <div>
           <h2>Règlement Officiel de Labellisation 2027 (12 Articles)</h2>
-          <p>Version consolidée • Cliquez sur un article pour afficher son contenu détaillé.</p>
+          <p>Version consolidée avec ajustements réunion DTN 02/12/2026 et points à trancher • Cliquez sur un article pour afficher son contenu détaillé.</p>
         </div>
         <div style="display:flex; gap:8px;">
-          <input type="text" id="reg-search" placeholder="Filtrer les articles (ex: RTQ, 30 jours, ANS...)" style="padding:7px 11px; border:1px solid var(--border); border-radius:6px; font-size:13px; width:260px; max-width:100%;" />
+          <input type="text" id="reg-search" placeholder="Filtrer les articles (ex: RTQ, 20 à 25, FTE, Sport-Santé...)" style="padding:7px 11px; border:1px solid var(--border); border-radius:6px; font-size:13px; width:280px; max-width:100%;" />
           <button class="btn btn-sm" type="button" onclick="toggleAllArticles(true)">Tout déplier</button>
           <button class="btn btn-sm" type="button" onclick="toggleAllArticles(false)">Tout replier</button>
         </div>
@@ -1421,8 +1526,8 @@
 
       <div class="section-head">
         <div>
-          <h2>Évolutions majeures : du cadrage __RAF_2027__ à la Version consolidée</h2>
-          <p>Synthèse des arbitrages intégrés entre le document initial et le règlement consolidé pour faciliter la lecture en Commission.</p>
+          <h2>Évolutions majeures : du cadrage RAF 2026 aux ajustements DTN (02/12/2026)</h2>
+          <p>Traçabilité complète entre le document initial, la version consolidée et les dernières orientations issues de la réunion avec le DTN.</p>
         </div>
       </div>
       <div class="table-wrap" style="margin-bottom:28px;">
@@ -1430,40 +1535,47 @@
           <thead>
             <tr>
               <th>Sujet</th>
-              <th>Cadrage initial (__RAF_2027__)</th>
+              <th>Cadrage initial (RAF 2026)</th>
               <th>Version consolidée 2027</th>
+              <th>Ajustements réunion DTN (02/12/2026)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Ouverture des structures</strong></td>
-              <td>Centré sur les clubs associatifs affiliés.</td>
-              <td>Ouverture explicite de l'<strong>EFCV</strong> aux établissements commerciaux, municipaux et associatifs (conventionnés ou affiliés).</td>
+              <td><strong>Architecture &amp; Niv. 1</strong></td>
+              <td>Club Affilié (associations seules) ; accès direct Niv. 2.</td>
+              <td>Socle + Niv. 1 (assos) + 2 Niv. 2 cumulables.</td>
+              <td><strong>Niveau 1 « Structure Affiliée FFCV » obligatoire</strong> pour tout Niv. 2 + volet <strong>Vie fédérale</strong> (AG + Animateur Fédéral) <em>[Adaptation structures agréées à trancher]</em>.</td>
             </tr>
             <tr>
-              <td><strong>Saisonnalité EFCV</strong></td>
-              <td>Ouverture obligatoire 10/12 mois et 12 chars minimum.</td>
-              <td>Adaptation à la <strong>saisonnalité réelle</strong> du site (estivale ou annuelle) et flotte de 10–12 chars (dérogation mono-encadrant possible).</td>
+              <td><strong>Socle Commun</strong></td>
+              <td>8 critères préalables.</td>
+              <td>8 critères éliminatoires (Art. 3).</td>
+              <td><strong>À retravailler</strong> pour harmonisation avec le Niveau 1 universel.</td>
+            </tr>
+            <tr>
+              <td><strong>EFCV</strong></td>
+              <td>Ouverture 10/12 mois, 12 chars.</td>
+              <td>Saisonnalité réelle, 10–12 chars.</td>
+              <td>Ajout volet <strong>Vie fédérale</strong> : séminaires FFCV / ETR + <strong>x % de FTE CQP</strong> <em>[Seuil x % à trancher]</em>.</td>
+            </tr>
+            <tr>
+              <td><strong>École de Sport</strong></td>
+              <td>≥ 1 séance/semaine (associations).</td>
+              <td>≥ 1 séance/semaine (associations).</td>
+              <td>Public cible élargi aux <strong>structures</strong> + rythme passé à <strong>20 à 25 séances/an</strong> <em>[Intitulé « Club » et ANS à trancher]</em>.</td>
             </tr>
             <tr>
               <td><strong>Mentions complémentaires</strong></td>
-              <td>Para Sport traité comme un label d'activité 5.2.</td>
-              <td><strong>3 Mentions transversales</strong> cumulables (Para Sport, Pratiques Alternatives &amp; Glisses Aérotractées, Pratique Autonome Coachée).</td>
+              <td>Para Sport en 5.2.</td>
+              <td>3 Mentions transversales.</td>
+              <td><strong>4 Mentions</strong> : + bonification <strong>ANS</strong> sur M1 Para Sport et création <strong>M4 Sport-Santé</strong> (vestiaires non mixtes, BE/BPJEPS prévention primaire, NB ordonnance CC/CQP, ANS).</td>
             </tr>
             <tr>
-              <td><strong>Évaluation &amp; progressivité</strong></td>
-              <td>Question ouverte sur le principe de progressivité.</td>
-              <td><strong>Grille d'audit unifiée sur 100 pts</strong> (Ann. 1), critères sécurité 100 % éliminatoires et <strong>Contrat de progrès (6–12 mois)</strong> entre 65 et 74 pts.</td>
-            </tr>
-            <tr>
-              <td><strong>Déconcentration Ligues</strong></td>
-              <td>Avis consultatif simple des Ligues sous 30 jours.</td>
-              <td>Maintien du délai 30 jours + création d'un <strong>régime conventionné</strong> pour les Ligues volontaires (instruction 1re instance &amp; 1/3 du parc visité/an).</td>
-            </tr>
-            <tr>
-              <td><strong>Contreparties &amp; modèle éco</strong></td>
-              <td>Signalétique seule listée ; pack assurance en question.</td>
-              <td><strong>Charte réciproque &amp; Catalogue 5 piliers</strong> (Ann. 3) + <strong>Simulateur tarifaire &amp; ROI</strong> garantissant l'auto-financement.</td>
+              <td><strong>Signalétique &amp; Parc</strong></td>
+              <td>Kits par label ; 65 structures estimées.</td>
+              <td>2 plaques possibles en hybride ; 65 structures.</td>
+              <td><strong>Plaque unique à vignettes</strong> + base réelle <strong>79 structures</strong> (31 Sport, 10 EFCV, 38 Hybrides) <em>[Visuel, supports &amp; tarifs à trancher]</em>.</td>
             </tr>
           </tbody>
         </table>
@@ -1472,13 +1584,13 @@
       <div class="section-head">
         <div>
           <h2>Annexe 2 — Contenu du Bilan d'Activité Annuel Obligatoire</h2>
-          <p>Condition sine qua non du maintien annuel du label (Articles 8 &amp; 9), saisi lors de la campagne d'affiliation.</p>
+          <p>Condition sine qua non du maintien annuel du label (Articles 8 &amp; 9), complété pour le suivi M4 Sport-Santé, le seuil 20–25 séances/an et la vie fédérale.</p>
         </div>
       </div>
       <div class="grid-3">
         <div class="card">
           <h3>1. Identification &amp; Gouvernance</h3>
-          <p>N° affiliation/convention, statut juridique, Ligue/département, sites autorisés, dirigeant, RTQ (licence &amp; diplôme), nb membres du bureau (asso), labels/mentions visés.</p>
+          <p>N° affiliation/convention, statut juridique, Ligue/département, sites autorisés, dirigeant, RTQ (licence &amp; diplôme), nb membres du bureau (asso), Structure Affiliée (Niv. 1) et labels/mentions visés.</p>
         </div>
         <div class="card">
           <h3>2. Fonctionnement réel</h3>
@@ -1486,7 +1598,7 @@
         </div>
         <div class="card">
           <h3>3. Effectifs &amp; Titres fédéraux</h3>
-          <p>Suivi N-1 vs N (+ part jeunes &lt;18 ans) : licenciés annuels, titres temporaires/découverte, scolaires, groupes/CE, Para Sport, Pratique Autonome Coachée.</p>
+          <p>Suivi N-1 vs N (+ part jeunes &lt;18 ans) : licenciés annuels, titres temporaires/découverte, scolaires, groupes/CE, Para Sport, Pratique Autonome Coachée et <strong>pratiquants Sport-Santé (M4)</strong>.</p>
         </div>
         <div class="card">
           <h3>4. Livrets du Pilote</h3>
@@ -1494,11 +1606,11 @@
         </div>
         <div class="card">
           <h3>5. Flotte, Encadrement &amp; Sécurité</h3>
-          <p>Parc chars classiques, adaptés et alternatifs ; effectifs DE, CQP et bénévoles ; checklist sécurité (registre maintenance, EPI, DSI, honorabilité 100 %, affichage, sinistre grave).</p>
+          <p>Parc chars classiques, adaptés et alternatifs ; effectifs DE, CQP, bénévoles et <strong>moniteurs certifiés CC Sport-Santé / CQP (ordonnance)</strong> ; checklist sécurité (maintenance, EPI, DSI, honorabilité 100 %).</p>
         </div>
         <div class="card">
-          <h3>6. Vie sportive &amp; Déclaration</h3>
-          <p>Séances hebdomadaires, étapes compétitives participées/organisées, journées à thème, formation cadres/officiels, implication Ligue/CD + déclaration sur l'honneur signée.</p>
+          <h3>6. Vie sportive &amp; Vie fédérale</h3>
+          <p><strong>Séances encadrées sur l'année (seuil 20–25/an)</strong>, compétitions, journées à thème, participation aux <strong>AG (CD/Ligue/FFCV)</strong>, formations <strong>Animateur Fédéral</strong>, <strong>séminaires/ETR</strong> et <strong>% FTE CQP</strong> + déclaration sur l'honneur.</p>
         </div>
       </div>
     </section>
@@ -1510,7 +1622,7 @@
       <div class="section-head">
         <div>
           <h2>Documents sources du dossier Google Drive</h2>
-          <p>Accès direct aux 6 fichiers officiels stockés dans le répertoire partagé <strong>FFCV LABELLISATION</strong>.</p>
+          <p>Accès direct aux 6 fichiers officiels stockés dans le répertoire partagé <strong>FFCV LABELLISATION</strong> (mis à jour suite à la réunion DTN du 02/12/2026).</p>
         </div>
         <a class="btn btn-primary btn-sm" href="https://drive.google.com/drive/folders/1ZIzFqEbhAg6XNI1sDXKdf1ygTAcxu6Bg" target="_blank" rel="noopener">
           Ouvrir le dossier complet sur Google Drive ↗
@@ -1539,11 +1651,15 @@
               <div class="field">
                 <label for="gh-topic">Thématique</label>
                 <select id="gh-topic">
+                  <option value="Points à trancher">Points à trancher (DTN 02/12)</option>
                   <option value="Règlement">Règlement officiel</option>
                   <option value="Grille d'audit">Grille d'audit (Ann. 1)</option>
                   <option value="Bilan annuel">Bilan annuel (Ann. 2)</option>
                   <option value="Charte & Services">Charte &amp; Services (Ann. 3)</option>
-                  <option value="Tarifs & Budget">Tarifs, Budget &amp; ROI</option>
+                  <option value="Mention M4 Sport-Santé">Mention M4 Sport-Santé</option>
+                  <option value="Signalétique / Plaque à vignettes">Signalétique / Plaque à vignettes</option>
+                  <option value="Tarifs & Budget">Tarifs, Budget (79 struct.) &amp; ROI</option>
+                  <option value="Protocole de remise">Processus opérationnel &amp; Protocole de remise</option>
                   <option value="Gouvernance / Ligues">Gouvernance / Ligues</option>
                 </select>
               </div>
@@ -1618,13 +1734,80 @@
        au fur et à mesure de l'avancement du projet.
        ========================================================================= */
     const PROJECT_DATA = {
+      pointsToDecide: [
+        {
+          id: 1,
+          topic: "Règlement",
+          title: "Refonte du Socle Commun (Article 3)",
+          detail: "Retravailler les 8 critères pour les harmoniser avec le Niveau 1 universel (« Structure Affiliée FFCV ») et éviter les doublons entre Socle, Niv. 1 et Niv. 2.",
+          owner: "Ambre, Matthieu, Christian",
+          status: "À trancher"
+        },
+        {
+          id: 2,
+          topic: "Gouvernance / Ligues",
+          title: "Niveau 1 obligatoire pour les structures agréées / commerciales",
+          detail: "Adapter les critères « participation aux AG (CD/Ligue/FFCV) » (statut / droit de vote) et « formations d'Animateur Fédéral » (diplôme bénévole) aux écoles commerciales et municipales.",
+          owner: "Commission Dév. / DTN",
+          status: "À trancher"
+        },
+        {
+          id: 3,
+          topic: "Grille d'audit",
+          title: "Seuil x % de moniteurs FTE CQP en EFCV",
+          detail: "Fixer le pourcentage cible (x %) de moniteurs Formateur-Tuteur-Évaluateur (FTE) CQP attendu en EFCV et la règle/dérogation pour les petites EFCV mono-encadrant.",
+          owner: "DTN / Commission",
+          status: "À trancher"
+        },
+        {
+          id: 4,
+          topic: "Règlement",
+          title: "Intitulé « École de Sport & Club Compétition » et éligibilité ANS",
+          detail: "Public cible élargi de « association » à « structure » : retirer ou conserver le mot « Club » dans l'intitulé, et rappeler que la bonification ANS ne vise que les associations éligibles.",
+          owner: "Ambre, Matthieu, Christian",
+          status: "À trancher"
+        },
+        {
+          id: 5,
+          topic: "Règlement",
+          title: "Intitulé exact de la Mention M2",
+          detail: "Confirmer l'appellation retenue : « Pratiques Alternatives & Glisses Aérotractées » (règlement) vs « Glisses Alternatives » (CR DTN du 02/12/2026).",
+          owner: "Commission Dév. / DTN",
+          status: "À confirmer"
+        },
+        {
+          id: 6,
+          topic: "Tarifs & Budget",
+          title: "Tarification Niveau 1 + Niveau 2 & taux d'adhésion sur 79 structures",
+          detail: "Cotisation N1 (30 €) incluse dans le N2 ou cumulée ? Quel taux d'adhésion réel et quelle part de N1 seul vs potentiel de 79 structures (31 Sport / 10 EFCV / 38 Hybrides) ?",
+          owner: "Bureau / Commission",
+          status: "À trancher"
+        },
+        {
+          id: 7,
+          topic: "Signalétique / Plaque à vignettes",
+          title: "Supports de visibilité, devis (base 79) & visuel plaque à vignettes",
+          detail: "Lister les supports à remettre (plaque à vignettes, panneau, drapeaux, roll stop, stickers), chiffrer la fabrication sur 79 structures et présenter la maquette visuelle.",
+          owner: "Matthieu",
+          status: "En préparation"
+        },
+        {
+          id: 8,
+          topic: "Protocole de remise",
+          title: "Processus opérationnel dans le temps & Protocole de remise",
+          detail: "Formaliser le processus de mise en œuvre et de suivi (outils, implication CD/Ligues/ETR, organes d'attribution) et le protocole officiel de remise des labels.",
+          owner: "Commission Dév. / DTN",
+          status: "À rédiger"
+        }
+      ],
+
       tracker: [
-        { id: "t1", label: "Architecture 4 composantes & Règlement consolidé (12 articles)", owner: "Commission Dév.", status: "En validation" },
-        { id: "t2", label: "Grille d'audit nationale sur 100 points (Annexe 1)", owner: "Commission / DTN", status: "En validation" },
-        { id: "t3", label: "Bilan d'activité annuel dématérialisé (Annexe 2)", owner: "Services fédéraux", status: "Prêt" },
-        { id: "t4", label: "Charte d'engagements réciproques & Catalogue de services (Annexe 3)", owner: "Commission / Bureau", status: "En discussion" },
-        { id: "t5", label: "Grille tarifaire 2027 & recherche partenaire co-financement (30 %)", owner: "Bureau / Partenariats", status: "À arbitrer" },
-        { id: "t6", label: "Convention-type de déconcentration avec les Ligues volontaires", owner: "DTN / Ligues", status: "À rédiger" }
+        { id: "t1", label: "Mise à jour du site HTML & classement du simulateur d'audit par label", owner: "Matthieu", status: "Prêt" },
+        { id: "t2", label: "Intégration des écarts DTN (Niv. 1 obligatoire, 20–25 séances, M4 Sport-Santé, 79 struct.) + points à trancher", owner: "Matthieu / Commission", status: "En validation" },
+        { id: "t3", label: "Lister supports de visibilité, chiffrer sur 79 structures & produire un visuel de plaque à vignettes", owner: "Matthieu", status: "À rédiger" },
+        { id: "t4", label: "Lister et arbitrer les 8 points à trancher avant présentation Commission Développement", owner: "Ambre, Matthieu, Christian", status: "À arbitrer" },
+        { id: "t5", label: "Formaliser le processus opérationnel de mise en œuvre et suivi pluriannuel (CD/Ligues/ETR)", owner: "Commission / DTN", status: "À rédiger" },
+        { id: "t6", label: "Rédiger le protocole officiel de remise des labels", owner: "Commission / Bureau", status: "À rédiger" }
       ],
 
       driveDocs: [
@@ -1633,49 +1816,49 @@
           name: "Reglement_Officiel_Labellisation_FFCV_2027.docx",
           title: "Règlement Officiel de Labellisation 2027",
           type: "DOCX",
-          role: "Texte cadre (12 articles) : architecture, critères, gouvernance, sanctions et signalétique."
+          role: "Texte cadre (12 articles) MàJ 02/12/2026 : Niv. 1 Structure Affiliée obligatoire, 20–25 séances, M4 Sport-Santé, 8 points à trancher."
         },
         {
           id: "1_YGN_jNes0AKuFFTnkdoNch-YEDecfHO",
           name: "Grille_Audit_Nationale_Labellisation_FFCV_2027.xlsx",
           title: "Annexe 1 — Grille d'Audit Nationale",
           type: "XLSX",
-          role: "Grille unifiée sur 100 pts (Blocs A, B [ELIM], D + Volets C1/C2 + Mentions) avec décision automatique."
+          role: "Grille 100 pts actualisée : critères Vie fédérale N1 & EFCV (FTE CQP), 20–25 séances/an, et onglet Mentions complété avec M4 Sport-Santé."
         },
         {
           id: "1H0xJFRW4z2gdJ1gndgr_Y5A_vSbCmWFZ",
           name: "Bilan_Activite_Annuel_Structure_FFCV_2027.xlsx",
           title: "Annexe 2 — Bilan d'Activité Annuel",
           type: "XLSX",
-          role: "Formulaire obligatoire de maintien annuel (effectifs, Livrets, flotte, sécurité, vie sportive)."
+          role: "Maintien annuel actualisé : seuil 20–25 séances/an, suivi M4 Sport-Santé, AG, Animateur Fédéral, séminaires/ETR et % FTE CQP."
         },
         {
           id: "1wuiy8bCuNI2Ze3uhGETVF8NsMoSnLMgs",
           name: "Annexe_3_Charte_Engagements_Catalogue_Services_FFCV_2027.docx",
           title: "Annexe 3 — Charte & Catalogue de Services",
           type: "DOCX",
-          role: "Engagements réciproques, matrice 5 piliers (Socle 2027 vs Cible 2028–29) et principes financiers."
+          role: "Catalogue 5 piliers (plaque unique à vignettes), bonification ANS (Sport, Para Sport, Sport-Santé) et points financiers à trancher."
         },
         {
           id: "1VyBrstGo8ZwWHJkCqgXpRdmn2MhUPXMJ",
           name: "Simulation_Grille_Tarifaire_Labellisation_FFCV_2027.xlsx",
           title: "Simulateur Tarifaire, Budget FFCV & ROI",
           type: "XLSX",
-          role: "Coûts des kits physiques (3 ans), équilibre budgétaire FFCV (avec/sans partenaire) et ROI structure."
+          role: "Calibré sur la note CQP (79 structures : 31 Sport, 10 EFCV, 38 Hybrides), plaque unique à vignettes et points budgétaires à trancher."
         },
         {
           id: "1m9xVkmnuklMHEe5am_plFz1jFE99QOq4",
-          name: "Labellisation de structures FFCV __RAF_2027__.docx",
-          title: "Document de cadrage initial (__RAF_2027__)",
+          name: "Labellisation de structures FFCV RAF 2026.docx",
+          title: "Document de cadrage initial (RAF 2026)",
           type: "DOCX",
-          role: "Base de travail initiale : enjeux stratégiques, visuels signalétiques et première mouture."
+          role: "Archive de base initiale (mars 2026) : enjeux stratégiques, visuels signalétiques et première mouture."
         }
       ],
 
       services: [
         {
           pilier: "1. Visibilité & Apport de clients",
-          s2026: "Fiche enrichie sur ffcv.org (lien réservation, filtres Mentions) • Diffusion annuelle aux Offices de Tourisme / CDT / CRT • Dossier de presse saisonnier.",
+          s2026: "Fiche enrichie sur ffcv.org (lien réservation, filtres 4 Mentions) • Diffusion annuelle aux Offices de Tourisme / CDT / CRT • Dossier de presse saisonnier.",
           s2028: "Passerelle vitrine connectée aux outils de réservation (sans commission ou frais réduits) • Campagnes digitales co-financées avant vacances.",
           n1: "Standard", efcv: "Prioritaire", sport: "Prioritaire"
         },
@@ -1693,15 +1876,15 @@
         },
         {
           pilier: "4. Signalétique & Outils pédagogiques",
-          s2026: "Pack signalétique physique inclus (cycle 3 ans : plaque 30×30, drapeaux, roll stop, kit balisage) + macarons Mentions • Dotation Livrets du Pilote & affiches.",
+          s2026: "Plaque officielle unique « Structure Affiliée FFCV » à vignettes (Niv. 2 & 4 Mentions) sur cycle de 3 ans + supports complémentaires [Liste drapeaux/panneau/roll stop/balisage & devis sur 79 struct. à trancher] • Dotation Livrets du Pilote.",
           s2028: "Boutique pro co-brandée (nom école + logo EFCV) • Certificats de niveaux numériques et kits visuels réseaux sociaux.",
-          n1: "Plaque 30×30", efcv: "Pack 1,5 m + Balisage", sport: "Pack 1 m + Balisage"
+          n1: "Plaque à vignettes", efcv: "Vignette EFCV + supports [À trancher]", sport: "Vignette Sport + supports [À trancher]"
         },
         {
           pilier: "5. Emploi, Formation & Financements",
-          s2026: "Accès gratuit à la Bourse à l'emploi FFCV (CQP, BPJEPS, stagiaires) • Priorité et tarifs préférentiels formations (CQP, recyclages, CPSF) • Lettre d'appui ANS.",
+          s2026: "Bourse à l'emploi FFCV (CQP, BPJEPS, stagiaires) • Tarifs préférentiels formations (CQP, Animateur Fédéral, recyclages, CPSF) • Bonification / appui ANS (assos éligibles : École de Sport, Para Sport, Sport-Santé).",
           s2028: "Appui administratif financements OPCO / AFDAS (saisonniers, tuteurs) • Rencontre annuelle nationale/régionale des dirigeants.",
-          n1: "Bourse emploi", efcv: "Bourse + CQP / CPSF", sport: "Complet + Appui ANS"
+          n1: "Bourse + AF", efcv: "Bourse + CQP / FTE", sport: "Complet + Appui ANS (assos)"
         }
       ],
 
@@ -1711,12 +1894,12 @@
           max: 25,
           elimBanner: false,
           items: [
-            { code: "A1", label: "Affiliation / Conventionnement & Bilan N-1 saisi (bureau ≥ 3 licenciés pour asso)", req: "[ELIM]", max: 5, proof: "Attestation affiliation/convention, bilan Espace Structure, liste bureau." },
-            { code: "A2", label: "Site de pratique autorisé (arrêté/convention estran) & déclaration APS à jour", req: "[ELIM]", max: 4, proof: "Arrêté municipal / convention plage ; récépissé APS (SDJES)." },
-            { code: "A3", label: "Assurance RC conforme et sinistralité compatible avec une pratique sécurisée", req: "[ELIM]", max: 4, proof: "Attestation RC valide ; relevé sinistralité." },
-            { code: "A4", label: "Qualifications vérifiées, cartes pro valides et contrôle d'honorabilité à jour", req: "[ELIM]", max: 5, proof: "Diplômes, n° cartes EAPS et licences FFCV des encadrants." },
-            { code: "A5", label: "Affichage réglementaire obligatoire (diplômes, RC, secours, plan site, météo/marées)", req: "Obligatoire", max: 4, proof: "Vérification visuelle ou photos horodatées." },
-            { code: "A6", label: "Qualité d'accueil, fléchage, rangement matériel et recueil des avis pratiquants", req: "Qualité", max: 3, proof: "Constat terrain ; fiche retour client." }
+            { code: "A1", label: "Affiliation / Conventionnement, Bilan N-1 & Vie fédérale Niv. 1 (AG CD/Ligue/FFCV + formations Animateur Fédéral) [À TRANCHER pour structures agréées]", req: "[ELIM]", max: 5, labelGroup: "niveau1", proof: "Attestation affiliation/convention, bilan Espace Structure, présence AG & AF." },
+            { code: "A2", label: "Site de pratique autorisé (arrêté/convention estran) & déclaration APS à jour", req: "[ELIM]", max: 4, labelGroup: "socle", proof: "Arrêté municipal / convention plage ; récépissé APS (SDJES)." },
+            { code: "A3", label: "Assurance RC conforme et sinistralité compatible avec une pratique sécurisée", req: "[ELIM]", max: 4, labelGroup: "socle", proof: "Attestation RC valide ; relevé sinistralité." },
+            { code: "A4", label: "Qualifications vérifiées, cartes pro valides et contrôle d'honorabilité à jour", req: "[ELIM]", max: 5, labelGroup: "socle", proof: "Diplômes, n° cartes EAPS et licences FFCV des encadrants." },
+            { code: "A5", label: "Affichage réglementaire obligatoire (diplômes, RC, secours, plan site, météo/marées)", req: "Obligatoire", max: 4, labelGroup: "socle", proof: "Vérification visuelle ou photos horodatées." },
+            { code: "A6", label: "Qualité d'accueil, fléchage, rangement matériel et recueil des avis pratiquants", req: "Qualité", max: 3, labelGroup: "socle", proof: "Constat terrain ; fiche retour client." }
           ]
         },
         B: {
@@ -1724,12 +1907,12 @@
           max: 35,
           elimBanner: true,
           items: [
-            { code: "B1", label: "Responsable Technique Qualifié (RTQ) désigné, licencié, joignable et diplômé", req: "[ELIM]", max: 6, proof: "Fiche désignation RTQ, licence et diplôme (BEES/BPJEPS pour EFCV)." },
-            { code: "B2", label: "Respect des prérogatives et quotas (DE ≤ 12 chars ; CQP ≤ 8 chars, ≥ 8 ans, ≤ 6 Bft)", req: "[ELIM]", max: 6, proof: "Planning, registre séances et observation terrain." },
-            { code: "B3", label: "Organisation spatiale et balisage de l'estran (zone prépa, évolution, sens giratoire)", req: "[ELIM]", max: 6, proof: "Matériel de balisage et contrôle visuel sur l'estran." },
-            { code: "B4", label: "Maintenance et conformité de la flotte (registre préventif/correctif daté et signé)", req: "[ELIM]", max: 6, proof: "Inspection échantillon chars ; registre de maintenance." },
-            { code: "B5", label: "EPI conformes : casques homologués CE et chaussures fermées obligatoires", req: "[ELIM]", max: 5, proof: "Contrôle parc casques (CE, jugulaires, hygiène) et consignes." },
-            { code: "B6", label: "DSI opérationnel sur zone : moyen de transmission continu (VHF/tél) + trousse secours", req: "[ELIM]", max: 6, proof: "Test liaison radio/tél ; vérification contenu & péremption trousse." }
+            { code: "B1", label: "Responsable Technique Qualifié (RTQ) désigné, licencié, joignable et diplômé", req: "[ELIM]", max: 6, labelGroup: "niveau1", proof: "Fiche désignation RTQ, licence et diplôme (BEES/BPJEPS pour EFCV ; AF min. Niv. 1)." },
+            { code: "B2", label: "Respect des prérogatives et quotas (DE ≤ 12 chars ; CQP ≤ 8 chars, ≥ 8 ans, ≤ 6 Bft)", req: "[ELIM]", max: 6, labelGroup: "socle", proof: "Planning, registre séances et observation terrain." },
+            { code: "B3", label: "Organisation spatiale et balisage de l'estran (zone prépa, évolution, sens giratoire)", req: "[ELIM]", max: 6, labelGroup: "socle", proof: "Matériel de balisage et contrôle visuel sur l'estran." },
+            { code: "B4", label: "Maintenance et conformité de la flotte (registre préventif/correctif daté et signé)", req: "[ELIM]", max: 6, labelGroup: "socle", proof: "Inspection échantillon chars ; registre de maintenance." },
+            { code: "B5", label: "EPI conformes : casques homologués CE et chaussures fermées obligatoires", req: "[ELIM]", max: 5, labelGroup: "socle", proof: "Contrôle parc casques (CE, jugulaires, hygiène) et consignes." },
+            { code: "B6", label: "DSI opérationnel sur zone : moyen de transmission continu (VHF/tél) + trousse secours", req: "[ELIM]", max: 6, labelGroup: "socle", proof: "Test liaison radio/tél ; vérification contenu & péremption trousse." }
           ]
         },
         D: {
@@ -1737,9 +1920,9 @@
           max: 15,
           elimBanner: false,
           items: [
-            { code: "D1", label: "Protection du littoral : respect pied de dune / dune embryonnaire et zones interdites", req: "Qualité", max: 5, proof: "Plan de site affiché ; briefing avant-séance." },
-            { code: "D2", label: "Sensibilisation écologique : faune aviaire, laisses de mer, gestion eau de rinçage & tri", req: "Qualité", max: 5, proof: "Supports sensibilisation et pratiques observées." },
-            { code: "D3", label: "Cohabitation : priorité inconditionnelle piétons, flux apaisés et dialogue collectivités", req: "Qualité", max: 5, proof: "Absence de contentieux ; avis Ligue/mairie ; consignes affichées." }
+            { code: "D1", label: "Protection du littoral : respect pied de dune / dune embryonnaire et zones interdites", req: "Qualité", max: 5, labelGroup: "socle", proof: "Plan de site affiché ; briefing avant-séance." },
+            { code: "D2", label: "Sensibilisation écologique : faune aviaire, laisses de mer, gestion eau de rinçage & tri", req: "Qualité", max: 5, labelGroup: "socle", proof: "Supports sensibilisation et pratiques observées." },
+            { code: "D3", label: "Cohabitation : priorité inconditionnelle piétons, flux apaisés et dialogue collectivités", req: "Qualité", max: 5, labelGroup: "socle", proof: "Absence de contentieux ; avis Ligue/mairie ; consignes affichées." }
           ]
         },
         C1: {
@@ -1747,23 +1930,23 @@
           max: 25,
           elimBanner: false,
           items: [
-            { code: "C1.1", label: "Délivrance systématique d'une licence ou titre fédéral d'initiation à tous les pratiquants", req: "[ELIM]", max: 5, proof: "Extraction intranet FFCV comparée au bilan d'activité." },
-            { code: "C1.2", label: "Flotte de 10 à 12 chars minimum (sauf dérogation mono-encadrant) adaptée aux gabarits", req: "Seuil", max: 5, proof: "Inventaire flotte par type/taille." },
-            { code: "C1.3", label: "Lisibilité et structuration de l'offre (stages, découverte, scolaires) adaptée à la saisonnalité", req: "Qualité", max: 5, proof: "Site web, plaquettes, grille tarifaire, fiche FFCV." },
-            { code: "C1.4", label: "Utilisation systématique du Livret du Pilote (niveaux 1 à 4) et progression pédagogique", req: "Qualité", max: 6, proof: "Stock/commandes Livrets ; fiche suivi ou projet pédagogique." },
-            { code: "C1.5", label: "Dynamique pro et réseau (formation continue, accueil stagiaires CQP/BPJEPS, réunions)", req: "Bonus", max: 4, proof: "Attestations formation, conventions stage, présences." }
+            { code: "C1.1", label: "Délivrance systématique d'une licence ou titre fédéral d'initiation à tous les pratiquants", req: "[ELIM]", max: 5, labelGroup: "efcv", proof: "Extraction intranet FFCV comparée au bilan d'activité." },
+            { code: "C1.2", label: "Flotte de 10 à 12 chars minimum (sauf dérogation mono-encadrant) adaptée aux gabarits", req: "Seuil", max: 5, labelGroup: "efcv", proof: "Inventaire flotte par type/taille." },
+            { code: "C1.3", label: "Lisibilité et structuration de l'offre (stages, découverte, scolaires) adaptée à la saisonnalité", req: "Qualité", max: 5, labelGroup: "efcv", proof: "Site web, plaquettes, grille tarifaire, fiche FFCV." },
+            { code: "C1.4", label: "Utilisation systématique du Livret du Pilote (niveaux 1 à 4) et progression pédagogique", req: "Qualité", max: 6, labelGroup: "efcv", proof: "Stock/commandes Livrets ; fiche suivi ou projet pédagogique." },
+            { code: "C1.5", label: "Vie fédérale & dynamique pro : séminaires FFCV / ETR, part de moniteurs FTE CQP [x % À TRANCHER], formation & stagiaires", req: "[À trancher]", max: 4, labelGroup: "efcv", proof: "Émargement séminaires/ETR, liste FTE CQP, conventions de stage." }
           ]
         },
         C2: {
-          title: "Volet C2 — Spécifique École de Sport & Club Compétition",
+          title: "Volet C2 — Spécifique École de Sport & Compétition [Intitulé « Club » à arbitrer]",
           max: 25,
           elimBanner: false,
           items: [
-            { code: "C2.1", label: "Licences pour tous les pratiquants et effectif ≥ 5 licenciés pratiquants réguliers", req: "[ELIM]", max: 5, proof: "Extraction intranet FFCV (N-1 et saison en cours)." },
-            { code: "C2.2", label: "≥ 1 séance hebdomadaire encadrée et ≥ 5 chars opérationnels", req: "Seuil", max: 6, proof: "Calendrier des séances ; inventaire du parc club." },
-            { code: "C2.3", label: "Progression sportive structurée (Livret du Pilote, supports jeunes/adultes NSJ, Promo...)", req: "Qualité", max: 4, proof: "Carnet d'entraînement, validation niveaux." },
-            { code: "C2.4", label: "Participation effective à au moins 1 étape compétitive territoriale (CD/Ligue) ou nationale", req: "Seuil", max: 5, proof: "Feuilles de résultats / classements officiels FFCV." },
-            { code: "C2.5", label: "Vie fédérale : ≥ 2 actions/saison (organisation compétition, portes ouvertes, Ligue/CD, formations)", req: "Qualité", max: 5, proof: "CR, affiches/photos, liste officiels/cadres formés." }
+            { code: "C2.1", label: "Licences pour tous les pratiquants et effectif ≥ 5 licenciés pratiquants réguliers", req: "[ELIM]", max: 5, labelGroup: "sport", proof: "Extraction intranet FFCV (N-1 et saison en cours)." },
+            { code: "C2.2", label: "Au moins 20 à 25 séances encadrées par an (entraînement/perfectionnement/loisir structuré) et ≥ 5 chars", req: "Seuil", max: 6, labelGroup: "sport", proof: "Calendrier annuel des séances ; inventaire du parc." },
+            { code: "C2.3", label: "Progression sportive structurée (Livret du Pilote, supports jeunes/adultes NSJ, Promo...)", req: "Qualité", max: 4, labelGroup: "sport", proof: "Carnet d'entraînement, validation niveaux." },
+            { code: "C2.4", label: "Participation effective à au moins 1 étape compétitive territoriale (CD/Ligue) ou nationale", req: "Seuil", max: 5, labelGroup: "sport", proof: "Feuilles de résultats / classements officiels FFCV." },
+            { code: "C2.5", label: "Vie fédérale : ≥ 2 actions/saison (organisation compétition, portes ouvertes, Ligue/CD, formations)", req: "Qualité", max: 5, labelGroup: "sport", proof: "CR, affiches/photos, liste officiels/cadres formés." }
           ]
         }
       },
@@ -1771,7 +1954,7 @@
       mentionsAudit: [
         {
           code: "M1",
-          title: "Para Sport / Handi-Char",
+          title: "Para Sport / Handi-Char (+ bonification ANS)",
           items: [
             "M1.1 Accessibilité locaux (sanitaires, vestiaires, accueil) & cheminements",
             "M1.2 Matériel adapté conforme (autonomie ou biplace Handiloisir)",
@@ -1781,7 +1964,7 @@
         },
         {
           code: "M2",
-          title: "Pratiques Alternatives & Glisses Aérotractées",
+          title: "Pratiques Alternatives & Glisses Aérotractées [À confirmer]",
           items: [
             "M2.1 Supports identifiés (Classe 8, Mountainboard, Speed Sail, Wing) & matériel entretenu",
             "M2.2 Compétences et prérogatives spécifiques de l'encadrement (ailes de traction)",
@@ -1796,21 +1979,33 @@
             "M3.2 Coaching actif sur zone (briefing, réglages, conseils techniques, débriefing)",
             "M3.3 Inclusion complète des pilotes autonomes dans le périmètre balisé et le DSI"
           ]
+        },
+        {
+          code: "M4",
+          title: "Sport-Santé / Capital Santé (+ ANS • NB : ordonnance = CC/CQP)",
+          items: [
+            "M4.1 Locaux accessibles : sanitaires et vestiaires non mixtes",
+            "M4.2 Accès facilité jusqu'à la zone de roulage",
+            "M4.3 Matériel réglable et sécurisé (biplace, tailles de voiles adaptées)",
+            "M4.4 Prise en compte santé physique/mentale, bien-être et plaisir de pratiquer",
+            "M4.5 Sensibilisation prévention des risques (fatigue, soleil, hydratation, météo)",
+            "M4.6 Encadrement BE/BPJEPS (L.212-1) prévention primaire [ordonnance = CC/CQP]"
+          ]
         }
       ],
 
       reglementArticles: [
         { num: "Article 1", title: "Objet", body: "Définit l'architecture, les conditions d'attribution, de maintien, de contrôle et de retrait des labels et mentions FFCV. Quatre finalités : structurer clubs affiliés et structures associées ; garantir qualité, accueil et sécurité ; rendre l'offre lisible (grand public, scolaires, institutionnels) ; accompagner le développement territorial." },
-        { num: "Article 2", title: "Architecture et principes généraux", body: "Architecture en 4 composantes : (1) Socle Commun obligatoire ; (2) Niveau 1 « Club Affilié FFCV » ; (3) Labels Métiers de Niveau 2 non hiérarchisés et cumulables (EFCV et École de Sport & Club Compétition) ; (4) Mentions Complémentaires transversales. Durée déterminée, caractère non automatique, responsabilité continue de la structure." },
-        { num: "Article 3", title: "Conditions préalables (Socle Commun)", body: "8 conditions cumulatives obligatoires : statut administratif régulier (bureau ≥ 3 licenciés pour asso), délivrance systématique de licences/titres fédéraux, site autorisé, respect Code du sport & Rec. n°1 et n°2 (DSI, balisage, affichage), flotte entretenue & EPI conformes, encadrement qualifié/honorable, assurance RC & sinistralité compatible, engagement environnemental. Tout manquement rend la demande irrecevable." },
-        { num: "Article 4", title: "Niveau 1 : Label « Club Affilié FFCV »", body: "Reconnaissance fondamentale de toute association affiliée respectant le Socle Commun, désignant un Responsable Technique licencié et disposant d'au moins un Animateur Fédéral (ou qualification supérieure) en cadre bénévole." },
-        { num: "Article 5", title: "Niveau 2 : Labels Métiers « Activités »", body: "5.1 EFCV (commerciales, municipales ou associatives) : offre structurée adaptée à la saisonnalité, 10–12 chars (dérogation mono-encadrant), RTQ diplômé d'État niv. 4 (BEES/BPJEPS), encadrement rémunéré conforme L. 212-1 (ou CQP Initiateur sous quotas/≤6 Bft), Livret du Pilote, Rec. n°1 & n°2. 5.2 École de Sport & Club Compétition (associations affiliées) : ≥ 1 séance hebdo, ≥ 5 chars, ≥ 5 licenciés réguliers, encadrement bénévole ou DE, ≥ 1 étape compétitive territoriale/nationale, ≥ 2 actions de vie fédérale/saison." },
-        { num: "Article 6", title: "Mentions Complémentaires transversales", body: "Adossées à un label Niv. 1 ou 2 : 6.1 Para Sport / Handi-Char (accessibilité, matériel adapté, démarche inclusive, encadrant DE ou formé CPSF) ; 6.2 Pratiques Alternatives & Glisses Aérotractées (Classe 8, Mountainboard, Speed Sail, Wing : supports identifiés, compétences spécifiques, zonage/EPI renforcés) ; 6.3 Pratique Autonome Coachée (contrôle Niveau 4 / Brevet de Pilote, coaching actif sur zone, intégration complète au DSI)." },
-        { num: "Article 7", title: "Référentiel d'évaluation et grille d'audit", body: "Grille unifiée sur 100 pts (Annexe 1) : Bloc A Administratif/Accueil (25 pts), Bloc B Sécurité/DSI (35 pts, 100 % éliminatoire), Bloc C Pédagogie/Sport C1 ou C2 (25 pts), Bloc D Environnement/Estran (15 pts). Seuils : ≥ 75 pts + 100 % ELIM = Favorable (3 ans) ; 65–74 pts + 100 % ELIM = Contrat de progrès (6–12 mois) ; < 65 pts ou ELIM KO = Défavorable motivé." },
-        { num: "Article 8", title: "Procédure d'instruction, gouvernance et contrôle", body: "8.1 Campagne annuelle alignée sur l'affiliation (dossier dématérialisé + Bilan Ann. 2). 8.2 Avis Ligue régionale sous 30 jours (réputé favorable au-delà) ; possibilité de régime conventionné (Commission Régionale + visites de 1/3 du parc/an). 8.3 Commission Nationale de Labellisation statue en dernier ressort. 8.4 Contrôles possibles sur toute la durée ; obligation de signaler tout changement substantiel." },
-        { num: "Article 9", title: "Durée de validité et maintien annuel", body: "Validité de 3 ans. Maintien annuel strictement conditionné à : (1) renouvellement affiliation/convention, (2) saisie obligatoire du Bilan d'activité annuel, (3) respect continu sécurité et encadrement. Renouvellement complet au bout de 3 ans." },
+        { num: "Article 2", title: "Architecture et principes généraux", body: "Architecture en Socle Commun + 2 niveaux progressifs (le Niveau 1 étant un prérequis obligatoire pour accéder au Niveau 2) + 4 Mentions Complémentaires transversales : (1) Socle Commun [À retravailler] ; (2) Niveau 1 « Structure Affiliée FFCV » ; (3) Labels Métiers de Niveau 2 non hiérarchisés et cumulables (EFCV et École de Sport & Club Compétition [Intitulé « Club » à trancher]) ; (4) 4 Mentions Complémentaires (Para Sport, Pratiques Alternatives, Pratique Autonome Coachée, Sport-Santé)." },
+        { num: "Article 3", title: "Conditions préalables (Socle Commun) [À RETRAVAILLER]", body: "8 conditions cumulatives obligatoires : statut administratif régulier, délivrance systématique de licences/titres fédéraux, site autorisé, respect Code du sport & Rec. n°1 et n°2 (DSI, balisage, affichage), flotte entretenue & EPI conformes, encadrement qualifié/honorable, assurance RC & sinistralité compatible, engagement environnemental. [À TRANCHER DTN 02/12/2026 : critères à retravailler pour harmonisation avec le Niveau 1 universel et suppression des doublons]." },
+        { num: "Article 4", title: "Niveau 1 : Label « Structure Affiliée FFCV » (Prérequis obligatoire)", body: "Reconnaissance fondamentale de toute structure affiliée ou agréée (79 structures éligibles : 59 clubs + 20 agréées), désormais obligatoire pour obtenir un label de Niveau 2. Critères : Socle commun, Responsable Technique licencié, ≥ 1 Animateur Fédéral (ou sup.), et nouveau volet Vie fédérale (participation aux AG du CD, de la Ligue et de la FFCV + formations Animateur Fédéral). [VIGILANCE / À TRANCHER : adaptation des critères AG et Animateur Fédéral aux structures commerciales/agréées, et inclusion ou cumul tarifaire des 30 €]." },
+        { num: "Article 5", title: "Niveau 2 : Labels Métiers « Activités »", body: "Sous réserve de détenir le Niveau 1. 5.1 EFCV (commerciales, municipales ou associatives) : saisonnalité réelle, 10–12 chars (dérogation mono-encadrant), RTQ DE niv. 4, encadrement L. 212-1 / CQP, Livret du Pilote, et nouveau volet Vie fédérale (séminaires FFCV, ETR + [x % À TRANCHER] de moniteurs FTE CQP). 5.2 École de Sport & Club Compétition : public cible élargi aux structures affiliées ou agréées [Intitulé « Club » et ANS associations à trancher], ≥ 20 à 25 séances encadrées/an (au lieu de 1/sem.), ≥ 5 chars, ≥ 5 licenciés réguliers, ≥ 1 étape compétitive, ≥ 2 actions vie fédérale." },
+        { num: "Article 6", title: "4 Mentions Complémentaires transversales", body: "Adossées à un label Niv. 1 ou 2 : 6.1 Para Sport / Handi-Char (+ bonification ANS pour assos éligibles) ; 6.2 Pratiques Alternatives & Glisses Aérotractées [À confirmer vs « Glisses Alternatives »] ; 6.3 Pratique Autonome Coachée (Niveau 4, coaching zone, DSI) ; 6.4 Sport-Santé / Préservation du capital santé (publics éloignés/sédentaires/seniors : sanitaires & vestiaires non mixtes, accès facilité, matériel réglable biplace/voiles, bien-être, prévention des risques, éducateurs BE/BPJEPS L. 212-1 en prévention primaire, bonification ANS + NB : sport sur ordonnance réservé aux titulaires d'une certification CC Sport-Santé / CQP)." },
+        { num: "Article 7", title: "Référentiel d'évaluation et grille d'audit", body: "Grille unifiée sur 100 pts (Annexe 1) — affichable par label dans le portail web à la demande du DTN : Bloc A Admin/Accueil (25 pts), Bloc B Sécurité/DSI (35 pts, 100 % éliminatoire), Bloc C Pédagogie/Sport C1 ou C2 (25 pts), Bloc D Environnement/Estran (15 pts). Seuils : ≥ 75 pts + 100 % ELIM = Favorable (3 ans) ; 65–74 pts + 100 % ELIM = Contrat de progrès (6–12 mois) ; < 65 pts ou ELIM KO = Défavorable motivé." },
+        { num: "Article 8", title: "Procédure d'instruction, gouvernance et contrôle [CHANTIERS À COMPLÉTER]", body: "8.1 Campagne annuelle alignée sur l'affiliation (dossier dématérialisé + Bilan Ann. 2). 8.2 Avis Ligue sous 30 jours (réputé favorable au-delà) ; régime conventionné possible. 8.3 Commission Nationale statue en dernier ressort. 8.4 Contrôles possibles. [À INTÉGRER : formaliser le processus opérationnel de suivi dans le temps (outils, rôle CD/Ligues/ETR, organes) et le protocole de remise des labels]." },
+        { num: "Article 9", title: "Durée de validité et maintien annuel", body: "Validité de 3 ans. Maintien annuel strictement conditionné à : (1) renouvellement affiliation/convention, (2) saisie obligatoire du Bilan d'activité annuel, (3) respect continu sécurité, vie fédérale et encadrement. Renouvellement complet au bout de 3 ans." },
         { num: "Article 10", title: "Contrat de progrès, sanctions et recours", body: "10.1 Contrat de progrès (6–12 mois) si Bloc B 100 % conforme mais écart matériel/accueil/volume. 10.2 Mise en demeure puis suspension/retrait contradictoire (immédiat si urgence sécurité ou perte d'affiliation) avec retrait immédiat de la signalétique. 10.3 Recours motivé sous 1 mois auprès du Bureau Exécutif / Comité Directeur (décision définitive)." },
-        { num: "Article 11", title: "Valorisation, signalétique et droits d'usage", body: "Droit d'usage officiel de la charte graphique pendant 3 ans + kits physiques (plaque 30×30, drapeaux 1×1 m ou 1,5×1,5 m, roll stop, kit balisage, macarons Mentions) + valorisation institutionnelle (ffcv.org, Offices de Tourisme, appui AOT, bonification ANS, tarifs négociés)." },
+        { num: "Article 11", title: "Valorisation, signalétique et droits d'usage", body: "Plaque officielle unique « Structure Affiliée FFCV » à emplacements de vignettes (remplis ou non selon labels Niv. 2 et 4 Mentions obtenus) + supports complémentaires [Liste exacte drapeaux/panneau/roll stop/balisage, maquette visuelle et devis sur 79 structures à trancher]. Bonification ANS (École de Sport, Para Sport, Sport-Santé) pour les structures associatives éligibles." },
         { num: "Article 12", title: "Dispositions finales", body: "Entrée en vigueur à l'adoption par le Comité Directeur. Situations particulières appréciées par le Comité Directeur sur avis de la Commission Nationale. Évolution possible du règlement et de ses annexes." }
       ]
     };
@@ -1829,8 +2024,47 @@
     });
 
     /* =========================================================================
-       OVERVIEW TRACKER (LOCALSTORAGE PERSISTENCE)
+       OVERVIEW: POINTS TO DECIDE (TBD) & TRACKER
        ========================================================================= */
+    function renderTBD() {
+      const tbody = document.getElementById("overview-tbd-tbody");
+      if (!tbody) return;
+      tbody.innerHTML = PROJECT_DATA.pointsToDecide.map(p => {
+        const cls = p.status === "En préparation" ? "badge-navy" : p.status === "À rédiger" ? "badge-slate" : p.status === "À confirmer" ? "badge-amber" : "badge-coral";
+        return `
+          <tr>
+            <td><strong>#${p.id}</strong></td>
+            <td><strong>${p.title}</strong></td>
+            <td>${p.detail}</td>
+            <td>${p.owner}</td>
+            <td><span class="badge ${cls}">${p.status}</span></td>
+            <td><button type="button" class="btn btn-sm" onclick="openIssueForPoint(${p.id})">Arbitrer ↗</button></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function openIssueForPoint(pointId) {
+      const pt = PROJECT_DATA.pointsToDecide.find(p => p.id === pointId);
+      if (!pt) return;
+      const title = `[Point #${pt.id} - ${pt.topic}] ${pt.title}`;
+      const body = [
+        `**Point à trancher #${pt.id}** (Pilote(s) : ${pt.owner})`,
+        `**Thématique :** ${pt.topic}`,
+        "",
+        `**Vigilance / Question identifiée :**`,
+        pt.detail,
+        "",
+        `**Décision / Proposition Commission Développement & DTN :**`,
+        "_À compléter..._",
+        "",
+        "---",
+        "_Soumis depuis le Portail Labellisation FFCV 2027_"
+      ].join("\n");
+      const url = `https://github.com/${GH_REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}&labels=${encodeURIComponent("arbitrage")}`;
+      window.open(url, "_blank", "noopener");
+    }
+
     const STATUS_CYCLE = ["À rédiger", "À arbitrer", "En discussion", "En validation", "Prêt", "Validé"];
     const STATUS_CLASS = {
       "À rédiger": "badge-slate",
@@ -1843,7 +2077,7 @@
 
     function getTrackerState() {
       try {
-        const saved = JSON.parse(localStorage.getItem("ffcv_tracker_2027") || "{}");
+        const saved = JSON.parse(localStorage.getItem("ffcv_tracker_2027_dtn") || "{}");
         return PROJECT_DATA.tracker.map(t => ({ ...t, status: saved[t.id] || t.status }));
       } catch {
         return PROJECT_DATA.tracker;
@@ -1867,17 +2101,18 @@
     }
 
     function cycleTracker(id) {
-      const saved = JSON.parse(localStorage.getItem("ffcv_tracker_2027") || "{}");
+      const saved = JSON.parse(localStorage.getItem("ffcv_tracker_2027_dtn") || "{}");
       const current = getTrackerState().find(t => t.id === id).status;
       const next = STATUS_CYCLE[(STATUS_CYCLE.indexOf(current) + 1) % STATUS_CYCLE.length];
       saved[id] = next;
-      localStorage.setItem("ffcv_tracker_2027", JSON.stringify(saved));
+      localStorage.setItem("ffcv_tracker_2027_dtn", JSON.stringify(saved));
       renderTracker();
     }
 
     /* =========================================================================
-       AUDIT SIMULATOR (ANNEXE 1)
+       AUDIT SIMULATOR (ANNEXE 1) — PAR LABEL (DTN) OU PAR BLOC
        ========================================================================= */
+    let auditView = "byLabel";
     let auditProfile = "efcv";
     const auditState = {};
     const mentionsState = {};
@@ -1913,18 +2148,22 @@
       return 0;
     }
 
-    function computeBlock(key) {
-      const b = PROJECT_DATA.auditBlocks[key];
-      let pts = 0, blockers = 0, pending = 0;
-      b.items.forEach(it => {
+    function computeItemsStats(items) {
+      let pts = 0, max = 0, blockers = 0, pending = 0;
+      items.forEach(it => {
         const st = auditState[it.code] || "";
         pts += scoreItem(it, st);
+        max += it.max;
         if (it.req === "[ELIM]") {
           if (!st) pending++;
           else if (st !== "Conforme") blockers++;
         }
       });
-      return { pts: Math.round(pts * 10) / 10, max: b.max, blockers, pending };
+      return { pts: Math.round(pts * 10) / 10, max, blockers, pending };
+    }
+
+    function computeBlock(key) {
+      return computeItemsStats(PROJECT_DATA.auditBlocks[key].items);
     }
 
     function decisionLabel(score, blockers, pending) {
@@ -1933,6 +2172,58 @@
       if (score >= 75) return { text: "FAVORABLE (3 ans)", cls: "badge-green" };
       if (score >= 65) return { text: "CONTRAT DE PROGRÈS (6–12 mois)", cls: "badge-amber" };
       return { text: "DÉFAVORABLE (< 65 pts)", cls: "badge-coral" };
+    }
+
+    function renderAuditSectionTable(title, items, elimBanner = false) {
+      const res = computeItemsStats(items);
+      return `
+        <div class="table-wrap" style="margin-bottom:16px;">
+          <div class="block-banner ${elimBanner ? 'elim' : ''}">
+            <span>${title}</span>
+            <span style="font-variant-numeric:tabular-nums;">${res.pts} / ${res.max} pts</span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:68px;">Code</th>
+                <th>Critère évalué &amp; preuves attendues</th>
+                <th style="width:105px;">Exigence</th>
+                <th class="num" style="width:68px;">Max</th>
+                <th style="width:150px;">Statut</th>
+                <th class="num" style="width:72px;">Pts</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${items.map(it => {
+                const st = auditState[it.code] || "";
+                const pts = scoreItem(it, st);
+                const cls = st === "Conforme" ? "st-conforme" : st === "Partiel" ? "st-partiel" : st === "Non conforme" ? "st-non" : "";
+                const reqCls = it.req === '[ELIM]' ? 'badge-coral' : it.req === '[À trancher]' ? 'badge-amber' : 'badge-slate';
+                return `
+                  <tr>
+                    <td><strong>${it.code}</strong></td>
+                    <td>
+                      <div style="font-weight:600; color:var(--ink-900);">${it.label}</div>
+                      <div style="font-size:12px; color:var(--ink-500); margin-top:2px;">Preuve : ${it.proof}</div>
+                    </td>
+                    <td><span class="badge ${reqCls}">${it.req}</span></td>
+                    <td class="num">${it.max}</td>
+                    <td>
+                      <select class="audit-select ${cls}" onchange="updateAudit('${it.code}', this.value)">
+                        <option value="" ${st === "" ? "selected" : ""}>À vérifier</option>
+                        <option value="Conforme" ${st === "Conforme" ? "selected" : ""}>Conforme</option>
+                        <option value="Partiel" ${st === "Partiel" ? "selected" : ""}>Partiel</option>
+                        <option value="Non conforme" ${st === "Non conforme" ? "selected" : ""}>Non conforme</option>
+                      </select>
+                    </td>
+                    <td class="num"><strong>${pts}</strong></td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
     }
 
     function renderAudit() {
@@ -1950,11 +2241,21 @@
       const kpiEl = document.getElementById("audit-kpis");
       let cards = `
         <div class="kpi-card">
-          <div class="kpi-label">Tronc commun (A + B + D)</div>
+          <div class="kpi-label">Socle + Niveau 1 (Tronc A+B+D)</div>
           <div class="kpi-value">${troncPts} / 75</div>
           <div class="kpi-note">Bloc B Sécurité : ${B.pts}/35 (${B.blockers > 0 ? B.blockers + ' bloquant(s)' : 'OK'})</div>
         </div>
       `;
+      if (auditProfile === "n1") {
+        const n1Status = troncPend > 0 ? { text: "EN COURS", cls: "badge-slate" } : troncBlock > 0 ? { text: "IRRECEVABLE ([ELIM])", cls: "badge-coral" } : { text: "ÉLIGIBLE NIVEAU 1", cls: "badge-green" };
+        cards += `
+          <div class="kpi-card">
+            <div class="kpi-label">Statut Structure Affiliée (Niv. 1)</div>
+            <div class="kpi-value">${troncPts} / 75</div>
+            <div style="margin-top:6px;"><span class="badge ${n1Status.cls}">${n1Status.text}</span></div>
+          </div>
+        `;
+      }
       if (auditProfile === "efcv" || auditProfile === "hybride") {
         cards += `
           <div class="kpi-card">
@@ -1973,84 +2274,72 @@
           </div>
         `;
       }
-      if (auditProfile !== "hybride") {
+      if (auditProfile === "efcv" || auditProfile === "sport") {
         const activeBlock = auditProfile === "efcv" ? C1 : C2;
         cards += `
           <div class="kpi-card">
-            <div class="kpi-label">Volet spécifique (${auditProfile === "efcv" ? "C1" : "C2"})</div>
+            <div class="kpi-label">Critères Niv. 2 (${auditProfile === "efcv" ? "EFCV" : "École de Sport"})</div>
             <div class="kpi-value">${activeBlock.pts} / 25</div>
             <div class="kpi-note">Seuil global requis : ≥ 75 / 100</div>
           </div>
         `;
       }
+      const totalBlockers = troncBlock + (auditProfile === "efcv" || auditProfile === "hybride" ? C1.blockers : 0) + (auditProfile === "sport" || auditProfile === "hybride" ? C2.blockers : 0);
       cards += `
         <div class="kpi-card">
           <div class="kpi-label">Critères [ELIM] bloquants</div>
-          <div class="kpi-value" style="color:${(troncBlock + (auditProfile !== 'sport' ? C1.blockers : 0) + (auditProfile !== 'efcv' ? C2.blockers : 0)) > 0 ? 'var(--coral-700)' : 'var(--green-700)'}">
-            ${troncBlock + (auditProfile !== 'sport' ? C1.blockers : 0) + (auditProfile !== 'efcv' ? C2.blockers : 0)}
-          </div>
+          <div class="kpi-value" style="color:${totalBlockers > 0 ? 'var(--coral-700)' : 'var(--green-700)'}">${totalBlockers}</div>
           <div class="kpi-note">0 bloquant exigé pour avis favorable</div>
         </div>
       `;
       kpiEl.innerHTML = cards;
 
-      const blocksToShow = ["A", "B", "D"];
-      if (auditProfile === "efcv" || auditProfile === "hybride") blocksToShow.push("C1");
-      if (auditProfile === "sport" || auditProfile === "hybride") blocksToShow.push("C2");
+      const container = document.getElementById("audit-tables-container");
+      if (auditView === "byLabel") {
+        const allTronc = [
+          ...PROJECT_DATA.auditBlocks.A.items,
+          ...PROJECT_DATA.auditBlocks.B.items,
+          ...PROJECT_DATA.auditBlocks.D.items
+        ];
+        const socleItems = allTronc.filter(it => it.labelGroup === "socle");
+        const n1Items = allTronc.filter(it => it.labelGroup === "niveau1");
 
-      document.getElementById("audit-tables-container").innerHTML = blocksToShow.map(k => {
-        const b = PROJECT_DATA.auditBlocks[k];
-        const res = computeBlock(k);
-        return `
-          <div class="table-wrap" style="margin-bottom:16px;">
-            <div class="block-banner ${b.elimBanner ? 'elim' : ''}">
-              <span>${b.title}</span>
-              <span style="font-variant-numeric:tabular-nums;">${res.pts} / ${res.max} pts</span>
-            </div>
-            <table>
-              <thead>
-                <tr>
-                  <th style="width:68px;">Code</th>
-                  <th>Critère évalué &amp; preuves attendues</th>
-                  <th style="width:95px;">Exigence</th>
-                  <th class="num" style="width:68px;">Max</th>
-                  <th style="width:150px;">Statut</th>
-                  <th class="num" style="width:72px;">Pts</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${b.items.map(it => {
-                  const st = auditState[it.code] || "";
-                  const pts = scoreItem(it, st);
-                  const cls = st === "Conforme" ? "st-conforme" : st === "Partiel" ? "st-partiel" : st === "Non conforme" ? "st-non" : "";
-                  return `
-                    <tr>
-                      <td><strong>${it.code}</strong></td>
-                      <td>
-                        <div style="font-weight:600; color:var(--ink-900);">${it.label}</div>
-                        <div style="font-size:12px; color:var(--ink-500); margin-top:2px;">Preuve : ${it.proof}</div>
-                      </td>
-                      <td><span class="badge ${it.req === '[ELIM]' ? 'badge-coral' : 'badge-slate'}">${it.req}</span></td>
-                      <td class="num">${it.max}</td>
-                      <td>
-                        <select class="audit-select ${cls}" onchange="updateAudit('${it.code}', this.value)">
-                          <option value="" ${st === "" ? "selected" : ""}>À vérifier</option>
-                          <option value="Conforme" ${st === "Conforme" ? "selected" : ""}>Conforme</option>
-                          <option value="Partiel" ${st === "Partiel" ? "selected" : ""}>Partiel</option>
-                          <option value="Non conforme" ${st === "Non conforme" ? "selected" : ""}>Non conforme</option>
-                        </select>
-                      </td>
-                      <td class="num"><strong>${pts}</strong></td>
-                    </tr>
-                  `;
-                }).join("")}
-              </tbody>
-            </table>
-          </div>
-        `;
-      }).join("");
+        let html = renderAuditSectionTable(
+          "1. Socle Commun Obligatoire — Sécurité, Légal & Environnement [Critères à retravailler — CR DTN 02/12/2026]",
+          socleItems,
+          false
+        );
+        html += renderAuditSectionTable(
+          "2. Niveau 1 — Label « Structure Affiliée FFCV » (Prérequis obligatoire pour Niv. 2) [Adaptation AG / Animateur Fédéral aux structures agréées à trancher]",
+          n1Items,
+          false
+        );
+        if (auditProfile === "efcv" || auditProfile === "hybride") {
+          html += renderAuditSectionTable(
+            "3. Niveau 2 — Label « École Française de Char à Voile » (EFCV) [Seuil x % FTE CQP à trancher]",
+            PROJECT_DATA.auditBlocks.C1.items,
+            false
+          );
+        }
+        if (auditProfile === "sport" || auditProfile === "hybride") {
+          html += renderAuditSectionTable(
+            "4. Niveau 2 — Label « École de Sport & Club Compétition » (20–25 séances/an, public structure) [Intitulé « Club » à arbitrer]",
+            PROJECT_DATA.auditBlocks.C2.items,
+            false
+          );
+        }
+        container.innerHTML = html;
+      } else {
+        const blocksToShow = ["A", "B", "D"];
+        if (auditProfile === "efcv" || auditProfile === "hybride") blocksToShow.push("C1");
+        if (auditProfile === "sport" || auditProfile === "hybride") blocksToShow.push("C2");
+        container.innerHTML = blocksToShow.map(k => {
+          const b = PROJECT_DATA.auditBlocks[k];
+          return renderAuditSectionTable(b.title, b.items, b.elimBanner);
+        }).join("");
+      }
 
-      // Mentions
+      // Mentions (4 mentions incl. M4 Sport-Santé)
       document.getElementById("audit-mentions-container").innerHTML = PROJECT_DATA.mentionsAudit.map(m => {
         const vals = m.items.map((_, idx) => mentionsState[`${m.code}.${idx + 1}`]);
         let badge = `<span class="badge badge-slate">NON DEMANDÉE</span>`;
@@ -2092,6 +2381,15 @@
       mentionsState[key] = val;
       renderAudit();
     }
+
+    document.querySelectorAll("#audit-view-pills .pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#audit-view-pills .pill-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        auditView = btn.dataset.view;
+        renderAudit();
+      });
+    });
 
     document.querySelectorAll("#audit-profile-pills .pill-btn").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -2141,7 +2439,7 @@
       n1: 35 * 1 + 25 * 0.6,                                 // 50 €
       sport: 35 * 1 + 25 * 3 + 85 + 90 + 15 + 25,            // 325 €
       efcv: 35 * 1 + 40 * 3 + 85 + 90 + 15 + 25,             // 370 €
-      hybride: 35 * 2 + 40 * 3 + 85 + 90 + 15 + 25           // 405 €
+      hybride: 35 * 1 + 40 * 3 + 85 + 90 + 15 + 25           // 370 € (plaque unique à vignettes)
     };
     const FIXED_OPS_ANNUAL = 2500 + 3000 + 2000; // 7 500 €
 
@@ -2149,11 +2447,18 @@
       return new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
     }
 
-    function resetFinanceParams() {
-      document.getElementById("in-n1").value = 20;
-      document.getElementById("in-n2s").value = 15;
-      document.getElementById("in-n2e").value = 15;
-      document.getElementById("in-nh").value = 15;
+    function resetFinanceParams(preset = "cqp79") {
+      if (preset === "legacy65") {
+        document.getElementById("in-n1").value = 20;
+        document.getElementById("in-n2s").value = 15;
+        document.getElementById("in-n2e").value = 15;
+        document.getElementById("in-nh").value = 15;
+      } else {
+        document.getElementById("in-n1").value = 0;
+        document.getElementById("in-n2s").value = 31;
+        document.getElementById("in-n2e").value = 10;
+        document.getElementById("in-nh").value = 38;
+      }
       document.getElementById("in-cofin").value = 30;
       document.getElementById("in-disc").value = 50;
       document.getElementById("in-fee1").value = 30;
@@ -2183,10 +2488,10 @@
       document.getElementById("th-cofin").textContent = Math.round(cofin * 100);
 
       const rows = [
-        { name: "Niveau 1 — Club Affilié FFCV", n: n1, fee: fee1, kit3: KIT_BRUT_3Y.n1 },
+        { name: "Niveau 1 — Structure Affiliée FFCV (seule)", n: n1, fee: fee1, kit3: KIT_BRUT_3Y.n1 },
         { name: "Niveau 2 — École de Sport & Compétition", n: n2s, fee: fee2s, kit3: KIT_BRUT_3Y.sport },
         { name: "Niveau 2 — EFCV", n: n2e, fee: fee2e, kit3: KIT_BRUT_3Y.efcv },
-        { name: "Club Hybride — Cumul EFCV + École de Sport", n: nh, fee: feeH, kit3: KIT_BRUT_3Y.hybride }
+        { name: "Structure / Club Hybride — Cumul EFCV + École de Sport", n: nh, fee: feeH, kit3: KIT_BRUT_3Y.hybride }
       ];
 
       let totN = 0, totRev = 0, totKitBrut = 0, totKitNet = 0;
@@ -2301,7 +2606,7 @@
           <td class="num">+${fmtEur(kitY.hyb)}</td>
           <td class="num">+${fmtEur(kitY.sport)}</td>
           <td class="num">+${fmtEur(kitY.n1)}</td>
-          <td>Économie directe plaque, drapeaux, roll stop, balisage</td>
+          <td>Économie directe plaque à vignettes &amp; supports [Devis à valider]</td>
         </tr>
         <tr>
           <td>Économies centrale de remises (-10 % pièces, voiles, EPI)</td>
@@ -2333,7 +2638,7 @@
           <td class="num">+300 €</td>
           <td class="num">+250 €</td>
           <td class="num">0 €</td>
-          <td>Associations uniquement (0 € pour école commerciale)</td>
+          <td>Associations éligibles uniquement (École Sport, Para Sport, Sport-Santé)</td>
         </tr>
         <tr class="row-total">
           <td>SOLDE NET ANNUEL POUR LA STRUCTURE (GAIN - COÛT)</td>
@@ -2456,7 +2761,8 @@
     function exportWorkspaceJSON() {
       const payload = {
         exportedAt: new Date().toISOString(),
-        project: "FFCV Labellisation 2027",
+        project: "FFCV Labellisation 2027 (MàJ DTN 02/12/2026)",
+        pointsToDecide: PROJECT_DATA.pointsToDecide,
         tracker: getTrackerState(),
         notes: getNotes(),
         financeParams: {
@@ -2526,7 +2832,7 @@
         countEl.textContent = data.length + (data.length > 1 ? " échanges" : " échange");
 
         if (!data.length) {
-          listEl.innerHTML = `<div style="font-size:13.5px; color:var(--ink-500); padding:14px 0;">Aucune remarque ni arbitrage déposé pour le moment. Utilisez le formulaire ci-contre pour ouvrir le premier point de discussion.</div>`;
+          listEl.innerHTML = `<div style="font-size:13.5px; color:var(--ink-500); padding:14px 0;">Aucune remarque ni arbitrage déposé pour le moment. Utilisez le formulaire ci-contre ou les boutons « Arbitrer ↗ » de la Vue d'ensemble pour ouvrir le premier point.</div>`;
           return;
         }
 
@@ -2568,6 +2874,7 @@
        INIT
        ========================================================================= */
     initAuditDefaults();
+    renderTBD();
     renderTracker();
     renderAudit();
     renderServices("all");
